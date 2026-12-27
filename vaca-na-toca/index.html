@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Jogo de martelada, em português. Uma vaca de óculos escuros aparece em tocas e o jogador bate com um martelo de borracha, com som de buzininha e bolinhas fofas. Não pode bater no cachorro, no papagaio, no esquilo nem no copo. Visual vermelho da Choco Outlet.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="comum.css?v=078a411a">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -41,15 +41,15 @@ header h1{font-size:26px;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=078a411a" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span aria-label="Marteladas"><svg viewBox="0 0 26 26"><path d="M13 12v12" stroke="#4a1d12" stroke-width="5" stroke-linecap="round"/><path d="M13 12v12" stroke="#ffc531" stroke-width="2.6" stroke-linecap="round"/><rect x="2" y="3" width="22" height="10" rx="3" fill="#ffc531" stroke="#4a1d12" stroke-width="1.6"/><rect x="7" y="2.5" width="12" height="11" fill="#e80f0f"/></svg><b id="moe">0</b></span><b id="tempo" aria-label="Tempo">40 s</b><span id="vid" aria-label="Vidas"></span></div>
 <canvas id="pista" aria-label="Jogo: toque na vaca quando ela sair da toca"></canvas>
-<script src="comum.js"></script>
+<script src="comum.js?v=078a411a"></script>
 <script>
 const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
 /* quem não pode levar martelada */
 const BICHOS={cachorro:'o cachorro',papagaio:'o papagaio',esquilo:'o esquilo',copo:'o copo'},FOTOS={};
-for(const k of['cachorro','papagaio','esquilo']){FOTOS[k]=new Image();FOTOS[k].src=k+'.webp'}
+for(const k of['cachorro','papagaio','esquilo']){FOTOS[k]=new Image();FOTOS[k].src=k+'.webp?v=078a411a'}
 const sorteia=()=>{const l=Object.keys(BICHOS).slice(0,fase<2?3:4);return l[Math.random()*l.length|0]};
 /* mistura a vaca com os outros: no máximo 3 outros seguidos, e raramente 2 vacas seguidas */
 let seguidos=0,ultimo='';function proximo(){let k=seguidos>=3||Math.random()>chance()?'vaca':sorteia();if(k==='vaca'&&ultimo==='vaca'&&Math.random()<.6)k=sorteia();for(let i=0;i<4&&k!=='vaca'&&k===ultimo;i++)k=sorteia();seguidos=k==='vaca'?0:seguidos+1;ultimo=k;return k}
@@ -76,7 +76,7 @@ function buzina(){nota(81,.09,0,'square',.09,93);nota(94,.17,.1,'square',.08,79)
 function zera(f){fase=f;pegas=0;maxVidas=vidas=3;tempo=TEMPO;fim=0;intro=1.5;prox=.2;treme=0;bolas=[];textos=[];martelos=[];for(const b of tocas)Object.assign(b,{tipo:null,p:0,hit:0});hud()}
 function comeca(f){try{localStorage.setItem('vaca-toca-fase',f)}catch{}zera(f);on=true}
 /* aviso com figuras: quem levar e quem não levar martelada */
-function aviso(f){const d=document.createElement('div');d.className='aviso';d.innerHTML=`<div class="sim"><img src="vaca.webp" alt="Vaca"><i>✓</i><b>SÓ A VACA!</b></div><div class="nao"><span>${['cachorro','papagaio','esquilo'].map(k=>`<u><img src="${k}.webp" alt="${k}"><i>✕</i></u>`).join('')}</span><b>${f>1?'NESTES E NO COPO, NÃO!':'NESTES, NÃO!'}</b></div>`;return d}
+function aviso(f){const d=document.createElement('div');d.className='aviso';d.innerHTML=`<div class="sim"><img src="vaca.webp?v=078a411a" alt="Vaca"><i>✓</i><b>SÓ A VACA!</b></div><div class="nao"><span>${['cachorro','papagaio','esquilo'].map(k=>`<u><img src="${k}.webp?v=078a411a" alt="${k}"><i>✕</i></u>`).join('')}</span><b>${f>1?'NESTES E NO COPO, NÃO!':'NESTES, NÃO!'}</b></div>`;return d}
 function recado(f){zera(f);carta({fig:aviso(f),tit:f===1?'Acerte a vaca!':`Fase ${f}: só a vaca!`,txt:'Quando a VACA sair da toca, toque nela para dar a martelada.',extra:`Acerte a vaca ${meta()} vezes em ${TEMPO} segundos. Bater em outro tira uma vida!`,bots:[['Jogar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
 function perdeu(copos){on=false;hud();const f=fase;setTimeout(()=>carta({feito:pegas/meta(),tit:'Quase lá!',txt:copos?`O martelo bateu 3 vezes em quem não era a vaca! Você já tinha acertado ${pegas} de ${meta()}.`:`O tempo acabou e a vaca se escondeu. Você acertou ${pegas} de ${meta()}.`,extra:copos?'Dica: olhe bem antes de bater. Só vale a vaca, a de chifres dourados!':'Dica: olhe para o meio da tela para ver todas as tocas.',bots:[['Tentar de novo',()=>recado(f)]]}),800)}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas===3&&tempo>8?3:vidas>1?2:1),tit:'A vaca se rendeu!',txt:`Foram ${meta()} marteladas fofinhas na fase ${f}. Ela saiu da toca com a bandeira branca, dando risada!`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}

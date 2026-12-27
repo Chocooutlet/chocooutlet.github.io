@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Jogo de tiro ao alvo, em português, numa barraca de parque. A vaca da Choco Outlet atira bolinhas de chocolate com o canhão. Toque nos alvos, mire no meio e não acerte os amigos. Visual vermelho.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="comum.css?v=2d7e5397">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -24,13 +24,13 @@ header h1{font-size:26px;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=2d7e5397" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.500" fill="#d90000" stroke="#4a0a08" stroke-width="1.500"/><circle cx="13" cy="13" r="8" fill="#fff4e0"/><circle cx="13" cy="13" r="4.500" fill="#d90000"/></svg><b id="moe"></b></span><span id="vid" aria-label="Vidas"></span></div>
 <canvas id="pista" aria-label="Jogo: toque nos alvos para atirar bolinhas de chocolate"></canvas>
-<script src="comum.js"></script>
+<script src="comum.js?v=2d7e5397"></script>
 <script>
 const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
-const img=f=>{const i=new Image();i.src=f+'.webp';return i},TURMA=[img('esquilo'),img('papagaio'),img('cachorro')];
+const img=f=>{const i=new Image();i.src=f+'.webp?v=2d7e5397';return i},TURMA=[img('esquilo'),img('papagaio'),img('cachorro')];
 /* V = largura que aparece; chao() = altura do balcão; as prateleiras ficam entre a lona e o balcão */
 const V=600,PENTE=6,maxVidas=3,TETO=142;
 const BARRACAS=[['#c98450','#b9743f'],['#5f86b8','#5379aa'],['#6b9a68','#5d8c5a'],['#8a6bb0','#7c5da2']];

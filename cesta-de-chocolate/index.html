@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Jogo de basquete, em português. A vaca da Choco Outlet arremessa a bola na cesta: arraste para cima mirando e solte. A cesta anda, os marcadores pulam e três cestas seguidas acendem a bola de fogo. Visual vermelho.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="comum.css?v=89efd4eb">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -24,13 +24,13 @@ header h1{font-size:26px;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=89efd4eb" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span><svg viewBox="0 0 26 26"><g stroke="#3a1509" stroke-width="1.800" fill="none"><circle cx="13" cy="13" r="11" fill="#f07a1e"/><path d="M2 13h22M13 2v22M5.500 5q6 8 0 16M20.500 5q-6 8 0 16"/></g></svg><b id="moe"></b></span><span id="vid" aria-label="Tempo"><svg viewBox="0 0 26 26"><circle cx="13" cy="14.500" r="9.500" fill="#fff" stroke="#4a1d12" stroke-width="2.500"/><path d="M10 2h6M13 9v6l4 2" fill="none" stroke="#d90000" stroke-width="2.500" stroke-linecap="round"/></svg><b id="rel">60 s</b></span></div>
 <canvas id="pista" aria-label="Jogo: arraste para cima mirando na cesta e solte para arremessar"></canvas>
-<script src="comum.js"></script>
+<script src="comum.js?v=89efd4eb"></script>
 <script>
 const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
-const img=f=>{const i=new Image();i.src=f+'.webp';return i},TURMA=[img('cachorro'),img('papagaio'),img('esquilo')];
+const img=f=>{const i=new Image();i.src=f+'.webp?v=89efd4eb';return i},TURMA=[img('cachorro'),img('papagaio'),img('esquilo')];
 /* V = largura que aparece. A bola sai da mão da vaca, sobe até ALTO acima do aro e cai */
 const V=600,TEMPO=60,ARO=66,RB=30,G=1500;
 const QUADRAS=[{ceu:['#5a1010','#a51c14'],piso:['#d9954f','#c98440']},{ceu:['#3aa0e6','#bfe8ff'],piso:['#4d8fd0','#4381c0']},{ceu:['#241a52','#6a3f94'],piso:['#5a5f78','#505469']},{ceu:['#ff8a3c','#ffe0a0'],piso:['#c8643a','#b85730']}];

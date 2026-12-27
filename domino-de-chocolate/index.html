@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Jogo de dominó, em português, com peças de chocolate. A vaca joga contra o esquilo, o papagaio e o cachorro da Choco Outlet, sozinha ou em dupla. Toque numa peça que combine com uma das pontas. Visual vermelho.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="comum.css?v=07cac273">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -24,13 +24,13 @@ header h1{font-size:26px;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=07cac273" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span><svg viewBox="0 0 26 26"><rect x="6" y="1.500" width="14" height="23" rx="3" fill="#74371a" stroke="#2f120a" stroke-width="1.500"/><path d="M8 13h10" stroke="#2f120a" stroke-width="1.500"/><g fill="#fff"><circle cx="13" cy="7.300" r="1.700"/><circle cx="10" cy="16.500" r="1.500"/><circle cx="16" cy="21" r="1.500"/><circle cx="13" cy="18.700" r="1.500"/></g></svg><b id="moe"></b></span><span id="vid" aria-label="Vidas"></span></div>
 <canvas id="pista" aria-label="Jogo de dominó: toque numa peça que combine com uma das pontas da mesa"></canvas>
-<script src="comum.js"></script>
+<script src="comum.js?v=07cac273"></script>
 <script>
 const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
-const img=f=>{const i=new Image();i.src=f+'.webp';return i},BICHO={esquilo:img('esquilo'),papagaio:img('papagaio'),cachorro:img('cachorro'),vaca},NOME={esquilo:'o esquilo',papagaio:'o papagaio',cachorro:'o cachorro',vaca:'a vaca'};
+const img=f=>{const i=new Image();i.src=f+'.webp?v=07cac273';return i},BICHO={esquilo:img('esquilo'),papagaio:img('papagaio'),cachorro:img('cachorro'),vaca},NOME={esquilo:'o esquilo',papagaio:'o papagaio',cachorro:'o cachorro',vaca:'a vaca'};
 /* o tabuleiro é um caminho em zigue-zague de casinhas; cada peça ocupa duas casinhas seguidas */
 const V=600,COR=['','#ffffff','#ffd84a','#ff9ec0','#7fdcff','#a4ee7c','#ffb060'];
 const MESAS=[['#c98450','#b9743f'],['#a85a4a','#97493b'],['#6f8f62','#618055'],['#5d7f9a','#517089']];

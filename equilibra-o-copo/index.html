@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Jogo de equilíbrio, em português. Uma vaca de óculos escuros leva copos de chocolate da Choco Outlet empilhados numa bandeja, enfrenta vento e pedras e entrega na mesa dos amigos sem derrubar.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="comum.css?v=24b85bcb">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar,#pad{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -26,17 +26,17 @@ header h1{font-size:26px;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=24b85bcb" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span aria-label="Copos na bandeja"><svg viewBox="0 0 26 26"><path d="M5 8h16l-2.500 17h-11z" fill="#e01010" stroke="#4a0a08" stroke-width="1.500"/><path d="M4 4.500h18v4H4zM6.500 1h13v4h-13z" fill="#2b2b2f"/></svg><b id="moe">1</b></span><span id="vid" aria-label="Vidas"></span></div>
 <canvas id="pista" aria-label="Jogo: segure a seta do lado contrário para equilibrar os copos"></canvas>
 <div id="pad"><button id="e" aria-label="Esquerda"><svg viewBox="0 0 24 24"><path d="M17 3.500v17a1 1 0 0 1-1.600.8L4 12.800a1 1 0 0 1 0-1.600l11.400-8.500a1 1 0 0 1 1.600.8z"/></svg></button><button id="d" aria-label="Direita"><svg viewBox="0 0 24 24"><path d="M7 3.500v17a1 1 0 0 0 1.600.8L20 12.800a1 1 0 0 0 0-1.600L8.600 2.700a1 1 0 0 0-1.600.8z"/></svg></button></div>
-<script src="comum.js"></script>
+<script src="comum.js?v=24b85bcb"></script>
 <script>
 const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
 /* V = largura do cenário; a vaca anda para a direita com os copos na bandeja */
 let V=560,SOLO=120;const E=1.25;
 const CENAS=[{nome:'Fazenda do Cacau',fn:fazenda},{nome:'Praia do Bombom',fn:praia},{nome:'Cidade à noite',fn:cidade},{nome:'Serra Gelada',fn:serra}];
-const AMIGOS=[['cachorro','o cachorro'],['papagaio','o papagaio'],['esquilo','o esquilo']].map(([f,n])=>{const i=new Image();i.src=f+'.webp';return{i,n}});
+const AMIGOS=[['cachorro','o cachorro'],['papagaio','o papagaio'],['esquilo','o esquilo']].map(([f,n])=>{const i=new Image();i.src=f+'.webp?v=24b85bcb';return{i,n}});
 const LIMITE=.62;
 let H=900,fase=1,vidas=3,maxVidas=3,on=false,dist=0,a=0,w=0,forca=0,k={e:0,d:0},dedo=0,vento=0,ventoT=0,ventoLado=1,aviso=0,prox=0,pedras=[],proxPedra=0,pulo=0,queda=0,fim=0,intro=0,inv=0,t=0,ant=0,rolo=0,passoT=0,gotas=[],alerta=0,tranco=1,treme=0;
 const copos=()=>Math.min(5,1+Math.floor(fase/2)),amigo=()=>AMIGOS[(fase-1)%3],meta=()=>Math.min(6200,3000+fase*260),VEL=150,chao=()=>H-SOLO,VX=()=>V*.4;

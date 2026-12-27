@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Jogo de corrida visto de cima, em português. Uma vaca de óculos escuros dirige um Fusca vermelho, desvia dos carros, pega barras de chocolate e chega à bandeirada. Botões ou arrastar o dedo. Visual vermelho da Choco Outlet, com cidade, praia, noite e neve.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="comum.css?v=a15449ee">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar,#pad{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -27,19 +27,19 @@ header h1{font-size:26px;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=a15449ee" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span aria-label="Barras de chocolate"><svg viewBox="0 0 26 26"><rect x="6" y="1" width="15" height="24" rx="2.5" fill="#5b2710"/><path d="M8 3h5v5H8zM14.500 3h5v5h-5zM8 9.500h5V14H8zM14.500 9.500h5V14h-5z" fill="#b5653a"/><path d="M5 15l2.700-2 2.700 2 2.800-2 2.800 2 2.600-2L22 15v10H5z" fill="#e80f0f"/></svg><b id="moe">0</b></span><span id="vel">0 km/h</span><span id="vid" aria-label="Vidas"></span></div>
 <canvas id="pista" aria-label="Pista de corrida vista de cima"></canvas>
 <div id="pad"><button id="e" aria-label="Esquerda"><svg viewBox="0 0 24 24"><path d="M17 3.500v17a1 1 0 0 1-1.600.8L4 12.800a1 1 0 0 1 0-1.600l11.400-8.500a1 1 0 0 1 1.600.8z"/></svg></button><button id="d" aria-label="Direita"><svg viewBox="0 0 24 24"><path d="M7 3.500v17a1 1 0 0 0 1.600.8L20 12.800a1 1 0 0 0 0-1.600L8.600 2.700a1 1 0 0 0-1.600.8z"/></svg></button></div>
-<script src="comum.js"></script>
+<script src="comum.js?v=a15449ee"></script>
 <script>
-const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img'),foto=new Image(),carroFoto=new Image();foto.src='fusca.webp';carroFoto.src='carro.webp';
+const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img'),foto=new Image(),carroFoto=new Image();foto.src='fusca.webp?v=a15449ee';carroFoto.src='carro.webp?v=a15449ee';
 /* vista de cima. V = largura que aparece; a pista vai de A a B com 4 faixas */
 /* V = largura do cenário, de A até B é a pista, FX = meio das faixas */
 const V=800,A=180,B=620,FX=[235,345,455,565];
 const TEMAS=[{nome:'Cidade do Chocolate',chao:'#62b850',pista:'#575c6b'},{nome:'Praia do Bombom',chao:'#f2d591',pista:'#63687a'},{nome:'Noite na cidade',chao:'#1d2a4a',pista:'#33364a',noite:1},{nome:'Serra Gelada',chao:'#e8f1fb',pista:'#6b7286'}];
 /* os rivais são o mesmo Fusca em outras cores */
-const RIVAIS=['azul','preto','amarelo'].map(c=>{const i=new Image();i.src=c+'.webp';return i});
+const RIVAIS=['azul','preto','amarelo'].map(c=>{const i=new Image();i.src=c+'.webp?v=a15449ee';return i});
 let H=900,fase=1,vidas=3,maxVidas=3,barras=0,on=false,x=V/2,alvo=null,carros=[],itens=[],faiscas=[],dist=0,prox=0,livre=1,inv=0,fim=0,t=0,ant=0,rolo=0,vira=0,arranca=1,giraMotor=0;
 const k={e:0,d:0},/* base = velocidade da fase; vel cresce até a bandeirada. Os rivais também correm, por isso dá tempo de desviar */
   base=()=>Math.min(2300,1500+fase*80),meta=()=>base()*Math.min(75,48+fase*3),vel=()=>base()*(1+.22*Math.min(1,dist/meta())),RIVAL=.55,meu=()=>H-140,tema=()=>(fase-1)%4;
@@ -56,7 +56,7 @@ const bibi=(at=0)=>{for(const d of[0,.2]){nota(69,.14,at+d,'square',.08);nota(73
 /* ---------- regras ---------- */
 function zera(f){fase=f;maxVidas=vidas=f<3?5:4;barras=0;x=V/2;alvo=null;carros=[];itens=[];faiscas=[];dist=0;prox=420;livre=1+(Math.random()*2|0);inv=1;fim=0;vira=0;arranca=.25;hud()}
 function comeca(f){try{localStorage.setItem('fusca-veloz-fase',f)}catch{}zera(f);on=true;bibi()}
-const figura=()=>{const i=new Image();i.src='fusca.webp';i.alt='Fusca vermelho da Choco Outlet';i.style.cssText='width:min(100%,230px);height:auto;margin:-2px 0 -4px';return i};
+const figura=()=>{const i=new Image();i.src='fusca.webp?v=a15449ee';i.alt='Fusca vermelho da Choco Outlet';i.style.cssText='width:min(100%,230px);height:auto;margin:-2px 0 -4px';return i};
 function recado(f){zera(f);carta({fig:figura(),tit:f===1?'Fusca Veloz':'Fase '+f,txt:'Arraste o dedo para os lados ou use os botões para dirigir o Fusca.',extra:`${TEMAS[(f-1)%4].nome}: desvie dos Fuscas azuis, pretos e amarelos, pegue as barras de chocolate e chegue até a bandeirada!`,bots:[['Dirigir',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
 function perdeu(){on=false;const f=fase;setTimeout(()=>carta({feito:dist/meta(),tit:'Quase lá!',txt:`O Fusca foi para a oficina. Já já ele volta para a pista!`,extra:'Dica: siga as barras de chocolate. Elas mostram o caminho livre!',bots:[['Tentar de novo',()=>recado(f)]]}),700)}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas===maxVidas?3:vidas>1?2:1),tit:'Bandeirada!',txt:`A vaca cruzou a linha de chegada com o Fusca vermelho e venceu a fase ${f}! Você pegou ${barras} ${barras===1?'barra':'barras'} de chocolate.`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}

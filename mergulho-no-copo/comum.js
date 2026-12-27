@@ -1,7 +1,7 @@
 /* Partes comuns dos jogos Choco Outlet: som, cartões com a vaca e festa de fim de fase */
 const $=i=>document.getElementById(i);
 let ac,saida,mudo=false,festaN=0;
-document.body.insertAdjacentHTML('beforeend',`<canvas id="fogos" hidden></canvas><div id="veu" hidden><div id="carta" role="dialog" aria-modal="true" aria-labelledby="tit"><div id="capa"><img class="lg" src="logo.png" alt="Choco Outlet"><img id="heroi" src="vaca.webp" alt="Vaca de óculos escuros acenando"></div><div id="fig"></div><h2 id="tit"></h2><p id="txt"></p><p id="extra" hidden></p><div id="botoes"></div></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<canvas id="fogos" hidden></canvas><div id="veu" hidden><div id="carta" role="dialog" aria-modal="true" aria-labelledby="tit"><div id="capa"><img class="lg" src="logo.png?v=b96a4833" alt="Choco Outlet"><img id="heroi" src="vaca.webp?v=b96a4833" alt="Vaca de óculos escuros acenando"></div><div id="fig"></div><h2 id="tit"></h2><p id="txt"></p><p id="extra" hidden></p><div id="botoes"></div></div></div>`);
 function acorda(){const A=window.AudioContext||window.webkitAudioContext;if(A&&!ac)ac=new A();ac?.resume()}
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 function nota(m,d=.15,at=0,tipo='triangle',v=.2,ate){if(!ac||mudo)return;const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+at,hz=x=>440*2**((x-69)/12);

@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Jogo de tênis, em português. A vaca da Choco Outlet joga contra o cachorro, o papagaio e o esquilo: arraste para correr, rebata no canto e solte a bola de fogo. Quem ganha 2 games enche a taça gigante de chocolate. Visual vermelho.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="comum.css?v=a0420da6">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -24,13 +24,13 @@ header h1{font-size:26px;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=a0420da6" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#d8f028" stroke="#3a4a0a" stroke-width="1.800"/><path d="M4 6q8 7 0 14M22 6q-8 7 0 14" fill="none" stroke="#fff" stroke-width="2"/></svg><b id="moe"></b></span><span id="vid" aria-label="Games"><svg viewBox="0 0 26 26"><path d="M7 3h12v8a6 6 0 0 1-12 0zM11 17h4v4h4v3H7v-3h4z" fill="#ffc531" stroke="#4a1d12" stroke-width="1.800"/><path d="M7 5H3q0 6 5 7M19 5h4q0 6-5 7" fill="none" stroke="#4a1d12" stroke-width="1.800"/></svg><b id="rel">0 a 0</b></span></div>
 <canvas id="pista" aria-label="Jogo: arraste para os lados para a vaca correr e rebater a bola"></canvas>
-<script src="comum.js"></script>
+<script src="comum.js?v=a0420da6"></script>
 <script>
 const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
-const img=f=>{const i=new Image();i.src=f+'.webp';return i},RIVAL=[['O cachorro','Cachorro','cachorro',.1,.2],['O papagaio','Papagaio','papagaio',.1,.2],['O esquilo','Esquilo','esquilo',.12,.2]].map(r=>({q:r[0],n:r[1],im:img(r[2]),mx:r[3],my:r[4]})),costas=img('costas');
+const img=f=>{const i=new Image();i.src=f+'.webp?v=a0420da6';return i},RIVAL=[['O cachorro','Cachorro','cachorro',.1,.2],['O papagaio','Papagaio','papagaio',.1,.2],['O esquilo','Esquilo','esquilo',.12,.2]].map(r=>({q:r[0],n:r[1],im:img(r[2]),mx:r[3],my:r[4]})),costas=img('costas');
 /* quadra em perspectiva: x de -1 a 1, z de 0 (linha da vaca) a 1 (linha do rival), h = altura */
 const V=600,LARGO=236,GAMES=2,PIQUE=.7;
 const PISOS=[{q:'#c9592e',f:'#a84420',ceu:['#4db4f0','#c8ecff']},{q:'#2f8f4a',f:'#23753a',ceu:['#4db4f0','#c8ecff']},{q:'#2f6fc0',f:'#1f5698',ceu:['#ff8a3c','#ffe0a0']},{q:'#7a4aa8',f:'#5f3788',ceu:['#1c1444','#50327e']}];

@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Jogo de queda, em português. A vaca de óculos escuros pula de um trampolim bem alto, desvia de balões, nuvens e drones, pega barras de chocolate e mergulha no copo gigante da Choco Outlet. Arraste para os lados. Visual vermelho.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="comum.css?v=b96a4833">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -24,13 +24,13 @@ header h1{font-size:26px;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=b96a4833" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span aria-label="Barras de chocolate"><svg viewBox="0 0 26 26"><rect x="6" y="1" width="15" height="24" rx="2.5" fill="#5b2710"/><path d="M8 3h5v5H8zM14.500 3h5v5h-5zM8 9.500h5V14H8zM14.500 9.500h5V14h-5z" fill="#b5653a"/><path d="M5 15l2.700-2 2.700 2 2.800-2 2.800 2 2.600-2L22 15v10H5z" fill="#e80f0f"/></svg><b id="moe">0</b></span><span id="vid" aria-label="Vidas"></span></div>
 <canvas id="pista" aria-label="Jogo: arraste para os lados para guiar a vaca até o copo"></canvas>
-<script src="comum.js"></script>
+<script src="comum.js?v=b96a4833"></script>
 <script>
 const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
-const img=f=>{const i=new Image();i.src=f+'.webp';return i},JURI=['cachorro','papagaio','esquilo'].map(img);
+const img=f=>{const i=new Image();i.src=f+'.webp?v=b96a4833';return i},JURI=['cachorro','papagaio','esquilo'].map(img);
 /* V = largura que aparece; a altura y cresce para baixo; a borda do copo fica em borda() */
 let V=560,SOLO=78;const E=1.2,LC=176;
 const CENAS=[{nome:'Fazenda do Cacau',fn:fazenda,c:[79,179,240]},{nome:'Praia do Bombom',fn:praia,c:[255,138,92]},{nome:'Cidade à noite',fn:cidade,c:[18,10,53]},{nome:'Serra Gelada',fn:serra,c:[74,134,216]}];

@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Jogo de estacionar, em português. Dirija o Fusca vermelho da Choco Outlet visto de cima, use volante, acelerador e ré e pare dentro da vaga que brilha sem bater. Visual vermelho.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="comum.css?v=cd54fc21">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -31,14 +31,14 @@ header h1{font-size:26px;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=cd54fc21" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span><svg viewBox="0 0 26 26"><rect x="1.500" y="1.500" width="23" height="23" rx="5" fill="#d90000" stroke="#4a0a08" stroke-width="1.500"/><path d="M9 20V6h5.500a4.500 4.500 0 0 1 0 9H9" fill="none" stroke="#fff" stroke-width="3.200" stroke-linejoin="round"/></svg><b id="moe"></b></span><span id="vid" aria-label="Vidas"></span></div>
 <canvas id="pista" aria-label="Jogo: dirija o Fusca até a vaga que brilha"></canvas>
 <div id="pad"><button id="pe" aria-label="Virar à esquerda"><svg viewBox="0 0 24 24"><path d="M17 3.500v17a1 1 0 0 1-1.600.8L4 12.800a1 1 0 0 1 0-1.600l11.400-8.500a1 1 0 0 1 1.600.8z"/></svg></button><button id="pd" aria-label="Virar à direita"><svg viewBox="0 0 24 24"><path d="M7 3.500v17a1 1 0 0 0 1.600.8L20 12.800a1 1 0 0 0 0-1.600L8.600 2.700a1 1 0 0 0-1.600.8z"/></svg></button><button id="pr" aria-label="Ré"><svg viewBox="0 0 24 24"><path d="M3.500 17h17a1 1 0 0 0 .8-1.600L12.800 4a1 1 0 0 0-1.600 0L2.700 15.400a1 1 0 0 0 .8 1.600z"/></svg><b>RÉ</b></button><button id="pf" aria-label="Acelerar"><svg viewBox="0 0 24 24"><path d="M3.500 17h17a1 1 0 0 0 .8-1.600L12.800 4a1 1 0 0 0-1.600 0L2.700 15.400a1 1 0 0 0 .8 1.600z"/></svg><b>ANDAR</b></button></div>
-<script src="comum.js"></script>
+<script src="comum.js?v=cd54fc21"></script>
 <script>
 const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
-const img=f=>{const i=new Image();i.src=f+'.webp';return i};
+const img=f=>{const i=new Image();i.src=f+'.webp?v=cd54fc21';return i};
 const CARRO=img('carro'),RIVAIS=[img('azul'),img('preto'),img('amarelo')];
 /* mundo visto de cima: V de largura e M de altura (M vem do tamanho da tela no começo da fase); ângulo 0 = para cima */
 const V=600,LC=57,CC=127,K=CC/91,EIXO=74,VOLANTE=.76,VT=235,VA=145,TOPO=98,FUNDO=152;
@@ -116,7 +116,7 @@ function passos(){const c=document.createElement('canvas'),e=Math.min(3,devicePi
   const pinta=()=>{const g0=g;g=c.getContext('2d');g.setTransform(e,0,0,e,0,0);g.clearRect(0,0,270,128);[[24,31,0],[33,57,-.72],[59.5,71,0]].forEach(([x,y,a],i)=>{g.save();g.translate(i*92,0);g.beginPath();g.roundRect(0,0,86,128,10);g.clip();caixa(0,0,86,128,'#6d707b');caixa(74,0,12,128,'#d9d4c8');caixa(73,0,2.500,128,'#a7a195');caixa(46,51,27,40,'#4fe06a88',3);const m=(im,x,y,a)=>{if(im.naturalWidth)giraEm(x,y,a,()=>g.drawImage(im,-LC*.18,-CC*.18,LC*.36,CC*.36))};m(RIVAIS[0],59.500,26,0);m(RIVAIS[2],59.500,117,0);
       g.lineCap='round';g.lineWidth=3;g.strokeStyle='#ffd84a';g.setLineDash([1,6]);g.beginPath();if(i===1){g.moveTo(24,31);g.lineTo(26,42)}if(i===2){g.moveTo(24,31);g.bezierCurveTo(24,56,59,46,59.500,71)}g.stroke();g.setLineDash([]);m(CARRO,x,y,a);oval(14,113,10,10,'#4a0505');g.font='700 14px Fredoka,Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(i+1,14,114);g.restore()});g=g0};
   pinta();for(const i of[CARRO,RIVAIS[0],RIVAIS[2]])if(!i.naturalWidth)i.addEventListener('load',pinta,{once:true});return c}
-const figura=()=>{const i=new Image();i.src='fusca.webp';i.alt='Fusca vermelho da Choco Outlet';i.style.cssText='width:min(100%,190px);height:auto;margin:-2px 0 -4px';return i};
+const figura=()=>{const i=new Image();i.src='fusca.webp?v=cd54fc21';i.alt='Fusca vermelho da Choco Outlet';i.style.cssText='width:min(100%,190px);height:auto;margin:-2px 0 -4px';return i};
 function recado(f){zera(f);
   carta({fig:f===1?figura():baliza()?passos():'',tit:f===1?'Estacione o Fusca':'Fase '+f+(baliza()?': baliza!':''),txt:baliza()?'1: pare ao lado do carro da frente. 2: dê ré virando para a vaga. 3: ainda de ré, vire para o outro lado.':'As setas viram o volante. À direita ficam a ré e o acelerador. Coloque o Fusca inteiro dentro da vaga que brilha e pare!',extra:f===1?`São ${meta()} vagas, e a última é na porta da loja. Batida forte tira um coração!`:baliza()?`São ${meta()} balizas, e a última é na porta da loja.${f===2?' Bater de frente ou de ré tira um coração!':noite()?' Anoiteceu: use os faróis!':' Agora a vaga é mais curta!'}`:`São ${meta()} vagas.${f===3?' Agora tem carro passeando e um canteiro no meio!':noite()?' Anoiteceu: use os faróis!':' O tempo está mais curto!'}`,bots:[['Dirigir',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
 let motivo='';
