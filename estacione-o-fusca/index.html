@@ -66,7 +66,7 @@ function bate(x,y,a,soFixos){const b=corpo(x,y,a);if(baliza())for(const[i]of can
 
 /* ---------- fases de baliza: rua com carros parados junto ao meio-fio ---------- */
 /* GUIA = calçada; FAIXA = largura da vaga paralela; PASSO = espaço de cada carro parado */
-const GUIA=42,FAIXA=76,PASSO=CC+6,vao=()=>Math.max(188,214-fase*4);let filas={},virou=0;
+const GUIA=42,FAIXA=76,PASSO=CC+6,vao=()=>Math.max(212,240-fase*2.5);let filas={},virou=0;
 /* espalha a fila de um lado deixando o vão no lugar da vaga; devolve as posições e a vaga */
 function fila(l){const G=vao(),y0=264,sobra=M-14-y0-G,n=Math.floor(sobra/PASSO),f=1+(Math.random()*(n-1)|0);let y=y0+Math.random()*(sobra-n*PASSO);const ys=[];let vy=0;for(let i=0;i<n;i++){if(i===f){vy=y;y+=G}ys.push(y+PASSO/2);y+=PASSO}return{ys,v:{l,dir:0,x:l==='E'?GUIA:V-GUIA-FAIXA,y:vy,w:FAIXA,h:G}}}
 function montaRua(){M=Math.max(790,H);vagas=[];fixos=[];moveis=[];marcas=[];alvos=[];filas={};const pos={};
@@ -75,14 +75,15 @@ function montaRua(){M=Math.max(790,H);vagas=[];fixos=[];moveis=[];marcas=[];alvo
   alvos.push({l:'T',dir:Math.PI/2,x:x0+PASSO,y:TOPO+3,w:G,h:FAIXA});for(const x of[x0+PASSO/2,x0+PASSO*1.5+G])carroP(x,TOPO+3+FAIXA/2,Math.PI/2);
   for(const l of['D','E']){const v=alvos.find(a=>a.l===l)||fila(l).v;filas[l]=(v.ys||fila(l).ys).map(y=>carroP(l==='E'?GUIA+FAIXA/2-3:V-GUIA-FAIXA/2+3,y,Math.random()<.85?0:Math.PI))}}
 /* os carros do outro lado andam um pouco e abrem a próxima vaga */
+const FOLGA=()=>fase<5?22:16;
 const abreVaga=()=>{virou=0;const v=alvo();if(v?.ys)filas[v.l].forEach((c,i)=>c.vai=v.ys[i])};
 /* onde parar antes da ré: ao lado do carro da frente */
-const largada=v=>v.dir?{x:v.x+v.w/2+118,y:v.y+v.h+LC/2+18,a:v.dir}:{x:v.l==='E'?v.x+v.w+LC/2+18:v.x-LC/2-18,y:v.y+v.h/2-118,a:0};
+const recuo=()=>120+(vao()-206)*.5,largada=v=>v.dir?{x:v.x+v.w/2+recuo(),y:v.y+v.h+LC/2+18,a:v.dir}:{x:v.l==='E'?v.x+v.w+LC/2+18:v.x-LC/2-18,y:v.y+v.h/2-recuo(),a:0};
 /* conselho da vez, conforme a posição do Fusca */
 function conselho(){const v=alvo(),dx=v.x+v.w/2-car.x,dy=v.y+v.h/2-car.y,s=Math.sin(car.a),c=Math.cos(car.a),lado=dx*c+dy*s,fr=dx*s-dy*c,torto=Math.atan(Math.tan(car.a-v.dir)),p=x=>x>0?'direita':'esquerda';
   if(cabe())return'Agora pare!';const frente=v.dir?dx:-dy,fora=Math.abs(v.dir?dy:dx),T=Math.abs(torto);
   if(Math.hypot(dx,dy)>230||fora>40&&(frente>-40||T<.2&&frente>-90)){virou=0;return'Pare no lugar marcado 1'}
-  if(T>.86)virou=1;if(!virou&&fora>24)return`2: RÉ + seta ${p(lado)}`;if(T>.12)return`3: RÉ + seta ${p(torto)}`;if(fora>28)return'Volte ao lugar marcado 1';return fr>0?'Ande um pouquinho':'Um pouquinho de ré'}
+  if(T>.88)virou=1;if(!virou&&fora>24)return`2: RÉ + seta ${p(lado)}`;if(T>.12)return`3: RÉ + seta ${p(torto)}`;if(fora>FOLGA()+8)return'Volte ao lugar marcado 1';return fr>0?'Ande um pouquinho':'Um pouquinho de ré'}
 
 /* ---------- montagem do estacionamento ---------- */
 function monta(){if(baliza())return montaRua();M=Math.max(560,H);vagas=[];fixos=[];moveis=[];marcas=[];
@@ -117,13 +118,15 @@ function passos(){const c=document.createElement('canvas'),e=Math.min(3,devicePi
   pinta();for(const i of[CARRO,RIVAIS[0],RIVAIS[2]])if(!i.naturalWidth)i.addEventListener('load',pinta,{once:true});return c}
 const figura=()=>{const i=new Image();i.src='fusca.webp';i.alt='Fusca vermelho da Choco Outlet';i.style.cssText='width:min(100%,190px);height:auto;margin:-2px 0 -4px';return i};
 function recado(f){zera(f);
-  carta({fig:f===1?figura():baliza()?passos():'',tit:f===1?'Estacione o Fusca':'Fase '+f+(baliza()?': baliza!':''),txt:baliza()?'1: pare ao lado do carro da frente. 2: dê ré virando para a vaga. 3: ainda de ré, vire para o outro lado.':'As setas viram o volante. À direita ficam a ré e o acelerador. Coloque o Fusca inteiro dentro da vaga que brilha e pare!',extra:f===1?`São ${meta()} vagas, e a última é na porta da loja. Batida forte tira um coração!`:baliza()?`São ${meta()} balizas, e a última é na porta da loja.${f===2?' Encostar de leve não tira coração!':noite()?' Anoiteceu: use os faróis!':' Agora a vaga é mais curta!'}`:`São ${meta()} vagas.${f===3?' Agora tem carro passeando e um canteiro no meio!':noite()?' Anoiteceu: use os faróis!':' O tempo está mais curto!'}`,bots:[['Dirigir',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
+  carta({fig:f===1?figura():baliza()?passos():'',tit:f===1?'Estacione o Fusca':'Fase '+f+(baliza()?': baliza!':''),txt:baliza()?'1: pare ao lado do carro da frente. 2: dê ré virando para a vaga. 3: ainda de ré, vire para o outro lado.':'As setas viram o volante. À direita ficam a ré e o acelerador. Coloque o Fusca inteiro dentro da vaga que brilha e pare!',extra:f===1?`São ${meta()} vagas, e a última é na porta da loja. Batida forte tira um coração!`:baliza()?`São ${meta()} balizas, e a última é na porta da loja.${f===2?' Bater de frente ou de ré tira um coração!':noite()?' Anoiteceu: use os faróis!':' Agora a vaga é mais curta!'}`:`São ${meta()} vagas.${f===3?' Agora tem carro passeando e um canteiro no meio!':noite()?' Anoiteceu: use os faróis!':' O tempo está mais curto!'}`,bots:[['Dirigir',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
 let motivo='';
 function perdeu(){on=false;const f=fase,r=meta()-feitas;carta({feito:feitas/meta(),tit:'Quase lá!',txt:`${motivo==='tempo'?'O tempo acabou e o Fusca ficou sem vaga.':'O Fusca amassou o para-choque e foi para a oficina.'} ${r===1?'Faltou só 1 vaga.':`Faltaram ${r} vagas.`}`,extra:'Dica: vá devagar e use a ré para acertar a posição.',bots:[['Tentar de novo',()=>recado(f)]]})}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas),tit:'Estacionou!',txt:`O Fusca parou em ${meta()} vagas${batidas?'':' sem nenhuma batida'} e chegou à porta da Choco Outlet na fase ${f}! ${barras?`Pegou ${barras} ${barras>1?'barras':'barra'} de chocolate.`:''}`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
 const faisca=(x,y,m,c)=>{for(let i=0;i<m;i++)gotas.push({x,y,vx:acaso(-170,170),vy:acaso(-170,170),v:.7,r:acaso(2.5,6),c:sorte(c)})};
 function tira(m){vidas--;motivo=m;hud();navigator.vibrate?.(150);if(vidas<=0){queda=.001;falas=[];car.v=0;ped={e:0,d:0,f:0,r:0};[60,56,51,46].forEach((k,i)=>nota(k,.24,.1+i*.15,'sawtooth',.1,k-5))}}
-function bateu(o){const f=Math.abs(car.v),x=car.x+Math.sin(car.a)*CC*.45*Math.sign(car.v),y=car.y-Math.cos(car.a)*CC*.45*Math.sign(car.v);car.v*=-.35;if(o.guia||f<(baliza()?125:72)||inv>0){if(f>12)nota(45,.08,0,'triangle',.25,38);return}
+const BATIDA=40;
+function bateu(o){const f=Math.abs(car.v),x=car.x+Math.sin(car.a)*CC*.45*Math.sign(car.v),y=car.y-Math.cos(car.a)*CC*.45*Math.sign(car.v);car.v*=-.35;/* de frente ou de ré vale igual; só o encostar bem devagar e o meio-fio não tiram coração */
+  if(o.guia||f<BATIDA||inv>0){if(f>12){nota(45,.08,0,'triangle',.25,38);if(!o.guia){chiado(0,.09,700,.5);faisca(x,y,4,['#ffc531','#fff'])}}return}
   inv=1.6;batidas++;treme=.6;faisca(x,y,16,['#ffc531','#fff','#ff8a5c']);chiado(0,.28,420,.9);nota(46,.3,0,'sawtooth',.2,32);diz('Bateu!','#ff9a8a');tira('batida')}
 function estacionou(){const v=alvo();feitas++;dentro=0;car.v=0;faisca(car.x,car.y,20,['#ffc531','#fff','#a8ff9a']);[72,76,79,84].forEach((m,i)=>nota(m,.16,i*.07,'sine',.2));v.feita=true;hud();
   if(feitas>=meta()){fim=.001;bibi();return}tempo=limite();if(baliza())abreVaga();novoDoce();diz(feitas===meta()-1?'Agora na loja!':baliza()?'Que baliza!':sorte(['Boa!','Que baliza!','Perfeito!']),'#a8ff9a')}
@@ -140,7 +143,7 @@ function passo(dt){treme=Math.max(0,treme-dt*2.4);inv=Math.max(0,inv-dt);
   if(intro>0){intro-=dt;return}
   /* direção: acelera, freia sozinho ao soltar, e o volante volta ao centro */
   /* encostando na vaga o carro anda mais manso, para dar tempo de parar */
-  const av=alvo(),perto=Math.hypot(av.x+av.w/2-car.x,av.y+av.h/2-car.y)<(baliza()?190:105)||baliza()&&Math.min(car.x,V-car.x)<GUIA+FAIXA+10,quer=(ped.f?perto?baliza()?112:135:VT:0)-(ped.r?perto&&baliza()?118:VA:0),lado=ped.d-ped.e,ac2=!quer||quer*car.v<0||Math.abs(car.v)>Math.abs(quer)?720:480;car.v+=Math.max(-ac2*dt,Math.min(ac2*dt,quer-car.v));car.d+=Math.max(-6*dt,Math.min(6*dt,lado*VOLANTE-car.d));
+  const av=alvo(),perto=Math.hypot(av.x+av.w/2-car.x,av.y+av.h/2-car.y)<(baliza()?190:105)||baliza()&&Math.min(car.x,V-car.x)<GUIA+FAIXA+10,quer=(ped.f?perto?baliza()?112:135:VT:0)-(ped.r?perto&&baliza()?100:VA:0),lado=ped.d-ped.e,ac2=!quer||quer*car.v<0||Math.abs(car.v)>Math.abs(quer)?720:480;car.v+=Math.max(-ac2*dt,Math.min(ac2*dt,quer-car.v));car.d+=Math.max(-6*dt,Math.min(6*dt,lado*VOLANTE-car.d));
   if(Math.abs(car.v)>.5){const a=car.a+car.v/EIXO*Math.tan(car.d)*dt,m=(car.a+a)/2;let x=car.x+Math.sin(m)*car.v*dt,y=car.y-Math.cos(m)*car.v*dt;
     /* na baliza o pneu escorrega no meio-fio em vez de travar */
     if(baliza()){const c=cantos(corpo(x,y,a)),xs=c.map(p=>p[0]),ys=c.map(p=>p[1]);x+=Math.max(0,GUIA+.5-Math.min(...xs))-Math.max(0,Math.max(...xs)-V+GUIA+.5);y+=Math.max(0,TOPO+.5-Math.min(...ys))-Math.max(0,Math.max(...ys)-M+3.5)}
@@ -152,7 +155,7 @@ function passo(dt){treme=Math.max(0,treme-dt*2.4);inv=Math.max(0,inv-dt);
   /* vaga: o Fusca inteiro dentro da faixa e parado */
   const v=alvo(),ok=cabe();if(ok&&Math.abs(car.v)<6&&!ped.f&&!ped.r){dentro+=dt/.38;if(dentro>=1)return estacionou()}else dentro=Math.max(0,dentro-dt*3);
   const a0=tempo;tempo-=dt;if(tempo<6&&Math.ceil(tempo)!==Math.ceil(a0))nota(81,.07,0,'square',.06);if(tempo<=0){tempo=limite();diz('Demorou!','#ff9a8a');nota(50,.4,0,'sawtooth',.14,36);tira('tempo')}}
-function cabe(){const v=alvo(),f=baliza()?fase<5?15:10:6,fx=v.dir===0?f:6,fy=v.dir?f:6;return cantos(corpo(car.x,car.y,car.a)).every(([x,y])=>x>v.x-fx&&x<v.x+v.w+fx&&y>v.y-fy&&y<v.y+v.h+fy)}
+function cabe(){const v=alvo(),f=baliza()?FOLGA():6,fx=v.dir===0?f:6,fy=v.dir?f:6;return cantos(corpo(car.x,car.y,car.a)).every(([x,y])=>x>v.x-fx&&x<v.x+v.w+fx&&y>v.y-fy&&y<v.y+v.h+fy)}
 
 /* ---------- desenho ---------- */
 function oval(x,y,rx,ry,cor,a=0){g.fillStyle=cor;g.beginPath();g.ellipse(x,y,rx,ry,a,0,7);g.fill()}
