@@ -68,6 +68,7 @@ button:focus-visible{outline:4px solid var(--ouro);outline-offset:2px}
 <script>
 // pasta do jogo, nome, resumo; o primeiro fica fixo no topo com o selo e usa a capa larga (capas/<pasta>-larga.jpg)
 const JOGOS=[
+['estacione-o-fusca','Estacione o Fusca','Pare na vaga sem bater'],
 ['refil-a-vontade','Refil à vontade','Encha o copo na medida'],
 ['fusca-veloz','Fusca Veloz','Corra e desvie'],
 ['corrida-de-chocolates','Corrida de chocolates','Pedale, desvie dos carros e pegue barras'],
@@ -84,8 +85,7 @@ const JOGOS=[
 ['ingles-com-a-vaca','Inglês com a vaca','Aprenda palavras'],
 ['torre-de-chocolate','Torre de chocolate','Empilhe até as estrelas'],
 ['equilibra-o-copo','Equilibra o copo','Não deixe cair'],
-['canos-de-chocolate','Canos de chocolate','Gire e encha o copo'],
-['estacione-o-fusca','Estacione o Fusca','Pare na vaga sem bater']];
+['canos-de-chocolate','Canos de chocolate','Gire e encha o copo']];
 // com número ímpar de jogos na lista, o último ocupa a linha inteira e também usa a capa larga
 const largo=i=>!i||i===JOGOS.length-1&&JOGOS.length%2===0;
 const $=i=>document.getElementById(i);
