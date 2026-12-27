@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inglês com a vaca</title>
+<link rel="icon" href="../icone.png">
+<meta name="description" content="Jogo para aprender palavras em inglês. Aparece uma figura e três nomes em inglês; a cada acerto a vaca bebe um gole de chocolate pelo canudo. Temas como doces, animais, frutas e roupas, com pronúncia em voz. Visual vermelho, com a vaca de óculos escuros.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
+<link rel="stylesheet" href="comum.css">
+<style>
+body{gap:8px;padding:8px 10px 12px}
+header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header img{height:44px;display:block}
+header h1{font-size:26px;color:#fff}
+#som{width:46px;min-height:44px;padding:9px;background:var(--creme);color:var(--choco)}
+#som svg{display:block;width:100%;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#placar{background:var(--creme);border-radius:14px;padding:4px 14px;font-size:20px;box-shadow:0 4px 0 #8f0000}
+#placar span{display:flex;align-items:center;gap:5px}
+#placar svg{width:25px;height:25px;display:block}
+#vid{gap:2px!important}
+#vid .x{opacity:.18;filter:grayscale(1)}
+#pista{flex:1;min-height:0;width:100%;max-width:620px;border-radius:20px;border:4px solid #fff;box-shadow:0 6px 0 #8f0000;touch-action:none;display:block;margin-bottom:4px}
+#aula{flex:1;min-height:0;width:100%;max-width:460px;display:flex;flex-direction:column;gap:10px;position:relative}
+#tempo{flex:none;height:10px;border-radius:5px;background:#7a0505;overflow:hidden}
+#tempo b{display:block;height:100%;background:var(--ouro);border-radius:5px}
+#cima{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 47%;gap:10px}
+#quadroF{position:relative;border-radius:24px;background:var(--creme);color:var(--choco);border:4px solid #fff;box-shadow:0 5px 0 #8f0000;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;transform:none}
+#quadroF.ok{background:#d5f5c8}#quadroF.no{background:#ffd2c4}
+#fig1{flex:1;min-height:0;display:grid;place-items:center;font-size:min(30vw,17vh,128px);line-height:1.1;width:100%}
+#fig1 img,#fig1 svg{height:min(21vh,170px);max-width:100%;display:block}
+#fig1.entra{animation:entra .35s ease-out}
+.palavra{font-size:clamp(26px,8.500vw,40px);color:var(--rubi)}
+#pt{font:900 17px/1.2 Nunito,sans-serif;min-height:2.4em;display:grid;place-content:center;text-align:center}
+#pt b{font:700 24px/1.1 Fredoka,sans-serif;color:var(--rubi)}
+#ladoC{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+#cena{flex:1;min-height:0;width:100%;display:block;overflow:visible}
+#conta{color:#fff;font-size:18px}
+#choco{transition:transform .8s .25s cubic-bezier(.4,.1,.5,1);transform-box:fill-box}
+#sobe{stroke-dasharray:46 22;opacity:0}
+.bebe #sobe{opacity:1;animation:suga .28s linear 4,some .01s 1.12s forwards}
+#bico{opacity:0}.bebe #bico{animation:bico 1.150s}
+#corpo,#cena{transform-box:view-box;transform-origin:50% 100%}
+.bebe #corpo{animation:goles .28s 4 alternate ease-in-out}
+.nao #corpo{animation:nega .22s 3 ease-in-out}
+@keyframes suga{to{stroke-dashoffset:-68}}
+@keyframes some{to{opacity:0}}
+@keyframes bico{0%,92%{opacity:1}100%{opacity:0}}
+@keyframes goles{to{transform:scale(1.015,.985)}}
+@keyframes nega{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+#opcoes{flex:none;display:grid;gap:11px;padding-bottom:9px}
+#opcoes button{min-height:clamp(50px,9vh,66px);font-size:clamp(22px,6.500vw,28px);background:var(--creme);color:var(--choco);box-shadow:0 5px 0 #8f0000;padding:6px}
+#opcoes button.certo{background:#2fae45;color:#fff}#opcoes button.errado{background:#4a1d12;color:#fff;animation:treme .4s}#opcoes button.apaga{opacity:.45}
+.inverso #opcoes{grid-template-columns:1fr 1fr}
+.inverso #opcoes button{font-size:min(17vw,9vh,64px);line-height:1.15;display:grid;place-items:center}
+#opcoes img,#opcoes svg{height:min(17vw,9vh,64px)}
+#fim{display:none}
+.final #cima{grid-template:minmax(0,1fr)/minmax(0,1fr)}.final #quadroF,.final #opcoes,.final #tempo{display:none}
+.final #ladoC{padding-top:22px}.final #conta{display:none}
+.final #cena{animation:pula .5s infinite alternate ease-out}
+.final #fim{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:9px}
+#fim span{background:var(--creme);border-radius:14px;padding:6px 10px;font:700 18px/1.1 Fredoka,sans-serif;display:flex;align-items:center;gap:8px;min-height:44px;animation:entra .35s both}
+#fim i{font-style:normal;font-size:26px;width:32px;text-align:center}#fim i img,#fim i svg{height:32px;display:block;margin:auto}
+#fig .ex{font-size:54px;line-height:1.1}#fig .ex img,#fig .ex svg{height:60px;width:auto}#fig .pal{font:700 24px/1 Fredoka,sans-serif;background:var(--rubi);color:#fff;border-radius:12px;padding:12px 14px}#fig .seta{font-size:26px;color:var(--rubi)}
+@keyframes entra{from{transform:scale(.3);opacity:.2}}
+@keyframes treme{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pula{from{transform:scale(1.03,.97)}to{transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){#aula *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<div id="placar" class="n"><b id="moe"></b><span id="vid" aria-label="Vidas"></span></div>
+<main id="aula"><div id="tempo"><b></b></div><div id="cima"><button id="quadroF" aria-label="Figura. Toque para ouvir"><span id="fig1"></span><span id="pt" role="status"></span></button><div id="ladoC"><svg id="cena" viewBox="0 0 642 1016" role="img" aria-label="Vaca bebendo chocolate no canudo"><defs><clipPath id="cc"><path d="M130 560h380l-52 440H182z"/></clipPath></defs><g id="corpo"><image href="vaca.webp" width="642" height="732"/><path d="M100 690h478l-20 326H140z" fill="#e00404" stroke="#140a08" stroke-width="8"/><g id="bico"><path d="M212 326q60 14 128-6q60-22 84-60q4 90-50 134q-60 34-112-6q-34-24-50-62z" fill="#fff"/><ellipse cx="318" cy="368" rx="33" ry="27" fill="#ff8f86" stroke="#140a08" stroke-width="8"/></g></g><path d="M130 560h380l-52 440H182z" fill="#fff4e0"/><g clip-path="url(#cc)"><g id="choco"><rect x="120" y="590" width="400" height="420" fill="#6b3016"/><path d="M120 600q50-26 100 0t100 0 100 0 100 0v26H120z" fill="#8d441d"/></g></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M320 368L352 470V960" stroke="#140a08" stroke-width="38"/><path d="M320 368L352 470V960" stroke="#fff" stroke-width="26"/><path d="M320 368L352 470V960" stroke="#ffc531" stroke-width="26" stroke-dasharray="20 44" stroke-linecap="butt"/><path id="sobe" d="M352 960V470L320 368" stroke="#6b3016" stroke-width="17"/></g><path d="M130 560h380l-52 440H182z" fill="none" stroke="#4a0a08" stroke-width="30" stroke-linejoin="round"/><path d="M130 560h380l-52 440H182z" fill="none" stroke="#e01010" stroke-width="16" stroke-linejoin="round"/><path d="M146 700h348l-15 130H161z" fill="#d90000"/><image href="logo.png" x="196" y="712" width="248" height="106"/></svg><b id="conta" class="n"></b></div></div><div id="opcoes"></div><div id="fim"></div></main>
+<script src="comum.js"></script>
+<script>
+/* Aula de inglês: a cada resposta certa a vaca bebe um gole pelo canudo; o copo vazio encerra a fase */
+const COPOF='<svg viewBox="0 0 26 26"><path d="M5 8h16l-2.500 17h-11z" fill="#e01010" stroke="#4a0a08" stroke-width="1.500"/><path d="M4 4.500h18v4H4zM6.500 1h13v4h-13z" fill="#2b2b2f"/></svg>';
+const lista=s=>s.split(';').map(x=>x.split(','));
+/* figura, inglês, português */
+const TEMAS=[
+ ['Chocolataria',lista('🍫,Chocolate,Chocolate;copo,Cup,Copo;vaca,Cow,Vaca;🥛,Milk,Leite;🍪,Cookie,Biscoito;🎂,Cake,Bolo;🍓,Strawberry,Morango;🍬,Candy,Bala;🍦,Ice cream,Sorvete;🍩,Donut,Rosquinha;🍯,Honey,Mel;🎁,Gift,Presente')],
+ ['Animais',lista('🐶,Dog,Cachorro;🐱,Cat,Gato;🐦,Bird,Pássaro;🐟,Fish,Peixe;🐴,Horse,Cavalo;🐷,Pig,Porco;🐘,Elephant,Elefante;🦁,Lion,Leão;🐸,Frog,Sapo;🐰,Rabbit,Coelho;🐵,Monkey,Macaco;🐿️,Squirrel,Esquilo')],
+ ['Frutas',lista('🍎,Apple,Maçã;🍌,Banana,Banana;🍇,Grapes,Uvas;🍊,Orange,Laranja;🍉,Watermelon,Melancia;🍍,Pineapple,Abacaxi;🍋,Lemon,Limão;🍑,Peach,Pêssego;🍐,Pear,Pera;🍒,Cherry,Cereja;🥝,Kiwi,Kiwi;🥥,Coconut,Coco')],
+ ['Coisas de casa',lista('🛏️,Bed,Cama;🪑,Chair,Cadeira;🚪,Door,Porta;🔑,Key,Chave;💡,Light bulb,Lâmpada;📺,Television,Televisão;🛋️,Sofa,Sofá;⏰,Clock,Relógio;📞,Telephone,Telefone;🥄,Spoon,Colher;🧹,Broom,Vassoura;🛁,Bathtub,Banheira')],
+ ['Comidas',lista('🍞,Bread,Pão;🧀,Cheese,Queijo;🥚,Egg,Ovo;🍚,Rice,Arroz;🍕,Pizza,Pizza;🥕,Carrot,Cenoura;💧,Water,Água;🍗,Chicken,Frango;🥔,Potato,Batata;🌽,Corn,Milho;🍿,Popcorn,Pipoca;🥪,Sandwich,Sanduíche')],
+ ['Roupas',lista('👕,Shirt,Camisa;👖,Pants,Calça;👗,Dress,Vestido;👟,Sneakers,Tênis;🧦,Socks,Meias;🧢,Cap,Boné;🧤,Gloves,Luvas;🧣,Scarf,Cachecol;👓,Glasses,Óculos;👢,Boots,Botas;🧥,Coat,Casaco;👜,Bag,Bolsa')],
+ ['Transportes',lista('🚗,Car,Carro;🚌,Bus,Ônibus;✈️,Airplane,Avião;🚲,Bicycle,Bicicleta;🚂,Train,Trem;🚢,Ship,Navio;🏍️,Motorcycle,Moto;🚁,Helicopter,Helicóptero;🚚,Truck,Caminhão;🚀,Rocket,Foguete;🚜,Tractor,Trator;🚑,Ambulance,Ambulância')],
+ ['Natureza',lista('☀️,Sun,Sol;🌙,Moon,Lua;⭐,Star,Estrela;🌧️,Rain,Chuva;🌳,Tree,Árvore;🌻,Flower,Flor;⛰️,Mountain,Montanha;🌊,Wave,Onda;🔥,Fire,Fogo;❄️,Snow,Neve;🌈,Rainbow,Arco-íris;☁️,Cloud,Nuvem')],
+ ['Escola',lista('📖,Book,Livro;✏️,Pencil,Lápis;🖊️,Pen,Caneta;🎒,Backpack,Mochila;✂️,Scissors,Tesoura;📏,Ruler,Régua;💻,Computer,Computador;🏫,School,Escola;🗺️,Map,Mapa;🎨,Paint,Tinta;🌍,World,Mundo;🎵,Music,Música')]];
+const META=8,maxVidas=3;
+let fase=1,vidas=3,on=false,fim=0,fila=[],certo=null,feitas=0,travado=true,resta=0,limite=0,espera=0,depois=null,ant=0,aprendidas=[];
+const tema=()=>TEMAS[(fase-1)%TEMAS.length],inverso=()=>Math.floor((fase-1)/TEMAS.length)%2===1;
+const mistura=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const figura=f=>f==='vaca'?'<img src="vaca.webp" alt="">':f==='copo'?COPOF:f;
+const CORACAO='<svg viewBox="0 0 64 64"><path d="M32 58C10 43 4 32 4 21 4 5 25 2 32 15 39 2 60 5 60 21c0 11-6 22-28 37z" fill="#e8002c" stroke="#8f0000" stroke-width="4"/></svg>';
+function hud(){$('fase').textContent='Fase '+fase;$('moe').textContent=tema()[0];$('vid').innerHTML=Array.from({length:maxVidas},(_,i)=>`<i class="${i<vidas?'':'x'}">${CORACAO}</i>`).join('');
+  $('choco').style.transform=`translateY(${feitas/META*100}%)`;$('conta').textContent=`${feitas} de ${META} goles`}
+/* pronúncia: usa a voz em inglês do aparelho, quando existe */
+let voz=null;const vozes=()=>{try{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voz=v.find(v=>/en.US/i.test(v.lang))||v[0]||null}catch{}};
+vozes();try{speechSynthesis.addEventListener('voiceschanged',vozes)}catch{}
+function fala(s){if(mudo||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-US';if(voz)u.voice=voz;u.rate=.8;speechSynthesis.speak(u)}catch{}}
+
+/* ---------- regras ---------- */
+function zera(f){fase=f;vidas=maxVidas;feitas=0;fim=0;aprendidas=[];fila=mistura(tema()[1]).slice(0,META);limite=f<3?0:Math.max(6,15-f);espera=0;depois=null;$('aula').className=inverso()?'inverso':'';$('cena').setAttribute('class','');hud();pergunta()}
+function comeca(f){try{localStorage.setItem('ingles-vaca-fase',f)}catch{}zera(f);on=true;if(inverso())fala(certo[1])}
+function recado(f){zera(f);
+  carta({fig:`<span class="ex">${figura(tema()[1][0][0])}</span><span class="seta">➜</span><span class="ex pal">${tema()[1][0][1]}</span>`,tit:f===1?'Inglês com a vaca':'Fase '+f,
+    txt:inverso()?'Leia e ouça a palavra em inglês. Depois toque na figura certa!':'Olhe a figura e toque no nome certo em inglês.',
+    extra:`Tema: ${tema()[0]}. A cada acerto a vaca bebe um gole de chocolate. Acerte ${META} para ela beber tudo!${limite?` Você tem ${limite} segundos por palavra.`:''}`,
+    bots:[['Começar',()=>comeca(f)],...(f>1&&!ja?[['Voltar à fase 1',()=>recado(1)]]:[])]});ja=true}
+let ja=false;
+function perdeu(){on=false;const f=fase;carta({tit:'Quase lá!',txt:`A vaca bebeu ${feitas} de ${META} goles e ainda sobrou chocolate no copo.`,extra:certo?`Para lembrar: ${certo[2]} em inglês é ${certo[1]}.`:'',bots:[['Tentar de novo',()=>recado(f)]]})}
+function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas),tit:'Bebeu tudo!',txt:`Você aprendeu ${META} palavras em inglês e a vaca bebeu o copo inteiro de chocolate!`,extra:'Próximo tema: '+TEMAS[f%TEMAS.length][0],bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
+function pergunta(){certo=fila[0];travado=false;resta=limite;
+  const inv=inverso();$('fig1').innerHTML=inv?`<b class="palavra">${certo[1]}</b>`:figura(certo[0]);$('fig1').classList.remove('entra');$('fig1').offsetWidth;$('fig1').classList.add('entra');
+  $('pt').textContent=inv?'Qual é a figura?':'Como se chama em inglês?';$('quadroF').className='';
+  const ops=mistura([certo,...mistura(tema()[1].filter(x=>x!==certo)).slice(0,inv?3:2)]);
+  $('opcoes').replaceChildren(...ops.map(o=>{const b=document.createElement('button');if(inv){b.innerHTML=figura(o[0]);b.setAttribute('aria-label',o[2])}else b.textContent=o[1];b.dataset.n=o[1];b.onclick=()=>responde(b);return b}));
+  $('tempo').style.visibility=limite?'visible':'hidden';$('tempo').firstElementChild.style.width='100%';if(on&&inv)setTimeout(()=>fala(certo[1]),250)}
+function responde(b){if(!on||travado||fim)return;acorda();travado=true;const ok=b?.dataset.n===certo[1];
+  for(const o of $('opcoes').children)o.classList.add(o.dataset.n===certo[1]?'certo':o===b?'errado':'apaga');
+  $('quadroF').className=ok?'ok':'no';if(inverso())$('fig1').innerHTML=figura(certo[0]);$('pt').innerHTML=`<b>${certo[1]}</b> = ${certo[2]}`;
+  if(ok){feitas++;aprendidas.push(certo);fila.shift();nota(79,.12,0,'square',.09);nota(84,.2,.1,'square',.09);$('cena').setAttribute('class','bebe');gole();hud()}
+  else{vidas--;fila.push(fila.shift());nota(48,.4,0,'sawtooth',.16,36);nota(47,.4,0,'square',.07,35);navigator.vibrate?.(150);$('cena').setAttribute('class','nao');hud()}
+  setTimeout(()=>fala(certo[1]),ok?1150:450);
+  espera=ok?2.3:2.8;depois=()=>{$('cena').setAttribute('class','');if(vidas<=0)perdeu();else if(feitas>=META)final();else pergunta()}}
+/* som do gole: chupa pelo canudo e engole */
+function gole(){for(let i=0;i<9;i++)chiado(.2+i*.07,.09,700+i*130+Math.random()*200,.3);for(const a of[.95,1.1]){nota(62,.09,a,'sine',.3,50);nota(50,.07,a+.05,'sine',.2,60)}}
+/* fim da fase: a vaca termina o copo e as palavras aprendidas aparecem */
+function final(){fim=.001;$('aula').className='final';for(let i=0;i<8;i++)chiado(i*.06,.05,1100+i%2*900,.35);$('fim').innerHTML=aprendidas.map((a,i)=>`<span style="animation-delay:${i*.16}s"><i>${figura(a[0])}</i>${a[1]}</span>`).join('');aprendidas.forEach((_,i)=>nota([60,62,64,65,67,69,71,72][i%8]+12,.18,i*.16,'triangle',.16));[72,76,79,84].forEach((m,i)=>nota(m,.3,1.5+i*.12,'square',.08))}
+function passo(dt){if(fim){fim+=dt;if(fim>4.2){fim=9;venceu()}return}
+  if(depois){if((espera-=dt)<=0){const f=depois;depois=null;f()}return}
+  if(limite&&!travado){const a=resta;resta-=dt;$('tempo').firstElementChild.style.width=Math.max(0,resta/limite*100)+'%';if(resta<3&&Math.ceil(a)!==Math.ceil(resta))nota(88,.05,0,'sine',.12);if(resta<=0)responde(null)}}
+function quadro(ms){const dt=Math.min(.05,(ms-ant)/1000||0);ant=ms;if(on)passo(dt);requestAnimationFrame(quadro)}
+
+/* música calma */
+let n=0,q=0;const MEL=[72,0,76,0,79,0,76,0,77,0,81,0,79,0,0,0,74,0,77,0,81,0,77,0,76,0,74,0,72,0,0,0];
+setInterval(()=>{if(!on||mudo||!ac||ac.state!=='running'){q=0;return}q=Math.max(q,ac.currentTime+.05);
+  while(q<ac.currentTime+.3){const b=q-ac.currentTime;if(MEL[n%32])nota(MEL[n%32],.25,b,'triangle',.045);if(n%4===0)nota([48,53,55,48][(n>>3)%4],.3,b,'sine',.09);n++;q+=.2}},100);
+$('quadroF').onclick=()=>{if(!on)return;acorda();if(travado||inverso())fala(certo[1]);else{$('pt').textContent='Escolha uma resposta primeiro!'}};
+addEventListener('keydown',e=>{const b=$('opcoes').children[+e.key-1];if(b&&on)responde(b)});
+$('som').onclick=()=>{mudo=!mudo;if(mudo&&saida)saida.disconnect();$('som').setAttribute('aria-pressed',!mudo);$('ondas').style.display=mudo?'none':'';$('xis').style.display=mudo?'':'none';acorda();nota(76);$('som').blur()};
+$('som').addEventListener('click',()=>{if(mudo)try{speechSynthesis.cancel()}catch{}});
+function liga(d){let f=1;try{f=+localStorage.getItem('ingles-vaca-fase')||1}catch{}recado(d?.fase||f);
+  if(d?.feitas>0){vidas=d.vidas;feitas=d.feitas;fila=d.fila.map(p=>tema()[1].find(x=>x[1]===p));aprendidas=tema()[1].filter(x=>!d.fila.includes(x[1])).slice(0,feitas);hud();pergunta();carta({tit:'Aula em pausa',txt:'Continue de onde parou!',bots:[['Continuar',()=>{on=true}]]})}
+  requestAnimationFrame(quadro)}
+const quente=window.claude?.hot;
+quente?.snapshot?.(()=>on&&!fim&&!depois?{fase,vidas,feitas,fila:fila.map(x=>x[1])}:{fase});
+/* dentro da tela de jogos o aviso de "pronto" pode não chegar: nesse caso o jogo começa sozinho */
+let ligou=false;const ligar=d=>{if(!ligou){ligou=true;liga(d)}};
+if(quente?.ready){try{quente.ready(ligar)}catch{}setTimeout(ligar,600)}else ligar(quente?.data);
+</script>
+</body>
+</html>

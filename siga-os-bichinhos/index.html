@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siga os bichinhos</title>
+<link rel="icon" href="../icone.png">
+<meta name="description" content="Jogo da memória de sequência, em português. A vaca, o cachorro, o papagaio e o esquilo da Choco Outlet acendem em uma ordem e você toca neles na mesma ordem. Visual vermelho.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
+<link rel="stylesheet" href="comum.css">
+<style>
+body{gap:8px;padding:8px 10px 12px}
+header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header img{height:44px;display:block}
+header h1{font-size:26px;color:#fff}
+#som{width:46px;min-height:44px;padding:9px;background:var(--creme);color:var(--choco)}
+#som svg{display:block;width:100%;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#placar{background:var(--creme);border-radius:14px;padding:4px 14px;font-size:20px;box-shadow:0 4px 0 #8f0000}
+#placar span{display:flex;align-items:center;gap:5px}
+#placar svg{width:25px;height:25px;display:block}
+#vid{gap:2px!important}
+#vid .x{opacity:.18;filter:grayscale(1)}
+#pista{flex:1;min-height:0;width:100%;max-width:620px;border-radius:20px;border:4px solid #fff;box-shadow:0 6px 0 #8f0000;touch-action:none;display:block;margin-bottom:4px}
+.turma{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.turma span{position:relative;border-radius:14px;height:74px;overflow:hidden;display:flex;justify-content:center;align-items:flex-end}.turma img{height:68px;max-width:none}.turma b{position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;font:700 15px/22px Fredoka,sans-serif}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<div id="placar" class="n"><span><b id="moe">Rodada 1</b></span><span id="vid" aria-label="Vidas"></span></div>
+<canvas id="pista" aria-label="Jogo: olhe a ordem dos bichinhos e toque na mesma ordem"></canvas>
+<script src="comum.js"></script>
+<script>
+const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
+const V=420,img=f=>{const i=new Image();i.src=f+'.webp';return i};
+/* cada bicho tem cor, nota e um som só dele */
+const BICHOS=[
+  {n:'vaca',i:vaca,c:'#ff4038',e:'#c40009',m:60,som(){nota(50,.5,0,'sawtooth',.09,45);nota(62,.45,0,'triangle',.2,57)}},
+  {n:'cachorro',i:img('cachorro'),c:'#ffc531',e:'#e08a00',m:64,som(){for(const a of[0,.17]){nota(62,.12,a,'square',.1,48);chiado(a,.08,900,.4)}}},
+  {n:'papagaio',i:img('papagaio'),c:'#4ab4ff',e:'#0a6fd0',m:67,som(){nota(86,.16,0,'sawtooth',.07,95);nota(93,.22,.15,'sawtooth',.07,80)}},
+  {n:'esquilo',i:img('esquilo'),c:'#6fd66a',e:'#1f9440',m:72,som(){for(const a of[0,.09,.18])nota(91,.06,a,'square',.07,98)}}];
+let H=700,fase=1,vidas=3,on=false,seq=[],vez=0,modo='pausa',relogio=0,aceso=-1,brilho=[0,0,0,0],k=0,fim=0,erro=0,t=0,ant=0,chuva=[],aviso='',avisoT=0,passoF=0;
+const maxVidas=3,meta=()=>Math.min(12,3+fase),tempo=()=>Math.max(.7,1.08-fase*.03);
+function tam(){const r=Math.min(3,devicePixelRatio||1),w=tela.clientWidth,h=tela.clientHeight,s=w/V;tela.width=w*r;tela.height=h*r;g.setTransform(r*s,0,0,r*s,0,0);H=h/s}
+const CORACAO='<svg viewBox="0 0 64 64"><path d="M32 58C10 43 4 32 4 21 4 5 25 2 32 15 39 2 60 5 60 21c0 11-6 22-28 37z" fill="#e8002c" stroke="#8f0000" stroke-width="4"/></svg>';
+const feitas=()=>Math.max(0,seq.length-2+(fim?1:0)),rodadas=()=>meta()-1;
+function hud(){$('fase').textContent='Fase '+fase;$('moe').textContent=`Rodada ${Math.min(rodadas(),seq.length-1)} de ${rodadas()}`;$('vid').innerHTML=Array.from({length:maxVidas},(_,i)=>`<i class="${i<vidas?'':'x'}">${CORACAO}</i>`).join('')}
+
+/* ---------- regras ---------- */
+/* sorteia sem repetir o mesmo bicho três vezes seguidas */
+function mais(){let n;do n=Math.random()*4|0;while(seq.length>1&&n===seq.at(-1)&&n===seq.at(-2));seq.push(n)}
+function zera(f){fase=f;vidas=maxVidas;seq=[];mais();mais();if(seq[0]===seq[1])seq[1]=(seq[1]+1)%4;vez=0;modo='pausa';relogio=1;aceso=-1;brilho=[0,0,0,0];k=0;fim=0;erro=0;chuva=[];avisoT=0;hud()}
+function comeca(f){try{localStorage.setItem('bichinhos-vaca-fase',f)}catch{}zera(f);on=true}
+function recado(f){zera(f);
+  carta({fig:'<div class="turma">'+BICHOS.map((b,i)=>`<span style="background:${b.c}"><img src="${b.n}.webp" alt="${b.n}"><b>${i+1}</b></span>`).join('')+'</div>',tit:f===1?'Siga os bichinhos':'Fase '+f,txt:'Olhe a ordem em que os bichinhos acendem. Depois toque neles na mesma ordem.',extra:`Acerte ${rodadas()} rodadas. A cada rodada entra mais um bichinho na dança!`,bots:[['Começar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
+function perdeu(){on=false;const f=fase;carta({tit:'Quase lá!',txt:`A turma se perdeu na dança. Você chegou até ${seq.length} bichinhos seguidos.`,extra:'Dica: fale o nome dos bichinhos em voz alta enquanto eles acendem.',bots:[['Tentar de novo',()=>recado(f)]]})}
+function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas),tit:'Dança completa!',txt:`Você seguiu ${meta()} bichinhos sem se perder e a turma fez o show da fase ${f}!`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
+function acende(n){aceso=n;brilho[n]=1;BICHOS[n].som();nota(BICHOS[n].m,.35,0,'sine',.22)}
+const diz=(s,v=1)=>{aviso=s;avisoT=v};
+function toca(n){if(!on||fim||modo!=='jogar')return;
+  if(n!==seq[vez]){vidas--;hud();erro=.6;aceso=n;brilho[n]=1;nota(46,.5,0,'sawtooth',.2,34);nota(47,.5,0,'square',.08,33);navigator.vibrate?.(180);diz(vidas>0?'Ops! Olhe de novo':'Ops!',1.3);modo='pausa';relogio=1.6;return}
+  acende(n);
+  if(++vez===seq.length){modo='pausa';relogio=1.15;if(seq.length>=meta()){fim=.001;hud();return}
+    [76,79,84].forEach((m,i)=>nota(m,.14,.25+i*.08,'square',.06));diz(['Muito bem!','Isso aí!','Arrasou!','Boa!'][Math.random()*4|0],1);mais()}
+}
+function passo(dt){
+  if(erro>0)erro-=dt;
+  if(fim){const a=fim;fim+=dt;
+    /* o show: todos dançam na ordem e chovem barras de chocolate */
+    if(a>.7&&fim<3.6&&(passoF-=dt)<=0){passoF=.2;brilho[k%4]=1;nota([60,64,67,72,76,72,67,64][k%8]+12,.2,0,'triangle',.14);nota([48,48,53,55][(k>>2)%4],.18,0,'sine',.14);if(k%2)chiado(0,.05,5000,.12,'highpass');k++}
+    if(fim>.8&&Math.random()<dt*16)chuva.push({x:Math.random()*V,y:-40,v:190+Math.random()*150,a:Math.random()*6,r:(Math.random()-.5)*5,e:.5+Math.random()*.4});
+    if(fim>4.2){fim=9;venceu()}return}
+  if((relogio-=dt)>0||modo==='jogar')return;
+  if(modo==='pausa'){if(vidas<=0)return perdeu();aceso=-1;k=0;vez=0;hud();modo='ver';relogio=.8}
+  else if(aceso>=0){aceso=-1;relogio=Math.max(.25,.42-fase*.015)}
+  else if(k<seq.length){acende(seq[k++]);relogio=tempo()}
+  else{modo='jogar';vez=0;nota(84,.1,0,'sine',.12)}
+}
+
+/* ---------- desenho ---------- */
+function oval(x,y,rx,ry,cor,a=0){g.fillStyle=cor;g.beginPath();g.ellipse(x,y,rx,ry,a,0,7);g.fill()}
+function caixa(x,y,w,h,cor,r=0){g.fillStyle=cor;g.beginPath();r?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()}
+function linha(p){p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]))}
+function risco(p,cor,w){g.strokeStyle=cor;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();linha(p);g.stroke()}
+function poli(cor,p){g.fillStyle=cor;g.beginPath();linha(p);g.closePath();g.fill()}
+function traco(cor,fn,w=2.5){g.beginPath();fn();g.lineJoin=g.lineCap='round';g.strokeStyle='#140a08';g.lineWidth=w*2;g.stroke();g.fillStyle=cor;g.fill()}
+const fecha=p=>()=>{linha(p);g.closePath()};
+const giraEm=(x,y,a,fn)=>{g.save();g.translate(x,y);g.rotate(a);fn();g.restore()};
+function escreve(s,y,z,cor='#fff'){g.font=`700 ${z}px Fredoka,Nunito,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=z*.24;g.strokeStyle='#4a1d12';g.strokeText(s,V/2,y);g.fillStyle=cor;g.fillText(s,V/2,y)}
+function barra(x,y,a,e=1){giraEm(x,y,a,()=>{g.scale(e,e);caixa(-15,-24,30,50,'#140a08',5);caixa(-13,-22,26,46,'#8d441d',3);for(let l=0;l<2;l++)for(let q=0;q<2;q++){caixa(-11.5+q*12,-20+l*12,11,10.5,'#b5653a',2);caixa(-10+q*12,-18.5+l*12,8,2.5,'#d08a52',1)}
+  poli('#e80f0f',[[-14,5],[-9,1],[-4.5,5],[0,1],[4.5,5],[9,1],[14,5],[14,24.5],[-14,24.5]]);caixa(-14,11,28,8,'#ffc531');if(logo.naturalWidth)g.drawImage(logo,-9,11.5,18,7)})}
+const TOPO=92,lugar=n=>{const w=(V-36)/2,h=(H-TOPO-24)/2;return[12+n%2*(w+12),TOPO+Math.floor(n/2)*(h+12),w,h]};
+function carteira(n){const[x,y,w,h]=lugar(n),b=BICHOS[n],u=brilho[n],apaga=modo==='jogar'||fim?1:.62,e=erro>0&&aceso===n;
+  g.save();g.translate(x+w/2+(e?Math.sin(t*60)*5:0),y+h/2);const s=1+u*.035;g.scale(s,s);g.translate(-w/2,-h/2);
+  caixa(-2,3,w+4,h+4,'#4a0505',26);const m=g.createRadialGradient(w/2,h*.45,10,w/2,h*.45,h*.8);m.addColorStop(0,u>.05?'#fff':b.c);m.addColorStop(u>.05?.55:.5,b.c);m.addColorStop(1,b.e);g.globalAlpha=1;caixa(0,0,w,h,e?'#4a1d12':m,24);
+  g.save();g.beginPath();g.roundRect(0,0,w,h,24);g.clip();if(u>.05){g.translate(w/2,h*.45);g.globalAlpha=u*.55;for(let i=0;i<10;i++){g.rotate(.6283);poli('#fff',[[0,0],[-14,-h],[14,-h]])}g.setTransform(g.getTransform());g.globalAlpha=1}g.restore();
+  g.save();g.beginPath();g.roundRect(0,-60,w,h+60,24);g.clip();const im=b.i;if(im.naturalWidth){const L=Math.min(w*1.02,h*.86*im.naturalWidth/im.naturalHeight)*(1+u*.09),A=L*im.naturalHeight/im.naturalWidth,pula=u*Math.abs(Math.sin(t*13))*14+(fim>.7?Math.abs(Math.sin(t*7+n*1.4))*14:0);g.translate(w/2,h+6);g.rotate((u>.05||fim>.7?Math.sin(t*11+n)*.05:Math.sin(t*2+n)*.012));g.drawImage(im,-L/2,-A-pula+4,L,A+4)}g.restore();
+  if(apaga<1&&u<.05){g.globalAlpha=.34;caixa(0,0,w,h,'#2a0505',24);g.globalAlpha=1}
+  g.lineWidth=5+u*4;g.strokeStyle=u>.05?'#fff6c8':'#fff';g.beginPath();g.roundRect(0,0,w,h,24);g.stroke();g.restore()}
+function placaVez(){const j=modo==='jogar',s=fim?'Show da turma!':avisoT>0?aviso:j?'Sua vez!':modo==='ver'?'Olhe a ordem…':'Prepare-se…',c=fim||avisoT>0&&!erro?'#ffc531':j?'#2fae45':'#fff4e0';
+  caixa(12,10,V-24,44,'#4a0505',22);caixa(14,10,V-28,40,c,20);g.font='700 25px Fredoka,Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=j&&!(avisoT>0)?'#fff':'#4a1d12';g.fillText(s,V/2,31);
+  /* bolinhas: quantos bichinhos já foram repetidos */
+  const n=seq.length,p=Math.min(26,(V-60)/n),x0=V/2-(n-1)*p/2;for(let i=0;i<n;i++){const ok=fim||(j&&i<vez),v=modo==='ver'&&i<k;oval(x0+i*p,72,9,9,'#4a0505');oval(x0+i*p,72,7,7,ok?'#5bd45b':v?'#ffc531':'#fff4e0')}}
+function desenhar(){
+  g.fillStyle='#b01010';g.fillRect(0,0,V,H);g.save();g.translate(V/2,H*.5);for(let i=0;i<24;i++){g.rotate(.2618);poli(i%2?'#c41818':'#a50d0d',[[0,0],[-60,-H],[60,-H]])}g.restore();
+  for(let n=0;n<4;n++)carteira(n);
+  if(fim)for(const b of chuva)barra(b.x,b.y,b.a,b.e);
+  placaVez();
+  if(fim>1){const y=TOPO+(H-TOPO)/2-6;escreve('Dança completa!',y,50,'#ffe98a')}
+}
+function quadro(ms){const dt=Math.min(.05,(ms-ant)/1000||0);ant=ms;t+=dt;if(on)passo(dt);if(avisoT>0)avisoT-=dt;
+  for(let n=0;n<4;n++)brilho[n]=Math.max(0,aceso===n&&modo==='ver'?1:brilho[n]-dt*3.4);
+  for(const b of chuva){b.y+=b.v*dt;b.a+=b.r*dt}chuva=chuva.filter(b=>b.y<H+50);desenhar();requestAnimationFrame(quadro)}
+
+/* ---------- controles ---------- */
+tela.onpointerdown=ev=>{acorda();const r=tela.getBoundingClientRect(),s=V/tela.clientWidth,x=(ev.clientX-r.left-tela.clientLeft)*s,y=(ev.clientY-r.top-tela.clientTop)*s;for(let n=0;n<4;n++){const[a,b,w,h]=lugar(n);if(x>=a&&x<=a+w&&y>=b&&y<=b+h)toca(n)}};
+tela.oncontextmenu=e=>e.preventDefault();addEventListener('keydown',e=>{const n=+e.key-1;if(n>=0&&n<4&&!e.repeat){acorda();toca(n)}});
+$('som').onclick=()=>{mudo=!mudo;if(mudo&&saida)saida.disconnect();$('som').setAttribute('aria-pressed',!mudo);$('ondas').style.display=mudo?'none':'';$('xis').style.display=mudo?'':'none';acorda();nota(76);$('som').blur()};
+new ResizeObserver(tam).observe(tela);tam();
+function liga(d){let f=1;try{f=+localStorage.getItem('bichinhos-vaca-fase')||1}catch{}recado(d?.fase||f);
+  if(d?.seq?.length>2){seq=d.seq;vidas=d.vidas;hud();carta({tit:'Dança em pausa',txt:'Continue de onde parou: olhe a ordem e repita!',bots:[['Continuar',()=>{on=true}]]})}
+  requestAnimationFrame(quadro)}
+const quente=window.claude?.hot;
+quente?.snapshot?.(()=>on&&!fim?{fase,seq,vidas}:{fase});
+/* dentro da tela de jogos o aviso de "pronto" pode não chegar: nesse caso o jogo começa sozinho */
+let ligou=false;const ligar=d=>{if(!ligou){ligou=true;liga(d)}};
+if(quente?.ready){try{quente.ready(ligar)}catch{}setTimeout(ligar,600)}else ligar(quente?.data);
+</script>
+</body>
+</html>
