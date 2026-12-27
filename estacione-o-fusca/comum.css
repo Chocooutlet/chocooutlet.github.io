@@ -1,0 +1,49 @@
+/* Visual comum dos jogos Choco Outlet */
+:root{color-scheme:light;--choco:#4a1d12;--creme:#fff4e0;--rubi:#d90000;--ouro:#ffc531}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:repeating-conic-gradient(from 0deg at 50% 38%,#d90000 0 10deg,#e81414 10deg 20deg);color:var(--choco);font:700 16px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+h1,h2,.n{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.05;margin:0}
+[hidden]{display:none!important}
+button{font:700 19px/1.1 Fredoka,Nunito,sans-serif;border:0;border-radius:16px;min-height:48px;padding:10px 22px;background:var(--rubi);color:#fff;box-shadow:0 5px 0 #8f0000;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #8f0000}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+#fogos{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
+#veu{position:fixed;inset:0;z-index:9;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px;background:#4a1d12b8;overflow:auto}
+#carta{grid-template-columns:minmax(0,1fr);width:100%;max-width:370px;background:var(--creme);border-radius:28px;padding:0 22px 26px;text-align:center;display:grid;gap:14px;justify-items:center;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 0 #240a05}
+#capa{width:calc(100% + 44px);margin:0 -22px;padding-top:14px;display:grid;justify-items:center;gap:8px;background:repeating-conic-gradient(from 0deg at 50% 65%,#d90000 0 12deg,#ea1a1a 12deg 24deg)}
+#capa.festa{padding-top:22px}
+#capa .lg{height:58px}
+#heroi{transform-origin:50% 100%;margin-bottom:-6px;height:clamp(110px,25vh,190px);display:block}
+#heroi.festa{animation:festa .55s infinite alternate cubic-bezier(.3,0,.4,1)}
+@keyframes festa{0%{transform:scale(1.04,.94) rotate(-3deg)}100%{transform:translateY(-14px) rotate(4deg)}}
+#carta h2{font-size:34px;color:var(--rubi)}
+#carta p{margin:0}
+#carta #extra{background:#ffe3a3;border-radius:14px;padding:8px 12px;font-size:15px}
+#fig{display:flex;justify-content:center;align-items:center;gap:10px}
+#fig svg{width:62px;height:62px}
+#fig:empty{display:none}
+#botoes{display:flex;gap:12px;width:100%}
+#botoes button{flex:1;padding-inline:10px}
+#botoes .b2{background:var(--choco);box-shadow:0 5px 0 #240a05}
+@media(max-height:600px){#carta{gap:9px;padding-bottom:18px}#capa .lg{height:40px}#heroi{height:100px}#carta h2{font-size:28px}#fig svg{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){#heroi{animation:none!important}}
+#ajuda{font-size:15px;line-height:1.05;width:78px;min-height:44px;padding:5px 8px;margin-left:auto;border-radius:14px;background:var(--ouro);color:var(--choco);box-shadow:0 4px 0 #b97a00}
+header{gap:8px!important}
+@media(max-width:380px){header img{height:36px!important}header h1{font-size:21px!important;white-space:nowrap}}
+/* cartão de derrota */
+#carta:has(#feito) #fig{width:100%}
+#feito{display:grid;justify-items:center;gap:5px;width:100%}
+#feito b{font:700 clamp(74px,25vw,108px)/.9 Fredoka,Nunito,sans-serif;color:var(--rubi);font-variant-numeric:tabular-nums}
+#feito span{font-size:18px}
+#feito i{width:100%;height:16px;border-radius:9px;background:#e4cfae;overflow:hidden}
+#feito u{display:block;height:100%;border-radius:9px;background:var(--ouro);animation:enche .9s cubic-bezier(.2,.7,.3,1)}
+@keyframes enche{from{width:0}}
+#carta:has(#feito) #capa .lg{display:none}
+#carta:has(#feito) #heroi{height:clamp(84px,17vh,140px)}
+#carta:has(#feito) h2{font-size:28px}
+#botoes.espera{visibility:hidden}
+#botoes.chega{animation:chega .35s cubic-bezier(.2,1.5,.5,1)}
+@keyframes chega{from{transform:scale(.7);opacity:0}}
+@media(max-height:600px){#carta:has(#feito) #heroi{height:70px}#feito b{font-size:68px}#feito span{font-size:16px}#feito i{height:12px}#carta:has(#feito) h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){#feito u,#botoes.chega{animation:none}}

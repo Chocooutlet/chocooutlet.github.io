@@ -34,7 +34,8 @@ button:focus-visible{outline:4px solid var(--ouro);outline-offset:2px}
 .jogo.top img{aspect-ratio:3/2;object-position:50% 34%}
 .jogo.top b{font-size:25px;padding:13px 16px 3px}.jogo.top span{padding:0 16px 15px;font-size:16px}
 .selo{position:absolute;top:14px;left:14px;font:700 19px/1 Fredoka,Nunito,sans-serif;color:var(--choco);background:var(--ouro);border:3px solid #fff;border-radius:999px;padding:9px 16px;box-shadow:0 4px 0 #0005;transform:rotate(-4deg)}
-@media(min-width:620px){.jogo.top img{aspect-ratio:2/1}}
+.jogo.sol{grid-column:1/-1}.jogo.sol img{aspect-ratio:2/1;object-position:50% 40%}
+@media(min-width:620px){.jogo.top img{aspect-ratio:2/1}.jogo.sol img{aspect-ratio:3/1}}
 #oi{position:fixed;inset:0;z-index:5;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:18px;text-align:center;background:repeating-conic-gradient(from 0deg at 50% 60%,#d90000 0 10deg,#e81414 10deg 20deg);transition:opacity .35s,transform .35s}
 #oi.sai{opacity:0;transform:scale(1.15)}
 #oi .lg{width:min(42vw,24vh,190px)}
@@ -83,9 +84,12 @@ const JOGOS=[
 ['ingles-com-a-vaca','Inglês com a vaca','Aprenda palavras'],
 ['torre-de-chocolate','Torre de chocolate','Empilhe até as estrelas'],
 ['equilibra-o-copo','Equilibra o copo','Não deixe cair'],
-['canos-de-chocolate','Canos de chocolate','Gire e encha o copo']];
+['canos-de-chocolate','Canos de chocolate','Gire e encha o copo'],
+['estacione-o-fusca','Estacione o Fusca','Pare na vaga sem bater']];
+// com número ímpar de jogos na lista, o último ocupa a linha inteira e também usa a capa larga
+const largo=i=>!i||i===JOGOS.length-1&&JOGOS.length%2===0;
 const $=i=>document.getElementById(i);
-$('grade').innerHTML=JOGOS.map(([p,n,r],i)=>`<button class="jogo${i?'':' top'}" data-p="${p}">${i?'':'<i class="selo">O MAIS JOGADO</i>'}<img src="capas/${p}${i?'':'-larga'}.jpg" alt=""><b>${n}</b><span>${r}</span></button>`).join('');
+$('grade').innerHTML=JOGOS.map(([p,n,r],i)=>`<button class="jogo${i?largo(i)?' sol':'':' top'}" data-p="${p}">${i?'':'<i class="selo">O MAIS JOGADO</i>'}<img src="capas/${p}${largo(i)?'-larga':''}.jpg" alt=""><b>${n}</b><span>${r}</span></button>`).join('');
 $('grade').onclick=e=>{const b=e.target.closest('.jogo');if(b)location.hash=b.dataset.p};
 $('voltar').onclick=()=>{location.hash=''};
 // o jogo abre num quadro; fechar o quadro para o som e o jogo

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estacione o Fusca</title>
+<link rel="icon" href="../icone.png">
+<meta name="description" content="Jogo de estacionar, em português. Dirija o Fusca vermelho da Choco Outlet visto de cima, use volante, acelerador e ré e pare dentro da vaga que brilha sem bater. Visual vermelho.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
+<link rel="stylesheet" href="comum.css">
+<style>
+body{gap:8px;padding:8px 10px 12px}
+header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header img{height:44px;display:block}
+header h1{font-size:26px;color:#fff}
+#som{width:46px;min-height:44px;padding:9px;background:var(--creme);color:var(--choco)}
+#som svg{display:block;width:100%;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#placar{background:var(--creme);border-radius:14px;padding:4px 14px;font-size:20px;box-shadow:0 4px 0 #8f0000}
+#placar span{display:flex;align-items:center;gap:5px}
+#placar svg{width:25px;height:25px;display:block}
+#vid{gap:2px!important}
+#vid .x{opacity:.18;filter:grayscale(1)}
+#pista{flex:1;min-height:0;width:100%;max-width:620px;border-radius:20px;border:4px solid #fff;box-shadow:0 6px 0 #8f0000;touch-action:none;display:block;margin-bottom:4px}
+#pad{flex:none;width:100%;max-width:460px;display:grid;grid-template-columns:1fr 1fr 14px 1fr 1.25fr;gap:8px}
+#pad button{height:72px;padding:4px;background:var(--creme);color:var(--choco);touch-action:none;display:grid;place-items:center;align-content:center;gap:1px;font-size:14px}
+#pad svg{width:32px;height:32px;fill:var(--rubi)}
+#pr{grid-column:4}#pr svg{transform:rotate(180deg)}
+#pad #pf{background:#2fae45;color:#fff;box-shadow:0 5px 0 #1b7a33}#pf svg{fill:#fff!important}
+#pad button.ap{transform:translateY(4px);box-shadow:0 1px 0 #8f0000;filter:brightness(.92)}
+@media(max-height:600px){#pad button{height:60px}}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<div id="placar" class="n"><span><svg viewBox="0 0 26 26"><rect x="1.500" y="1.500" width="23" height="23" rx="5" fill="#d90000" stroke="#4a0a08" stroke-width="1.500"/><path d="M9 20V6h5.500a4.500 4.500 0 0 1 0 9H9" fill="none" stroke="#fff" stroke-width="3.200" stroke-linejoin="round"/></svg><b id="moe"></b></span><span id="vid" aria-label="Vidas"></span></div>
+<canvas id="pista" aria-label="Jogo: dirija o Fusca até a vaga que brilha"></canvas>
+<div id="pad"><button id="pe" aria-label="Virar à esquerda"><svg viewBox="0 0 24 24"><path d="M17 3.500v17a1 1 0 0 1-1.600.8L4 12.800a1 1 0 0 1 0-1.600l11.400-8.500a1 1 0 0 1 1.600.8z"/></svg></button><button id="pd" aria-label="Virar à direita"><svg viewBox="0 0 24 24"><path d="M7 3.500v17a1 1 0 0 0 1.600.8L20 12.800a1 1 0 0 0 0-1.600L8.600 2.700a1 1 0 0 0-1.600.8z"/></svg></button><button id="pr" aria-label="Ré"><svg viewBox="0 0 24 24"><path d="M3.500 17h17a1 1 0 0 0 .8-1.600L12.800 4a1 1 0 0 0-1.600 0L2.700 15.400a1 1 0 0 0 .8 1.600z"/></svg><b>RÉ</b></button><button id="pf" aria-label="Acelerar"><svg viewBox="0 0 24 24"><path d="M3.500 17h17a1 1 0 0 0 .8-1.600L12.800 4a1 1 0 0 0-1.600 0L2.700 15.400a1 1 0 0 0 .8 1.600z"/></svg><b>ANDAR</b></button></div>
+<script src="comum.js"></script>
+<script>
+const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
+const img=f=>{const i=new Image();i.src=f+'.webp';return i};
+const CARRO=img('carro'),RIVAIS=[img('azul'),img('preto'),img('amarelo')];
+/* mundo visto de cima: V de largura e M de altura (M vem do tamanho da tela no começo da fase); ângulo 0 = para cima */
+const V=600,LC=41,CC=91,EIXO=56,VOLANTE=.62,VT=116,VA=74,TOPO=98;
+const PISOS=[['#6d707b','#7a7d88'],['#7b6a63','#88766e'],['#5d7480','#69818d'],['#4c4f63','#575a70']];
+let H=900,M=900,fase=1,vidas=3,on=false,vagas=[],alvos=[],feitas=0,car={x:0,y:0,a:0,v:0,d:0},ped={e:0,d:0,f:0,r:0},moveis=[],ilha=null,fixos=[],doce=null,barras=0,tempo=30,dentro=0,inv=0,fim=0,queda=0,intro=0,t=0,ant=0,treme=0,gotas=[],falas=[],papel=[],marcas=[],som=0,batidas=0,avisoRe=0,escuro=null;
+const maxVidas=3,meta=()=>Math.min(7,3+Math.ceil(fase/2)),limite=()=>Math.max(22,46-fase*2),noite=()=>fase%4===0,alvo=()=>alvos[feitas];
+function tam(){const r=Math.min(3,devicePixelRatio||1),w=tela.clientWidth,h=tela.clientHeight,s=w/V;tela.width=w*r;tela.height=h*r;g.setTransform(r*s,0,0,r*s,0,0);H=h/s}
+const CORACAO='<svg viewBox="0 0 64 64"><path d="M32 58C10 43 4 32 4 21 4 5 25 2 32 15 39 2 60 5 60 21c0 11-6 22-28 37z" fill="#e8002c" stroke="#8f0000" stroke-width="4"/></svg>';
+function hud(){$('fase').textContent='Fase '+fase;$('moe').textContent=`Vaga ${Math.min(meta(),feitas+1)} de ${meta()}`;$('vid').innerHTML=Array.from({length:maxVidas},(_,i)=>`<i class="${i<vidas?'':'x'}">${CORACAO}</i>`).join('')}
+
+/* música de passeio */
+let n=0,q=0;const MEL=[64,0,67,0,72,0,71,67,0,0,64,0,65,0,69,0,74,0,72,69,0,0,65,0,67,0,71,0,74,0,76,0];
+setInterval(()=>{if(!on||fim||queda||mudo||!ac||ac.state!=='running'){q=0;return}q=Math.max(q,ac.currentTime+.05);const d=tempo<8?.12:.155;
+  while(q<ac.currentTime+.3){const b=q-ac.currentTime;if(MEL[n%32])nota(MEL[n%32],.16,b,'triangle',.06);if(n%4===0)nota([48,53,50,55][(n>>3)%4],.16,b,'triangle',.15);if(n%4===2)chiado(b,.05,4200,.08,'highpass');n++;q+=d}},100);
+const bibi=()=>{[0,.16].forEach(a=>{nota(65,.12,a,'square',.09);nota(69,.12,a,'square',.09)})};
+
+/* ---------- geometria: caixas giradas ---------- */
+const acaso=(a,b)=>a+Math.random()*(b-a),sorte=a=>a[Math.random()*a.length|0],caixaDe=(x,y,a,l,c)=>({x,y,a,l:l/2,c:c/2});
+const cantos=b=>{const s=Math.sin(b.a),k=Math.cos(b.a);return[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[b.x+i*b.l*k-j*b.c*s,b.y+i*b.l*s+j*b.c*k])};
+function toca(A,B){if(Math.hypot(A.x-B.x,A.y-B.y)>Math.hypot(A.l,A.c)+Math.hypot(B.l,B.c))return false;const p=cantos(A),r=cantos(B);
+  for(const w of[A.a,A.a+Math.PI/2,B.a,B.a+Math.PI/2]){const x=Math.cos(w),y=Math.sin(w),f=c=>c.map(([a,b])=>a*x+b*y),m=f(p),o=f(r);if(Math.max(...m)<=Math.min(...o)||Math.max(...o)<=Math.min(...m))return false}return true}
+const corpo=(x,y,a)=>caixaDe(x,y,a,LC-3,CC-4);
+/* diz no que o Fusca bateria nessa posição */
+function bate(x,y,a,soFixos){const b=corpo(x,y,a);for(const[i,j]of cantos(b))if(i<3||i>V-3||j<TOPO||j>M-3)return{muro:1};for(const f of fixos)if(toca(b,f))return f;if(!soFixos)for(const m of moveis)if(toca(b,m.b))return m.b;return null}
+
+/* ---------- montagem do estacionamento ---------- */
+function monta(){M=Math.max(560,H);vagas=[];fixos=[];moveis=[];ilha=null;marcas=[];
+  const y0=236,m=Math.max(3,Math.floor((M-y0-26)/76)),h=Math.min(84,(M-y0-26)/m);for(let i=0;i<m;i++)for(const l of['E','D'])vagas.push({l,x:l==='E'?0:V-122,y:y0+i*h,w:122,h,i});
+  const lado=vagas.length;for(let i=0;i<4;i++)vagas.push({l:'T',x:152+i*74,y:TOPO+2,w:74,h:116,i});
+  /* as vagas do pedido: os lados se alternam e a última fica sempre na porta da loja */
+  const laterais=vagas.slice(0,lado).sort(()=>Math.random()-.5);alvos=[];let ult=null;
+  while(alvos.length<meta()-1){const c=laterais.filter(v=>!alvos.includes(v)&&(!ult||v.l!==ult.l||Math.abs(v.i-ult.i)>1)),v=c[0]||laterais.find(v=>!alvos.includes(v))||laterais.find(v=>v!==ult);laterais.splice(laterais.indexOf(v),1);laterais.push(v);alvos.push(v);ult=v}
+  alvos.push(vagas[lado+(Math.random()<.5?1:2)]);
+  const cheio=Math.min(.95,.45+fase*.07);for(const v of vagas)if(!alvos.includes(v)&&Math.random()<cheio){const r=v.l==='T'?(Math.random()<.5?0:Math.PI):(Math.random()<.5?1:-1)*Math.PI/2,b=caixaDe(v.x+v.w/2+acaso(-3,3),v.y+v.h/2+acaso(-3,3),r+acaso(-.03,.03),LC-3,CC-4);b.im=Math.random()*3|0;fixos.push(b);v.cheia=true}
+  /* jardins ao lado da porta da loja */
+  for(const x of[75,V-75])fixos.push({...caixaDe(x,TOPO+62,0,148,130),jardim:1});
+  if(fase>2&&M>740){const y=370,h2=M-y-210;ilha={x:V/2,y,h:h2};fixos.push({...caixaDe(V/2,y+h2/2,0,44,h2),jardim:1})}
+  const nm=fase<2?0:fase<5||M<700?1:2;for(let i=0;i<nm;i++)moveis.push({tipo:'carro',im:(i+fase)%3,s:.12+i*.5,v:Math.min(105,52+fase*5),b:null,para:0});
+  if(fase>3)moveis.push({tipo:'carrinho',s:0,v:40+fase*3,y:M-150,b:null,para:0});for(const o of moveis)o.b=ondeVai(o,o.s)}
+/* caminho dos carros que passeiam: volta em torno do pátio */
+function ondeVai(o,s){if(o.tipo==='carrinho'){const u=s%640,x=u<320?140+u:460-(u-320);return caixaDe(x,o.y,0,30,34)}
+  const x1=188,x2=V-188,y1=272,y2=M-62,r=52,lx=x2-x1-2*r,ly=y2-y1-2*r,c=Math.PI*r/2,T=2*(lx+ly)+4*c;if(!o.T){o.T=T;s=o.s=o.s*T}let u=((s%T)+T)%T;
+  const P=(x,y,a)=>caixaDe(x,y,a,LC-3,CC-4),K=(cx,cy,a0)=>{const w=a0-u/r;return P(cx+Math.cos(w)*r,cy+Math.sin(w)*r,w)};
+  /* sobe pela direita, vira à esquerda no alto, desce pela esquerda */
+  if(u<ly)return P(x2,y2-r-u,0);u-=ly;if(u<c)return K(x2-r,y1+r,0);u-=c;if(u<lx)return P(x2-r-u,y1,-Math.PI/2);u-=lx;if(u<c)return K(x1+r,y1+r,-Math.PI/2);u-=c;if(u<ly)return P(x1,y1+r+u,Math.PI);u-=ly;if(u<c)return K(x1+r,y2-r,Math.PI);u-=c;if(u<lx)return P(x1+r+u,y2,Math.PI/2);u-=lx;return K(x2-r,y2-r,Math.PI/2)}
+
+/* ---------- regras ---------- */
+const diz=(s,c='#ffe98a')=>{falas=[{s,c,v:1.2}]};
+function novoDoce(){for(let i=0;i<30;i++){const x=acaso(165,V-165),y=acaso(290,M-90);if(Math.hypot(x-car.x,y-car.y)>150&&!fixos.some(f=>toca(caixaDe(x,y,0,44,56),f))){doce={x,y};return}}doce=null}
+function zera(f){fase=f;vidas=maxVidas;feitas=barras=batidas=0;fim=queda=treme=dentro=0;inv=0;intro=1.5;gotas=[];falas=[];papel=[];ped={e:0,d:0,f:0,r:0};monta();car={x:V/2+62,y:M-62,a:0,v:0,d:0};tempo=limite();novoDoce();hud()}
+function comeca(f){try{localStorage.setItem('vaga-vaca-fase',f)}catch{}zera(f);on=true;bibi()}
+const figura=()=>{const i=new Image();i.src='fusca.webp';i.alt='Fusca vermelho da Choco Outlet';i.style.cssText='width:min(100%,190px);height:auto;margin:-2px 0 -4px';return i};
+function recado(f){zera(f);
+  carta({fig:f===1?figura():'',tit:f===1?'Estacione o Fusca':'Fase '+f,txt:'As setas viram o volante. À direita ficam a ré e o acelerador. Coloque o Fusca inteiro dentro da vaga que brilha e pare!',extra:f===1?`São ${meta()} vagas, e a última é na porta da loja. Batida forte tira um coração!`:`São ${meta()} vagas.${f===2?' Cuidado: agora tem carro passeando!':f===3?' Agora tem um canteiro no meio do pátio!':noite()?' Anoiteceu: use os faróis!':' O tempo está mais curto!'}`,bots:[['Dirigir',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
+let motivo='';
+function perdeu(){on=false;const f=fase,r=meta()-feitas;carta({feito:feitas/meta(),tit:'Quase lá!',txt:`${motivo==='tempo'?'O tempo acabou e o Fusca ficou sem vaga.':'O Fusca amassou o para-choque e foi para a oficina.'} ${r===1?'Faltou só 1 vaga.':`Faltaram ${r} vagas.`}`,extra:'Dica: vá devagar e use a ré para acertar a posição.',bots:[['Tentar de novo',()=>recado(f)]]})}
+function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas),tit:'Estacionou!',txt:`O Fusca parou em ${meta()} vagas${batidas?'':' sem nenhuma batida'} e chegou à porta da Choco Outlet na fase ${f}! ${barras?`Pegou ${barras} ${barras>1?'barras':'barra'} de chocolate.`:''}`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
+const faisca=(x,y,m,c)=>{for(let i=0;i<m;i++)gotas.push({x,y,vx:acaso(-170,170),vy:acaso(-170,170),v:.7,r:acaso(2.5,6),c:sorte(c)})};
+function tira(m){vidas--;motivo=m;hud();navigator.vibrate?.(150);if(vidas<=0){queda=.001;falas=[];car.v=0;ped={e:0,d:0,f:0,r:0};[60,56,51,46].forEach((k,i)=>nota(k,.24,.1+i*.15,'sawtooth',.1,k-5))}}
+function bateu(o){const f=Math.abs(car.v),x=car.x+Math.sin(car.a)*CC*.45*Math.sign(car.v),y=car.y-Math.cos(car.a)*CC*.45*Math.sign(car.v);car.v*=-.35;if(f<34||inv>0){if(f>12)nota(45,.08,0,'triangle',.25,38);return}
+  inv=1.6;batidas++;treme=.6;faisca(x,y,16,['#ffc531','#fff','#ff8a5c']);chiado(0,.28,420,.9);nota(46,.3,0,'sawtooth',.2,32);diz('Bateu!','#ff9a8a');tira('batida')}
+function estacionou(){const v=alvo();feitas++;dentro=0;car.v=0;faisca(car.x,car.y,20,['#ffc531','#fff','#a8ff9a']);[72,76,79,84].forEach((m,i)=>nota(m,.16,i*.07,'sine',.2));v.feita=true;hud();
+  if(feitas>=meta()){fim=.001;bibi();return}tempo=limite();novoDoce();diz(feitas===meta()-1?'Agora na loja!':sorte(['Boa!','Que baliza!','Perfeito!']),'#a8ff9a')}
+function passo(dt){treme=Math.max(0,treme-dt*2.4);inv=Math.max(0,inv-dt);
+  if(fim){fim+=dt;if(fim>.8&&Math.random()<dt*28)papel.push({x:acaso(0,V),y:-20,v:acaso(120,260),a:acaso(0,6),r:acaso(-6,6),c:sorte(['#d90000','#ffc531','#fff','#4ab4ff','#6fd66a'])});if(fim>.6&&Math.floor(fim*4)!==Math.floor((fim-dt)*4))nota([60,64,67,72,76,72,67,64][Math.floor(fim*4)%8]+12,.18,0,'triangle',.15);if(fim>4.4){fim=9;venceu()}return}
+  if(queda){queda+=dt;if(Math.random()<dt*22)gotas.push({x:car.x+Math.sin(car.a)*34,y:car.y-Math.cos(car.a)*34,vx:acaso(-24,24),vy:-acaso(30,80),v:1.2,r:acaso(7,15),c:sorte(['#d9d9de','#b9b9c2']),leve:1});if(queda>1.9)perdeu();return}
+  /* carros e carrinhos esperam se o Fusca estiver na frente */
+  const eu=corpo(car.x,car.y,car.a);for(const o of moveis){if(o.para>0){o.para-=dt}const f=ondeVai(o,o.s+o.v*dt+16),d={...f,l:f.l+5,c:f.c+5};if(toca(d,eu)||moveis.some(p=>p!==o&&toca(d,p.b))){if(o.para<=0&&o.tipo==='carro'&&toca(d,eu)){nota(58,.1,0,'square',.05);nota(62,.1,0,'square',.05);o.para=1.6}
+      /* ficou preso na frente do Fusca: dá uma ré para abrir caminho */
+      o.preso=(o.preso||0)+dt;o.trava=(o.trava||0)+dt;
+      /* engarrafou de vez: reaparece do outro lado do pátio */
+      if(o.trava>7&&o.T){const z=ondeVai(o,o.s+o.T/2);if(!toca(z,eu)&&!moveis.some(p=>p!==o&&toca(z,p.b))){o.s+=o.T/2;o.b=z;o.trava=o.preso=0;continue}}if(o.preso>.8){const z=ondeVai(o,o.s-o.v*dt);if(!toca(z,eu)&&!moveis.some(p=>p!==o&&toca(z,p.b))){o.s-=o.v*dt;o.b=z}}if(o.preso>3.4)o.preso=.8;continue}if(o.preso>0){o.preso-=dt;if(o.preso>.8)o.preso=.8;continue}o.trava=0;o.s+=o.v*dt;o.b=ondeVai(o,o.s)}
+  if(intro>0){intro-=dt;return}
+  /* direção: acelera, freia sozinho ao soltar, e o volante volta ao centro */
+  const quer=(ped.f?VT:0)-(ped.r?VA:0),lado=ped.d-ped.e,ac2=!quer||quer*car.v<0?330:150;car.v+=Math.max(-ac2*dt,Math.min(ac2*dt,quer-car.v));car.d+=Math.max(-3.4*dt,Math.min(3.4*dt,lado*VOLANTE-car.d));
+  if(Math.abs(car.v)>.5){const a=car.a+car.v/EIXO*Math.tan(car.d)*dt,m=(car.a+a)/2,x=car.x+Math.sin(m)*car.v*dt,y=car.y-Math.cos(m)*car.v*dt,o=bate(x,y,a);if(o)bateu(o);else{car.x=x;car.y=y;car.a=a}
+    if((som-=dt)<=0){som=.085;chiado(0,.07,110+Math.abs(car.v)*1.3,.16,'lowpass')}
+    if(Math.abs(car.d)>.5&&Math.abs(car.v)>95&&marcas.length<160)for(const l of[-1,1])marcas.push([car.x+Math.cos(car.a)*15*l-Math.sin(car.a)*28,car.y+Math.sin(car.a)*15*l+Math.cos(car.a)*28])}
+  if(ped.r&&(avisoRe-=dt)<=0){avisoRe=.55;nota(86,.13,0,'sine',.06)}
+  if(doce&&Math.hypot(doce.x-car.x,doce.y-car.y)<44){doce=null;barras++;tempo=Math.min(limite(),tempo+8);diz('+8 segundos!');nota(79,.1,0,'sine',.2);nota(84,.14,.07,'sine',.2)}
+  /* vaga: o Fusca inteiro dentro da faixa e parado */
+  const v=alvo(),ok=cabe();if(ok&&Math.abs(car.v)<6&&!ped.f&&!ped.r){dentro+=dt/.55;if(dentro>=1)return estacionou()}else dentro=Math.max(0,dentro-dt*3);
+  const a0=tempo;tempo-=dt;if(tempo<6&&Math.ceil(tempo)!==Math.ceil(a0))nota(81,.07,0,'square',.06);if(tempo<=0){tempo=limite();diz('Demorou!','#ff9a8a');nota(50,.4,0,'sawtooth',.14,36);tira('tempo')}}
+function cabe(){const v=alvo();return cantos(corpo(car.x,car.y,car.a)).every(([x,y])=>x>v.x-3&&x<v.x+v.w+3&&y>v.y-3&&y<v.y+v.h+3)}
+
+/* ---------- desenho ---------- */
+function oval(x,y,rx,ry,cor,a=0){g.fillStyle=cor;g.beginPath();g.ellipse(x,y,rx,ry,a,0,7);g.fill()}
+function caixa(x,y,w,h,cor,r=0){g.fillStyle=cor;g.beginPath();r?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()}
+function linha(p){p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]))}
+function risco(p,cor,w){g.strokeStyle=cor;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();linha(p);g.stroke()}
+function poli(cor,p){g.fillStyle=cor;g.beginPath();linha(p);g.closePath();g.fill()}
+function traco(cor,fn,w=2.5){g.beginPath();fn();g.lineJoin=g.lineCap='round';g.strokeStyle='#140a08';g.lineWidth=w*2;g.stroke();g.fillStyle=cor;g.fill()}
+const fecha=p=>()=>{linha(p);g.closePath()};
+const giraEm=(x,y,a,fn)=>{g.save();g.translate(x,y);g.rotate(a);fn();g.restore()};
+function escreve(s,y,z,cor='#fff'){g.font=`700 ${z}px Fredoka,Nunito,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=z*.24;g.strokeStyle='#4a1d12';g.strokeText(s,V/2,y);g.fillStyle=cor;g.fillText(s,V/2,y)}
+function barra(x,y,a,e=1){giraEm(x,y,a,()=>{g.scale(e,e);caixa(-15,-24,30,50,'#140a08',5);caixa(-13,-22,26,46,'#8d441d',3);for(let l=0;l<2;l++)for(let q=0;q<2;q++){caixa(-11.5+q*12,-20+l*12,11,10.5,'#b5653a',2);caixa(-10+q*12,-18.5+l*12,8,2.5,'#d08a52',1)}
+  poli('#e80f0f',[[-14,5],[-9,1],[-4.5,5],[0,1],[4.5,5],[9,1],[14,5],[14,24.5],[-14,24.5]]);caixa(-14,11,28,8,'#ffc531');if(logo.naturalWidth)g.drawImage(logo,-9,11.5,18,7)})}
+function auto(im,x,y,a,extra){if(!im.naturalWidth)return;g.save();g.translate(x,y);g.rotate(a);caixa(-LC/2+3,-CC/2+5,LC,CC,'#0004',14);extra?.();g.drawImage(im,-LC/2,-CC/2,LC,CC);g.restore()}
+const planta=(x,y,r,k=0)=>{oval(x+2,y+3,r,r,'#0003');oval(x,y,r,r,'#2f7d35');oval(x-r*.25,y-r*.25,r*.62,r*.62,'#4ea24a');if(k)for(let i=0;i<4;i++)oval(x+Math.cos(i*1.57+k)*r*.5,y+Math.sin(i*1.57+k)*r*.5,3.4,3.4,i%2?'#ffd84a':'#ff8fa8')};
+function patio(){const c=PISOS[(fase-1)%4];caixa(0,0,V,M,c[0]);for(let i=0;i<46;i++)oval((i*137)%V,TOPO+(i*211)%(M-TOPO),2+(i%3),1.5+(i%2),c[1]);
+  /* setas pintadas no chão e faixa de pedestre na porta */
+  g.globalAlpha=.32;for(let i=0;i<6;i++)caixa(156+i*50,224,26,30,'#fff',2);for(const[x,s]of[[412,1],[188,-1]])for(let y=350;y<M-120;y+=230)giraEm(x,y,s>0?0:Math.PI,()=>poli('#fff',[[0,-28],[13,-6],[4,-6],[4,26],[-4,26],[-4,-6],[-13,-6]]));g.globalAlpha=1;
+  for(const v of vagas){if(v.l==='T'){caixa(v.x-2,v.y,4,v.h,'#fff');caixa(v.x+v.w-2,v.y,4,v.h,'#fff')}else{caixa(v.x,v.y-2,v.w,4,'#fff');caixa(v.x,v.y+v.h-2,v.w,4,'#fff');caixa(v.l==='E'?5:V-13,v.y+v.h*.24,8,v.h*.52,'#ffc531',3)}}
+  for(const m of marcas)oval(m[0],m[1],2.6,2.6,'#0002');
+  for(const f of fixos)if(f.jardim){const x=f.x-f.l,y=f.y-f.c,w=f.l*2,h=f.c*2;caixa(x,y,w,h,'#e8e4da',10);caixa(x+5,y+5,w-10,h-10,'#5fae45',7);if(w>100){planta(x+34,y+36,22,1);planta(x+w-36,y+40,24);planta(x+w/2,y+94,25,2);planta(x+28,y+98,17);planta(x+w-30,y+100,17,3)}else for(let k=y+28,i=0;k<y+h-16;k+=46,i++)planta(f.x,k,15+(i%2)*3,i%2?1:0)}}
+/* fachada da loja vista de cima, com toldo e logo */
+function loja(){const p=alvos[meta()-1];caixa(0,0,V,TOPO-8,'#8f0000');caixa(0,0,V,TOPO-26,'#d90000');for(let i=0;i<15;i++){caixa(i*40,TOPO-28,40,20,i%2?'#fff':'#e01010');oval(i*40+20,TOPO-8,20,7,i%2?'#fff':'#e01010')}
+  caixa(V/2-104,33,208,46,'#a80000',12);if(logo.naturalWidth)g.drawImage(logo,V/2-54,34,108,43.5);for(const x of[64,142,458,536]){caixa(x-26,40,52,30,'#a80000',6);for(let k=0;k<3;k++)caixa(x-20,46+k*7,40,3,'#d92a2a')}
+  if(p){const x=p.x+p.w/2;caixa(x-24,TOPO-9,48,11,'#ffe3b8',3);caixa(x-1,TOPO-9,2,11,'#8f5a2a')}}
+function vagaCerta(){const v=alvo();if(!v||fim)return;const k=.5+.5*Math.sin(t*5),c=dentro>0||cabe()?'#4fe06a':'#ffd84a';g.globalAlpha=.24+.2*k;caixa(v.x+4,v.y+4,v.w-8,v.h-8,c,8);g.globalAlpha=1;g.strokeStyle=c;g.lineWidth=5;g.setLineDash([16,10]);g.lineDashOffset=-t*34;g.beginPath();g.roundRect(v.x+5,v.y+5,v.w-10,v.h-10,9);g.stroke();g.setLineDash([]);g.lineDashOffset=0;
+  const X=v.x+v.w/2,Y=v.y+v.h/2;if(Math.hypot(car.x-X,car.y-Y)>62){g.save();g.font='700 52px Fredoka,Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=9;g.strokeStyle='#4a0505';g.fillStyle='#fff';const e=1+.08*k;g.translate(X,Y+3);g.scale(e,e);g.strokeText('P',0,0);g.fillText('P',0,0);g.restore()}}
+function meuFusca(){const pisca=inv>0&&!queda&&!fim&&Math.floor(inv*12)%2;if(pisca)return;const luz=fim?Math.floor(fim*7)%2:0;
+  auto(CARRO,car.x,car.y,car.a,()=>{for(const l of[-1,1])giraEm(l*16.5,-28,car.d,()=>caixa(-4,-8.5,8,17,'#15151a',3))});
+  giraEm(car.x,car.y,car.a,()=>{if(luz||noite())for(const l of[-1,1])oval(l*13,-37,4.5,4.5,'#fff6c4');const f=ped.r?'#fff':!ped.f&&Math.abs(car.v)>4?'#ff3b2e':0;if(f)for(const l of[-1,1])oval(l*14,37,4,3.4,f)})}
+/* seta que aponta a vaga */
+function guia(){const v=alvo();if(!v||fim||queda)return;const X=v.x+v.w/2,Y=v.y+v.h/2,d=Math.hypot(X-car.x,Y-car.y);if(d<120)return;const a=Math.atan2(Y-car.y,X-car.x),r=70+Math.sin(t*7)*5;giraEm(car.x+Math.cos(a)*r,car.y+Math.sin(a)*r,a,()=>{const p=[[18,0],[-9,-15],[-3,0],[-9,15]];g.lineJoin='round';g.lineWidth=7;g.strokeStyle='#4a0505';g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.stroke();poli('#ffd84a',p)})}
+function noturno(){const e=.5;escuro||=document.createElement('canvas');const w=V*e|0,h=M*e|0;if(escuro.width!==w||escuro.height!==h){escuro.width=w;escuro.height=h}const c=escuro.getContext('2d');c.setTransform(e,0,0,e,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,V,M);c.fillStyle='#0a0c2cb8';c.fillRect(0,0,V,M);c.globalCompositeOperation='destination-out';
+  const bola=(x,y,r,f=1)=>{const G=c.createRadialGradient(x,y,0,x,y,r);G.addColorStop(0,`rgba(0,0,0,${f})`);G.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=G;c.beginPath();c.arc(x,y,r,0,7);c.fill()},farol=(x,y,a,l)=>{c.save();c.translate(x,y);c.rotate(a);const G=c.createLinearGradient(0,-35,0,-35-l);G.addColorStop(0,'rgba(0,0,0,.95)');G.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=G;c.beginPath();c.moveTo(-16,-36);c.lineTo(-l*.45,-36-l);c.lineTo(l*.45,-36-l);c.lineTo(16,-36);c.fill();c.restore()};
+  bola(car.x,car.y,95,.75);farol(car.x,car.y,car.a,230);for(const o of moveis){bola(o.b.x,o.b.y,60,.5);if(o.tipo==='carro')farol(o.b.x,o.b.y,o.b.a,130)}bola(V/2,70,270,.9);const v=alvo();if(v)bola(v.x+v.w/2,v.y+v.h/2,100,.8);if(doce)bola(doce.x,doce.y,55,.7);g.drawImage(escuro,0,0,V,M)}
+function carrinho(b){giraEm(b.x,b.y,0,()=>{caixa(-13,-15,30,34,'#0003',5);caixa(-15,-17,30,34,'#c9ced8',5);caixa(-11,-13,22,26,'#8a919f',3);for(let i=0;i<3;i++)caixa(-8+i*6,-10,5,20,i%2?'#d90000':'#6b3016',1);caixa(-16,14,32,5,'#d90000',2)})}
+function desenhar(){g.save();const s=Math.min(1,H/M);if(s<1){g.fillStyle='#4a4d58';g.fillRect(0,0,V,H);g.translate(V*(1-s)/2,0);g.scale(s,s)}if(treme>0)g.translate((Math.random()-.5)*treme*11,(Math.random()-.5)*treme*11);
+  patio();vagaCerta();for(const f of fixos)if(f.im!==undefined)auto(RIVAIS[f.im],f.x,f.y,f.a);
+  if(doce&&!fim){oval(doce.x,doce.y,27+Math.sin(t*5)*3,27+Math.sin(t*5)*3,'#ffe98a66');barra(doce.x,doce.y,Math.sin(t*2)*.18,.85)}
+  for(const o of moveis)o.tipo==='carro'?auto(RIVAIS[o.im],o.b.x,o.b.y,o.b.a):carrinho(o.b);meuFusca();if(noite()&&!fim)noturno();loja();
+  if(dentro>0&&!fim){g.lineCap='round';g.lineWidth=11;g.strokeStyle='#0006';g.beginPath();g.arc(car.x,car.y,34,0,7);g.stroke();g.strokeStyle='#4fe06a';g.beginPath();g.arc(car.x,car.y,34,-1.57,-1.57+6.283*Math.min(1,dentro));g.stroke()}
+  if(on&&intro<=0)guia();
+  if(fim&&vaca.naturalWidth){/* a vaca sai da loja com o copo e comemora ao lado do Fusca */const p=alvos[meta()-1],u=Math.min(1,Math.max(0,fim-.5)/.9),e=1-(1-u)**3,w=60+150*e,h=w*vaca.naturalHeight/vaca.naturalWidth,X=p.x+p.w/2+(V/2-p.x-p.w/2)*e,Y=TOPO+40+(M*.5+70-TOPO)*e-(u>=1?Math.abs(Math.sin(t*7))*34:0);if(u>0){oval(X,TOPO+40+(M*.5+70-TOPO)*e+4,w*.42,13,'#0004');g.drawImage(vaca,X-w/2,Y-h,w,h);copinho(X+w*.56,Y-4,w*.3)}}
+  for(const b of gotas){g.globalAlpha=Math.max(0,Math.min(1,b.v*(b.leve?.6:2.2)));oval(b.x,b.y,b.r,b.r,b.c)}g.globalAlpha=1;for(const p of papel)giraEm(p.x,p.y,p.a,()=>caixa(-6,-4,12,8,p.c,2));
+  const meio=M*.44;for(const f of falas){g.globalAlpha=Math.min(1,f.v*2.5);escreve(f.s,meio-(1.2-f.v)*34,60,f.c)}g.globalAlpha=1;
+  if(on&&!fim){const p=Math.max(0,tempo/limite()),pouco=tempo<8;caixa(18,8,V-36,20,'#3a1512',10);caixa(21,11,Math.max(14,(V-42)*p),14,pouco&&Math.floor(t*6)%2?'#fff':pouco?'#ff6a4a':'#ffc531',7);
+    if(intro>0)escreve('Fase '+fase,meio,88);else if(queda)escreve(motivo==='tempo'?'Acabou o tempo!':'Amassou!',meio,66,'#ffe98a');else if(fase===1&&!feitas&&!falas.length)escreve(cabe()?'Agora pare!':'Leve o Fusca até o P',M-36,42,'#ffe98a')}
+  if(fim>1.4)escreve('Estacionou!',M*.5+130,70,'#ffe98a');g.restore()}
+function copinho(a,b,l){traco('#d8201c',()=>{g.moveTo(a-l/2,b-l*1.2);g.lineTo(a+l/2,b-l*1.2);g.lineTo(a+l*.37,b);g.lineTo(a-l*.37,b);g.closePath()},2.5);caixa(a-l*.58,b-l*1.42,l*1.16,l*.26,'#2b2b2f',4);if(logo.naturalWidth)g.drawImage(logo,a-l*.36,b-l*.8,l*.72,l*.3)}
+function quadro(ms){const dt=Math.min(.05,(ms-ant)/1000||0);ant=ms;t+=dt;if(on)passo(dt);
+  for(const b of gotas){b.x+=b.vx*dt;b.y+=b.vy*dt;b.v-=dt}gotas=gotas.filter(b=>b.v>0);for(const p of papel){p.y+=p.v*dt;p.a+=p.r*dt}papel=papel.filter(p=>p.y<M+20);for(const f of falas)f.v-=dt;falas=falas.filter(f=>f.v>0);desenhar();requestAnimationFrame(quadro)}
+
+/* ---------- controles ---------- */
+for(const k of['e','d','r','f']){const b=$('p'+k),liga=v=>e=>{e?.preventDefault?.();ped[k]=v;b.classList.toggle('ap',!!v);if(v)acorda()};b.onpointerdown=e=>{try{b.setPointerCapture(e.pointerId)}catch{}liga(1)(e)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=liga(0);b.oncontextmenu=e=>e.preventDefault()}
+const TECLAS={ArrowLeft:'e',ArrowRight:'d',ArrowUp:'f',ArrowDown:'r',a:'e',d:'d',w:'f',s:'r'};
+addEventListener('keydown',e=>{const k=TECLAS[e.key];if(k&&on){e.preventDefault();ped[k]=1}});addEventListener('keyup',e=>{const k=TECLAS[e.key];if(k)ped[k]=0});addEventListener('blur',()=>{ped={e:0,d:0,f:0,r:0}});
+tela.oncontextmenu=e=>e.preventDefault();
+$('som').onclick=()=>{mudo=!mudo;if(mudo&&saida)saida.disconnect();$('som').setAttribute('aria-pressed',!mudo);$('ondas').style.display=mudo?'none':'';$('xis').style.display=mudo?'':'none';acorda();nota(76);$('som').blur()};
+new ResizeObserver(tam).observe(tela);tam();
+function liga(d){let f=1;try{f=+localStorage.getItem('vaga-vaca-fase')||1}catch{}recado(d?.fase||f);requestAnimationFrame(quadro)}
+const quente=window.claude?.hot;
+quente?.snapshot?.(()=>({fase}));
+/* dentro da tela de jogos o aviso de "pronto" pode não chegar: nesse caso o jogo começa sozinho */
+let ligou=false;const ligar=d=>{if(!ligou){ligou=true;liga(d)}};
+if(quente?.ready){try{quente.ready(ligar)}catch{}setTimeout(ligar,600)}else ligar(quente?.data);
+</script>
+</body>
+</html>
