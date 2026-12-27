@@ -69,21 +69,21 @@ button:focus-visible{outline:4px solid var(--ouro);outline-offset:2px}
 const JOGOS=[
 ['refil-a-vontade','Refil à vontade','Encha o copo na medida'],
 ['fusca-veloz','Fusca Veloz','Corra e desvie'],
-['torre-de-chocolate','Torre de chocolate','Empilhe até as estrelas'],
-['avalanche-de-chocolate','Avalanche de chocolate','Pule de copo em copo'],
 ['corrida-de-chocolates','Corrida de chocolates','Pedale, desvie dos carros e pegue barras'],
 ['vaca-na-toca','Vaca na toca','Martele só a vaca'],
-['onda-de-chocolate','Onda de chocolate','Surfe e pule'],
-['cabo-de-guerra','Cabo de guerra','Puxe a corda'],
 ['voo-da-vaca','Voo da vaca','Pilote o teco-teco'],
 ['estilingue-de-chocolate','Estilingue de chocolate','Mire nas barras'],
-['mergulho-no-copo','Mergulho no copo','Caia no chocolate'],
 ['caca-as-barras','Caça às barras','Pegue com o copo'],
-['equilibra-o-copo','Equilibra o copo','Não deixe cair'],
-['caixa-de-bombons','Caixa de bombons','Junte 3 iguais'],
-['canos-de-chocolate','Canos de chocolate','Gire e encha o copo'],
 ['siga-os-bichinhos','Siga os bichinhos','Repita a ordem'],
-['ingles-com-a-vaca','Inglês com a vaca','Aprenda palavras']];
+['mergulho-no-copo','Mergulho no copo','Caia no chocolate'],
+['onda-de-chocolate','Onda de chocolate','Surfe e pule'],
+['avalanche-de-chocolate','Avalanche de chocolate','Pule de copo em copo'],
+['cabo-de-guerra','Cabo de guerra','Puxe a corda'],
+['caixa-de-bombons','Caixa de bombons','Junte 3 iguais'],
+['ingles-com-a-vaca','Inglês com a vaca','Aprenda palavras'],
+['torre-de-chocolate','Torre de chocolate','Empilhe até as estrelas'],
+['equilibra-o-copo','Equilibra o copo','Não deixe cair'],
+['canos-de-chocolate','Canos de chocolate','Gire e encha o copo']];
 const $=i=>document.getElementById(i);
 $('grade').innerHTML=JOGOS.map(([p,n,r],i)=>`<button class="jogo${i?'':' top'}" data-p="${p}">${i?'':'<i class="selo">O MAIS JOGADO</i>'}<img src="capas/${p}${i?'':'-larga'}.jpg" alt=""><b>${n}</b><span>${r}</span></button>`).join('');
 $('grade').onclick=e=>{const b=e.target.closest('.jogo');if(b)location.hash=b.dataset.p};
