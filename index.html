@@ -67,31 +67,30 @@ button:focus-visible{outline:4px solid var(--ouro);outline-offset:2px}
 <div id="palco" hidden><div id="barra"><button id="voltar">◀ Jogos</button><b id="nome"></b></div></div>
 <script>
 // pasta do jogo, nome, resumo; o primeiro fica fixo no topo com o selo e usa a capa larga (capas/<pasta>-larga.jpg)
-const JOGOS=[
-['estacione-o-fusca','Estacione o Fusca','Pare na vaga sem bater'],
-['refil-a-vontade','Refil à vontade','Encha o copo na medida'],
-['fusca-veloz','Fusca Veloz','Corra e desvie'],
+const JOGOS=[['estacione-o-fusca','Estacione o Fusca','Pare na vaga sem bater'],
 ['corrida-de-chocolates','Corrida de chocolates','Pedale, desvie dos carros e pegue barras'],
-['vaca-na-toca','Vaca na toca','Martele só a vaca'],
-['voo-da-vaca','Voo da vaca','Pilote o teco-teco'],
-['estilingue-de-chocolate','Estilingue de chocolate','Mire nas barras'],
-['caca-as-barras','Caça às barras','Pegue com o copo'],
-['siga-os-bichinhos','Siga os bichinhos','Repita a ordem'],
+['tenis-da-vaca','Tênis da vaca','Corra e rebata'],
 ['mergulho-no-copo','Mergulho no copo','Caia no chocolate'],
-['onda-de-chocolate','Onda de chocolate','Surfe e pule'],
+['fusca-veloz','Fusca Veloz','Corra e desvie'],
+['voo-da-vaca','Voo da vaca','Pilote o teco-teco'],
 ['avalanche-de-chocolate','Avalanche de chocolate','Pule de copo em copo'],
+['vaca-motoqueira','Vaca motoqueira','Empine, pule e voe'],
+['cesta-de-chocolate','Cesta de chocolate','Mire e arremesse'],
+['labirinto-de-chocolate','Labirinto de chocolate','Coma tudo e fuja da turma'],
+['onda-de-chocolate','Onda de chocolate','Surfe e pule'],
+['tiro-ao-alvo','Tiro ao alvo','Acerte bem no meio'],
+['estilingue-de-chocolate','Estilingue de chocolate','Mire nas barras'],
+['vaca-na-toca','Vaca na toca','Martele só a vaca'],
+['caca-as-barras','Caça às barras','Pegue com o copo'],
+['refil-a-vontade','Refil à vontade','Encha o copo na medida'],
 ['cabo-de-guerra','Cabo de guerra','Puxe a corda'],
-['caixa-de-bombons','Caixa de bombons','Junte 3 iguais'],
-['ingles-com-a-vaca','Inglês com a vaca','Aprenda palavras'],
 ['torre-de-chocolate','Torre de chocolate','Empilhe até as estrelas'],
 ['equilibra-o-copo','Equilibra o copo','Não deixe cair'],
-['canos-de-chocolate','Canos de chocolate','Gire e encha o copo'],
+['caixa-de-bombons','Caixa de bombons','Junte 3 iguais'],
+['ingles-com-a-vaca','Inglês com a vaca','Aprenda palavras'],
+['siga-os-bichinhos','Siga os bichinhos','Repita a ordem'],
 ['domino-de-chocolate','Dominó de chocolate','Combine as pontas'],
-['tiro-ao-alvo','Tiro ao alvo','Acerte bem no meio'],
-['vaca-motoqueira','Vaca motoqueira','Empine, pule e voe'],
-['labirinto-de-chocolate','Labirinto de chocolate','Coma tudo e fuja da turma'],
-['cesta-de-chocolate','Cesta de chocolate','Mire e arremesse'],
-['tenis-da-vaca','Tênis da vaca','Corra e rebata']];
+['canos-de-chocolate','Canos de chocolate','Gire e encha o copo']];
 // com número ímpar de jogos na lista, o último ocupa a linha inteira e também usa a capa larga
 const largo=i=>!i||i===JOGOS.length-1&&JOGOS.length%2===0;
 const $=i=>document.getElementById(i);
