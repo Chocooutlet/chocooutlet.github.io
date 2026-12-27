@@ -37,7 +37,7 @@ header h1{font-size:26px;color:#fff}
 <div id="pad"><button id="pe" aria-label="Empinar: segure"><svg viewBox="0 0 34 24"><g fill="none" stroke-width="3"><circle cx="8" cy="18" r="4.500"/><circle cx="25" cy="8" r="4.500"/><path d="M8 18 16 9l9-1M16 9l-6-1" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>EMPINAR</b></button><button id="pp" aria-label="Pular"><svg viewBox="0 0 24 24"><path d="M3.500 17h17a1 1 0 0 0 .8-1.600L12.800 4a1 1 0 0 0-1.600 0L2.700 15.400a1 1 0 0 0 .8 1.600z"/></svg><b>PULAR</b></button></div>
 <script src="comum.js"></script>
 <script>
-const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
+const tela=$('pista');let g=tela.getContext('2d');const piloto=new Image();piloto.src='piloto.webp';const vaca=$('heroi'),logo=document.querySelector('header img');
 const img=f=>{const i=new Image();i.src=f+'.webp';return i},TURMA=[img('cachorro'),img('papagaio'),img('esquilo')];
 /* V = largura que aparece; no mundo, x cresce para a direita e a altura y cresce para cima */
 const VOO=690/* limite da subida nas rampas */,V=840,maxVidas=3,GRAV=1300,FREIA=520;
@@ -185,12 +185,15 @@ function motoca(comVaca=true,festeja=0){
   /* banco e tanque */
   traco('#23202a',()=>{g.moveTo(-88,-80);g.quadraticCurveTo(-60,-66,-24,-76);g.lineTo(0,-84);g.quadraticCurveTo(-4,-66,-26,-62);g.lineTo(-76,-66);g.closePath()});
   const perna=()=>{const p=[[-30,-86],[24,-78],[42,-28]];risco(p,'#140a08',31);risco(p,'#27406e',24);risco([[-26,-91],[22,-83]],'#4668a6',4);traco('#140a08',()=>g.roundRect(26,-34,42,20,[8,12,4,4]),1);caixa(30,-20,38,5,'#6b3016',2)};
-  if(comVaca&&vaca.naturalWidth){const w=138,h=w*vaca.naturalHeight/vaca.naturalWidth,b=Math.sin(t*22)*Math.min(1.6,moto.v/500);
-    /* lenço ao vento */
-    const v=Math.min(1,moto.v/500);g.drawImage(vaca,-40-w/2,-74-h+b,w,h);
+  if(comVaca&&piloto.naturalWidth){const w=132,h=w*piloto.naturalHeight/piloto.naturalWidth,b=Math.sin(t*22)*Math.min(1.6,moto.v/500);
+    /* os dois braços vão até o guidão: o de longe por trás do corpo, o de perto pela frente */
+    const mao=(x,y,e)=>{traco('#fff',()=>g.ellipse(x,y,11*e,10*e,.3,0,7),3);for(let i=0;i<3;i++)oval(x+(5+i*1.5)*e,y+(-6+i*6)*e,5.5*e,3.6*e,'#140a08')},manga=(p,l,c)=>{risco(p,'#140a08',l+6);risco(p,c,l);const[a,z]=p.slice(-2),k=Math.hypot(z[0]-a[0],z[1]-a[1]),u=(z[0]-a[0])/k,v=(z[1]-a[1])/k;risco([[z[0]-u*3-v*l*.42,z[1]-v*3+u*l*.42],[z[0]-u*3+v*l*.42,z[1]-v*3-u*l*.42]],'#8f0000',3)};
+    cromo([[64,-114],[76,-146],[70,-158]],6);risco([[62,-160],[80,-155]],'#23202a',10);
+    manga([[4,-126+b],[34,-128+b],[58,-153]],17,'#b80010');mao(69,-158,.85);
+    g.save();g.translate(-36,-74+b);g.rotate(.07);g.drawImage(piloto,-w/2,-h,w,h);g.restore();
     traco('#d90000',()=>{g.moveTo(-8,-92);g.quadraticCurveTo(16,-128,56,-104);g.quadraticCurveTo(66,-92,54,-82);g.quadraticCurveTo(20,-72,-8,-78);g.closePath()});if(logo.naturalWidth)g.drawImage(logo,1,-103,46,18.6);perna();
-    /* guidão alto e braço */
-    cromo([[62,-116],[60,-158],[34,-160]],6);const p=[[-2,-128+b],[22,-134+b],[36,-158]];risco(p,'#140a08',25);risco(p,'#e30613',18);oval(37,-160,13,12,'#140a08');oval(37,-160,9.500,8.500,'#fff')}
+    cromo([[62,-116],[62,-134],[52,-142]],6);risco([[42,-145],[64,-139]],'#23202a',11);
+    manga([[-74,-116+b],[-38,-98+b],[-4,-112+b],[36,-137]],23,'#e30613');risco([[-72,-122+b],[-40,-106+b]],'#ff4a4a',4);mao(50,-142,1)}
   else{traco('#d90000',()=>{g.moveTo(-8,-92);g.quadraticCurveTo(16,-128,56,-104);g.quadraticCurveTo(66,-92,54,-82);g.quadraticCurveTo(20,-72,-8,-78);g.closePath()});if(logo.naturalWidth)g.drawImage(logo,1,-103,46,18.6);cromo([[62,-116],[60,-158],[34,-160]],6);risco([[40,-160],[26,-160]],'#23202a',10)}
   /* farol */
   if(F.noite)poli('#fff6c440',[[82,-114],[430,-190],[430,-10]]);oval(80,-110,17,17,'#140a08');oval(80,-110,14,14,'#c9ced8');oval(85,-110,10,12,'#fff6c4')}
