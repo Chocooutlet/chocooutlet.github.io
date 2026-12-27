@@ -31,3 +31,19 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #ajuda{font-size:15px;line-height:1.05;width:78px;min-height:44px;padding:5px 8px;margin-left:auto;border-radius:14px;background:var(--ouro);color:var(--choco);box-shadow:0 4px 0 #b97a00}
 header{gap:8px!important}
 @media(max-width:380px){header img{height:36px!important}header h1{font-size:21px!important;white-space:nowrap}}
+/* cartão de derrota */
+#carta:has(#feito) #fig{width:100%}
+#feito{display:grid;justify-items:center;gap:5px;width:100%}
+#feito b{font:700 clamp(74px,25vw,108px)/.9 Fredoka,Nunito,sans-serif;color:var(--rubi);font-variant-numeric:tabular-nums}
+#feito span{font-size:18px}
+#feito i{width:100%;height:16px;border-radius:9px;background:#e4cfae;overflow:hidden}
+#feito u{display:block;height:100%;border-radius:9px;background:var(--ouro);animation:enche .9s cubic-bezier(.2,.7,.3,1)}
+@keyframes enche{from{width:0}}
+#carta:has(#feito) #capa .lg{display:none}
+#carta:has(#feito) #heroi{height:clamp(84px,17vh,140px)}
+#carta:has(#feito) h2{font-size:28px}
+#botoes.espera{visibility:hidden}
+#botoes.chega{animation:chega .35s cubic-bezier(.2,1.5,.5,1)}
+@keyframes chega{from{transform:scale(.7);opacity:0}}
+@media(max-height:600px){#carta:has(#feito) #heroi{height:70px}#feito b{font-size:68px}#feito span{font-size:16px}#feito i{height:12px}#carta:has(#feito) h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){#feito u,#botoes.chega{animation:none}}

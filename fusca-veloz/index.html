@@ -58,7 +58,7 @@ function zera(f){fase=f;maxVidas=vidas=f<3?5:4;barras=0;x=V/2;alvo=null;carros=[
 function comeca(f){try{localStorage.setItem('fusca-veloz-fase',f)}catch{}zera(f);on=true;bibi()}
 const figura=()=>{const i=new Image();i.src='fusca.webp';i.alt='Fusca vermelho da Choco Outlet';i.style.cssText='width:min(100%,230px);height:auto;margin:-2px 0 -4px';return i};
 function recado(f){zera(f);carta({fig:figura(),tit:f===1?'Fusca Veloz':'Fase '+f,txt:'Arraste o dedo para os lados ou use os botões para dirigir o Fusca.',extra:`${TEMAS[(f-1)%4].nome}: desvie dos Fuscas azuis, pretos e amarelos, pegue as barras de chocolate e chegue até a bandeirada!`,bots:[['Dirigir',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
-function perdeu(){on=false;const f=fase,p=Math.min(99,Math.round(dist/meta()*100));setTimeout(()=>carta({tit:'Quase lá!',txt:`O Fusca foi para a oficina. A vaca já tinha feito ${p}% do caminho.`,extra:'Dica: siga as barras de chocolate. Elas mostram o caminho livre!',bots:[['Tentar de novo',()=>recado(f)]]}),700)}
+function perdeu(){on=false;const f=fase;setTimeout(()=>carta({feito:dist/meta(),tit:'Quase lá!',txt:`O Fusca foi para a oficina. Já já ele volta para a pista!`,extra:'Dica: siga as barras de chocolate. Elas mostram o caminho livre!',bots:[['Tentar de novo',()=>recado(f)]]}),700)}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas===maxVidas?3:vidas>1?2:1),tit:'Bandeirada!',txt:`A vaca cruzou a linha de chegada com o Fusca vermelho e venceu a fase ${f}! Você pegou ${barras} ${barras===1?'barra':'barras'} de chocolate.`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
 /* cada leva sempre deixa um caminho livre, marcado pelas barras */
 function leva(){

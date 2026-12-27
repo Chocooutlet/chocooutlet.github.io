@@ -59,7 +59,7 @@ function comeca(f){try{localStorage.setItem('surfe-vaca-fase',f)}catch{}zera(f);
 const junta=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a.at(-1):a[0];
 function recado(f){zera(f);
   carta({tit:f===1?'Onda de chocolate':'Fase '+f,txt:'Toque na tela para a vaca pular com a prancha. Segure para pular mais alto. Toque de novo no ar para dar uma pirueta.',extra:`${CENAS[(f-1)%4].nome}: pule ${junta(lista().slice(0,4).map(k=>TIPOS[k][2]))}${lista().length>4?', passe por baixo das gaivotas':''} e chegue até a areia!`,bots:[['Surfar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
-function perdeu(){on=false;const f=fase,p=Math.min(99,Math.round(dist/meta()*100));carta({tit:'Caldo de chocolate!',txt:`A vaca caiu na onda e ficou toda lambuzada. Ela já tinha surfado ${p}% do caminho.`,extra:'Dica: pule um pouquinho antes de chegar no obstáculo.',bots:[['Tentar de novo',()=>recado(f)]]})}
+function perdeu(){on=false;const f=fase;carta({feito:dist/meta(),tit:'Caldo de chocolate!',txt:`A vaca caiu na onda e ficou toda lambuzada.`,extra:'Dica: pule um pouquinho antes de chegar no obstáculo.',bots:[['Tentar de novo',()=>recado(f)]]})}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas===maxVidas?3:vidas>1?2:1),tit:'Chegou à praia!',txt:`A vaca surfou a onda até a areia e completou a fase ${f}! ${barras?`Pegou ${barras} ${barras>1?'barras':'barra'} de chocolate.`:''}`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
 function cria(){
   const l=lista(),tipo=l[Math.random()*l.length|0],x=V+90;obs.push({tipo,x,f:Math.random()*7,y:0});

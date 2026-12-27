@@ -83,6 +83,22 @@ button:focus-visible,#grade:focus-visible{outline:4px solid #fff;outline-offset:
 @media(prefers-reduced-motion:reduce){#vaca,#heroi{animation:none!important}.p .esp,.p.dica svg{animation:none}.p.dica::before{content:"";position:absolute;inset:0;border:4px dashed #fff;border-radius:16px}}
 #topo #ajuda{font-size:15px;line-height:1.05;width:78px;min-height:44px;padding:5px 8px;border-radius:14px;background:#ffc531;color:#4a1d12;box-shadow:0 4px 0 #b97a00}
 @media(max-width:380px){#topo img{height:38px!important}#topo h1{font-size:20px!important;white-space:nowrap}}
+/* cartão de derrota */
+#carta:has(#feito) #fig{width:100%}
+#feito{display:grid;justify-items:center;gap:5px;width:100%}
+#feito b{font:700 clamp(74px,25vw,108px)/.9 Fredoka,Nunito,sans-serif;color:var(--rubi);font-variant-numeric:tabular-nums}
+#feito span{font-size:18px}
+#feito i{width:100%;height:16px;border-radius:9px;background:#e4cfae;overflow:hidden}
+#feito u{display:block;height:100%;border-radius:9px;background:var(--ouro);animation:enche .9s cubic-bezier(.2,.7,.3,1)}
+@keyframes enche{from{width:0}}
+#carta:has(#feito) #capa .lg{display:none}
+#carta:has(#feito) #heroi{height:clamp(84px,17vh,140px)}
+#carta:has(#feito) h2{font-size:28px}
+#botoes.espera{visibility:hidden}
+#botoes.chega{animation:chega .35s cubic-bezier(.2,1.5,.5,1)}
+@keyframes chega{from{transform:scale(.7);opacity:0}}
+@media(max-height:600px){#carta:has(#feito) #heroi{height:70px}#feito b{font-size:68px}#feito span{font-size:16px}#feito i{height:12px}#carta:has(#feito) h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){#feito u,#botoes.chega{animation:none}}
 </style>
 </head>
 <body>
@@ -248,7 +264,7 @@ function comeca(f){partida++;fase=f;try{localStorage.setItem('caixa-bombons-fase
   const k=config(f);jogadas=k.jogadas;metas=k.metas;monta(sortear());sel=-1;placar();$('veu').hidden=true;$('tampa').className='';fimFesta();ocupado=false;dica()}
 
 /* ---------- cartões ---------- */
-function carta(fig,tit,txt,lista,bots,alegre=false,extra=''){$('heroi').className=$('capa').className=alegre?'festa':'';$('extra').textContent=extra;$('extra').hidden=!extra;ocupado=true;dica();$('fig').innerHTML=fig;$('tit').textContent=tit;$('txt').textContent=txt;$('lista').innerHTML=lista;
+function carta(fig,tit,txt,lista,bots,alegre=false,extra=''){$('heroi').className=$('capa').className=alegre?'festa':'';$('extra').textContent=extra;$('extra').hidden=!extra;ocupado=true;dica();$('botoes').className='';$('fig').innerHTML=fig;$('tit').textContent=tit;$('txt').textContent=txt;$('lista').innerHTML=lista;
   $('botoes').replaceChildren(...bots.map(([t,fn],i)=>{const b=document.createElement('button');b.textContent=t;if(i)b.className='b2';b.onclick=()=>{acorda();nota(76);fn()};return b}));
   $('veu').hidden=false;$('botoes').firstChild.focus({preventScroll:true})}
 const pedido=f=>config(f).metas.map(m=>`<span class="meta n">${uso(m.t)}${m.q}</span>`).join('');
@@ -259,8 +275,20 @@ async function venceu(){
   await espera(1300);if(dono!==partida)return;
   carta([1,2,3].map(i=>`<span style="flex:0 1 66px;display:flex;${i>e?'filter:grayscale(1);opacity:.3':''}">${uso(6)}</span>`).join(''),'Caixa pronta!',`O pedido da fase ${fase} ficou completo e a caixa foi fechada. ${sobra}`,'',[['Próxima fase',()=>recado(fase+1)],['Repetir',()=>recado(fase)]],true);
   festa()}
+/* derrota: mostra bem grande quanto da fase foi feito, segura a tela uns segundos e só depois traz os botões */
+const PAUSA=3000;
+function derrota(feito,repetir){
+  const p=Math.max(0,Math.min(99,Math.floor(feito*100+1e-6)))||0,bs=$('botoes'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  $('fig').innerHTML=`<div id="feito" role="img" aria-label="Você concluiu ${p}% da fase ${fase}"><b>${calmo?p:0}%</b><span>da fase ${fase} concluída</span><i><u style="width:${p}%"></u></i></div>`;
+  const num=$('feito').firstChild,t0=performance.now();if(!calmo)requestAnimationFrame(function sobe(){if(!num.isConnected)return;const u=Math.min(1,(performance.now()-t0)/900);num.textContent=Math.round(p*(1-(1-u)**3))+'%';if(u<1)requestAnimationFrame(sobe)});
+  const cria=(txt,fn,c)=>{const b=document.createElement('button');b.textContent=txt;b.className=c;b.onclick=()=>{acorda();nota(76);fn()};return b},r=cria('Repetir',repetir,'');
+  /* "Sair" volta para a tela de jogos; fora dela não há para onde voltar */
+  bs.replaceChildren(r,...(window.name==='jogoutlet'?[cria('Sair',()=>parent.postMessage('sair-do-jogo','*'),'b2')]:[]));
+  bs.className='espera';setTimeout(()=>{if(!r.isConnected)return;bs.className='chega';r.focus({preventScroll:true})},PAUSA);
+}
 function perdeu(){[67,64,60].forEach((m,i)=>nota(m,.3,i*.16));
-  carta('','Quase lá!','As jogadas acabaram e a caixa não ficou completa. Ainda faltavam:',metas.filter(m=>m.q>0).map(m=>`<span class="meta n">${uso(m.t)}${m.q}</span>`).join(''),[['Tentar de novo',()=>recado(fase)]])}
+  carta('','Quase lá!','As jogadas acabaram e a caixa não ficou completa. Ainda faltavam:',metas.filter(m=>m.q>0).map(m=>`<span class="meta n">${uso(m.t)}${m.q}</span>`).join(''),[['Repetir',()=>recado(fase)]]);
+  const falta=metas.reduce((s,m)=>s+Math.max(0,m.q),0),tudo=config(fase).metas.reduce((s,m)=>s+m.q,0);derrota(1-falta/tudo,()=>recado(fase))}
 /* recado de como jogar, antes de toda fase */
 const DICAS=['','Junte 4 iguais para ganhar um bombom com raios: ele limpa a linha e a coluna.','Junte 5 iguais para ganhar a estrela. Troque-a com um bombom e ela recolhe todos iguais a ele.'];
 function recado(f){fimFesta();

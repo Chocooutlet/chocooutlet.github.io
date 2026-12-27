@@ -54,7 +54,7 @@ function comeca(f){try{localStorage.setItem('voo-vaca-fase',f)}catch{}zera(f);on
 const junta=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a.at(-1):a[0];
 function recado(f){zera(f);
   carta({tit:f===1?'Voo da vaca':'Fase '+f,txt:'Segure o dedo na tela para o avião subir. Solte para ele descer.',extra:`${CENAS[(f-1)%4].nome}: desvie de ${junta(lista().map(k=>TIPOS[k][2]))}, pegue as barras de chocolate e pouse na pista!`,bots:[['Voar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
-function perdeu(){on=false;const f=fase,p=Math.min(99,Math.round(dist/meta()*100));carta({tit:'Quase lá!',txt:`O teco-teco precisou descer para o conserto. A vaca já tinha voado ${p}% do caminho.`,extra:'Dica: dê toques curtos para subir só um pouquinho.',bots:[['Tentar de novo',()=>recado(f)]]})}
+function perdeu(){on=false;const f=fase;carta({feito:dist/meta(),tit:'Quase lá!',txt:`O teco-teco precisou descer para o conserto. Logo ele voa de novo!`,extra:'Dica: dê toques curtos para subir só um pouquinho.',bots:[['Tentar de novo',()=>recado(f)]]})}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas===maxVidas?3:vidas>1?2:1),tit:'Pouso perfeito!',txt:`A vaca pousou o teco-teco na pista da Choco Outlet e completou a fase ${f}! ${barras?`Entregou ${barras} ${barras>1?'barras':'barra'} de chocolate.`:''}`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
 function cria(){
   const l=lista(),tipo=l[Math.random()*l.length|0],topo=92,alto=chao()-60-topo,a=Math.random()*alto;

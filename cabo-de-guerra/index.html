@@ -53,7 +53,7 @@ function comeca(f){try{localStorage.setItem('cabo-vaca-fase',f)}catch{}zera(f);o
 const nomes=a=>a.length>1?a.slice(0,-1).map(b=>NOME[b]).join(', ')+' e '+NOME[a.at(-1)]:NOME[a[0]];
 function recado(f){zera(f);
   carta({tit:f===1?'Cabo de guerra':'Fase '+f,txt:'Toque bem rápido na tela para a vaca puxar a corda. Quando aparecer SEGURE, deixe o dedo parado na tela!',extra:`Contra ${nomes(time())}. Eles puxam forte o tempo todo! Derrube a turma no copo de chocolate quente 2 vezes para vencer.`,bots:[['Puxar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
-function perdeu(){on=false;const f=fase;carta({tit:'Tchibum!',txt:'A vaca caiu no copo de chocolate quente. Que delícia de derrota!',extra:'Dica: no aviso SEGURE, pare de tocar e deixe o dedo na tela. Use dois dedos para tocar mais rápido!',bots:[['Tentar de novo',()=>recado(f)]]})}
+function perdeu(){on=false;const f=fase;carta({feito:ganhou/2,tit:'Tchibum!',txt:'A vaca caiu no copo de chocolate quente. Que delícia de derrota!',extra:'Dica: no aviso SEGURE, pare de tocar e deixe o dedo na tela. Use dois dedos para tocar mais rápido!',bots:[['Tentar de novo',()=>recado(f)]]})}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas===2?3:2),tit:'A vaca venceu!',txt:`Puxão de campeã! A vaca derrubou ${nomes(time())} no copo de chocolate quente.`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
 const sorte=a=>a[Math.random()*a.length|0],pinga=(a,b,m,f=1,c=['#5b2710','#8d441d','#a55a2a'])=>{for(let i=0;i<m;i++)gotas.push({x:a+(Math.random()-.5)*90*f,y:b,vx:(Math.random()-.5)*420*f,vy:-(140+Math.random()*560)*f,v:1.1,r:4+Math.random()*8,cor:sorte(c)})};
 const diz=(s,c='#ffe98a')=>{falas=[{s,v:1.1,c}]};

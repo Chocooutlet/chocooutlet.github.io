@@ -110,7 +110,7 @@ function recado(f){zera(f);
     extra:`Tema: ${tema()[0]}. A cada acerto a vaca bebe um gole de chocolate. Acerte ${META} para ela beber tudo!${limite?` Você tem ${limite} segundos por palavra.`:''}`,
     bots:[['Começar',()=>comeca(f)],...(f>1&&!ja?[['Voltar à fase 1',()=>recado(1)]]:[])]});ja=true}
 let ja=false;
-function perdeu(){on=false;const f=fase;carta({tit:'Quase lá!',txt:`A vaca bebeu ${feitas} de ${META} goles e ainda sobrou chocolate no copo.`,extra:certo?`Para lembrar: ${certo[2]} em inglês é ${certo[1]}.`:'',bots:[['Tentar de novo',()=>recado(f)]]})}
+function perdeu(){on=false;const f=fase;carta({feito:feitas/META,tit:'Quase lá!',txt:`A vaca bebeu ${feitas} de ${META} goles e ainda sobrou chocolate no copo.`,extra:certo?`Para lembrar: ${certo[2]} em inglês é ${certo[1]}.`:'',bots:[['Tentar de novo',()=>recado(f)]]})}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas),tit:'Bebeu tudo!',txt:`Você aprendeu ${META} palavras em inglês e a vaca bebeu o copo inteiro de chocolate!`,extra:'Próximo tema: '+TEMAS[f%TEMAS.length][0],bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
 function pergunta(){certo=fila[0];travado=false;resta=limite;
   const inv=inverso();$('fig1').innerHTML=inv?`<b class="palavra">${certo[1]}</b>`:figura(certo[0]);$('fig1').classList.remove('entra');$('fig1').offsetWidth;$('fig1').classList.add('entra');

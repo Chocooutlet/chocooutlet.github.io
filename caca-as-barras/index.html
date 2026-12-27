@@ -59,7 +59,7 @@ function recado(f){
   zera(f);const c=document.createElement('canvas');c.width=276;c.height=348;const pinta=()=>{const a=g;g=c.getContext('2d');g.setTransform(3,0,0,3,138,60);g.clearRect(-46,-20,92,116);copo(0,0,68,.6,0);g=a};pinta();c.pinta=pinta;
   carta({fig:c,tit:f===1?'Caça às barras':'Fase '+f,txt:'Arraste o dedo ou use os botões para levar o copo da vaca até as barras de chocolate que caem.',extra:`Junte ${meta()} ${barra().nome} e fuja: ${mal().nome} tiram uma vida!`,bots:[['Jogar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]});
 }
-function perdeu(){on=false;const f=fase;setTimeout(()=>carta({tit:'Quase lá!',txt:`O copo ainda não encheu. Você juntou ${pegos} de ${meta()} ${barra().nome}.`,extra:'Dica: pode deixar uma barra passar. Fugir do perigo vale mais!',bots:[['Tentar de novo',()=>recado(f)]]}),700)}
+function perdeu(){on=false;const f=fase;setTimeout(()=>carta({feito:pegos/meta(),tit:'Quase lá!',txt:`O copo ainda não encheu. Você juntou ${pegos} de ${meta()} ${barra().nome}.`,extra:'Dica: pode deixar uma barra passar. Fugir do perigo vale mais!',bots:[['Tentar de novo',()=>recado(f)]]}),700)}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas===maxVidas?3:vidas>1?2:1),tit:'Copo cheio!',txt:`A vaca juntou todas as ${meta()} ${barra().nome} da fase ${f} e fechou o copo com a tampa. Missão cumprida!`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
 /* a câmera só anda quando a vaca chega perto da borda da tela */
 function camera(dt){const quer=x-cam<150?x-150:x-cam>V-150?x-V+150:cam;cam+=Math.max(-420*dt,Math.min(420*dt,(quer-cam)*Math.min(1,dt*6)));cam=Math.max(0,Math.min(M-V,cam))}

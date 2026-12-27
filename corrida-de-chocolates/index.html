@@ -61,7 +61,7 @@ function recado(x){
 function bate(o){
   vidas--;inv=1.8;vel*=.5;o.voa=(o.x<px?-1:1)*7;hud();nota(48,.4,0,'sawtooth',.25,30);chiado(0,.3,500,.6);navigator.vibrate?.(180);
   const[a,b,s]=P(px,4);for(let i=0;i<18;i++)faiscas.push({x:a,y:b-s,vx:(Math.random()-.5)*300,vy:-Math.random()*260,v:.7,cor:['#ffc531','#8d441d','#fff4e0'][i%3]});
-  if(vidas<=0){on=false;const x=fase;setTimeout(()=>carta({tit:'Quase lá!',txt:`A vaca caiu da bicicleta depois de pedalar ${Math.round(dist/1.6)} m. A chegada fica a ${meta()} m.`,extra:'Dica: siga as barras. Elas mostram o caminho livre!',bots:[['Tentar de novo',()=>recado(x)]]}),700)}
+  if(vidas<=0){on=false;const x=fase;setTimeout(()=>carta({feito:dist/1.6/meta(),tit:'Quase lá!',txt:`A vaca caiu da bicicleta depois de pedalar ${Math.round(dist/1.6)} m. A chegada fica a ${meta()} m.`,extra:'Dica: siga as barras. Elas mostram o caminho livre!',bots:[['Tentar de novo',()=>recado(x)]]}),700)}
 }
 function venceu(){on=false;const x=fase;carta({fig:estrelas(vidas),tit:'Chegamos!',txt:`A vaca cruzou a linha de chegada e ganhou a corrida da fase ${x}! Você pegou ${barras} ${barras===1?'barra':'barras'} de chocolate.`,bots:[['Próxima fase',()=>recado(x+1)],['Repetir',()=>recado(x)]],alegre:true});festa()}
 function passo(dt){

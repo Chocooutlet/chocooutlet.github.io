@@ -57,7 +57,7 @@ function zera(f){fase=f;maxVidas=vidas=3;dist=0;apruma();pedras=[];proxPedra=700
 function comeca(f){try{localStorage.setItem('equilibra-vaca-fase',f)}catch{}zera(f);on=true}
 function recado(f){zera(f);const c=copos();
   carta({tit:f===1?'Equilibra o copo':'Fase '+f,txt:`A bandeja inclinou para um lado? Segure a seta do lado contrário para ${c>1?'endireitar a pilha':'endireitar o copo'}.`,extra:`${CENAS[(f-1)%4].nome}: leve ${c>1?c+' copos':'1 copo'} até ${amigo().n} sem derrubar. Cuidado: ${c>1?'eles balançam':'ele balança'} de surpresa!`,bots:[['Levar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
-function perdeu(){on=false;const f=fase,p=Math.min(99,Math.round(dist/meta()*100));carta({tit:'Derramou tudo!',txt:`Os copos caíram e acabou o chocolate da bandeja. A vaca já tinha andado ${p}% do caminho.`,extra:'Dica: dê toques curtos na seta, sem segurar por muito tempo.',bots:[['Tentar de novo',()=>recado(f)]]})}
+function perdeu(){on=false;const f=fase;carta({feito:dist/meta(),tit:'Derramou tudo!',txt:`Os copos caíram e acabou o chocolate da bandeja.`,extra:'Dica: dê toques curtos na seta, sem segurar por muito tempo.',bots:[['Tentar de novo',()=>recado(f)]]})}
 function venceu(){on=false;const f=fase,c=copos();carta({fig:estrelas(vidas),tit:'Entrega feita!',txt:`A vaca equilibrou ${c>1?'os '+c+' copos':'o copo'} até a mesa e ${amigo().n} adorou o chocolate da fase ${f}!`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
 const pinga=(x,y,m)=>{for(let i=0;i<m;i++)gotas.push({x,y,vx:(Math.random()-.5)*340,vy:-Math.random()*300,v:.9,r:3+Math.random()*6,cor:i%4?'#5b2710':'#8d441d'})};
 function derruba(){queda=.001;vidas--;hud();nota(55,.5,0,'sawtooth',.16,33);navigator.vibrate?.(180)}

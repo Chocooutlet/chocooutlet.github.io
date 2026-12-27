@@ -28,14 +28,26 @@ function festa(){
 function fimFesta(){festaN++;$('fogos').hidden=true;if(saida){saida.disconnect();saida=null}}
 const ESTRELA='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m32 5 8.500 17.500L59 25 45 38.500 48.500 57 32 48 15.500 57 19 38.500 5 25l18.500-2.500z" fill="#ffc531" stroke="#d98a00" stroke-width="5" stroke-linejoin="round"/><path d="M26 28v4M38 28v4M26 38q6 5 12 0" fill="none" stroke="#4a1d12" stroke-width="3.500" stroke-linecap="round"/></svg>';
 const estrelas=e=>[1,2,3].map(i=>`<span style="display:flex;${i>e?'filter:grayscale(1);opacity:.3':''}">${ESTRELA}</span>`).join('');
-/* fig: html ou elemento; bots: [[texto, função], ...] */
-function carta({fig='',tit,txt,extra='',bots,alegre=false}){
+/* derrota: mostra bem grande quanto da fase foi feito, segura a tela uns segundos e só depois traz os botões */
+const PAUSA=3000;
+function derrota(feito,repetir){
+  const p=Math.max(0,Math.min(99,Math.floor(feito*100+1e-6)))||0,bs=$('botoes'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  $('fig').innerHTML=`<div id="feito" role="img" aria-label="Você concluiu ${p}% da fase ${fase}"><b>${calmo?p:0}%</b><span>da fase ${fase} concluída</span><i><u style="width:${p}%"></u></i></div>`;
+  const num=$('feito').firstChild,t0=performance.now();if(!calmo)requestAnimationFrame(function sobe(){if(!num.isConnected)return;const u=Math.min(1,(performance.now()-t0)/900);num.textContent=Math.round(p*(1-(1-u)**3))+'%';if(u<1)requestAnimationFrame(sobe)});
+  const cria=(txt,fn,c)=>{const b=document.createElement('button');b.textContent=txt;b.className=c;b.onclick=()=>{acorda();nota(76);fn()};return b},r=cria('Repetir',repetir,'');
+  /* "Sair" volta para a tela de jogos; fora dela não há para onde voltar */
+  bs.replaceChildren(r,...(window.name==='jogoutlet'?[cria('Sair',()=>parent.postMessage('sair-do-jogo','*'),'b2')]:[]));
+  bs.className='espera';setTimeout(()=>{if(!r.isConnected)return;bs.className='chega';r.focus({preventScroll:true})},PAUSA);
+}
+/* fig: html ou elemento; bots: [[texto, função], ...]; feito: parte da fase concluída (0 a 1), só na derrota */
+function carta({fig='',tit,txt,extra='',bots,alegre=false,feito}){
   if(!ensina||/^Fase \d/.test(tit))ensina={fig,txt,extra};
   $('heroi').className=$('capa').className=alegre?'festa':'';
   typeof fig==='string'?$('fig').innerHTML=fig:$('fig').replaceChildren(fig);
   $('tit').textContent=tit;$('txt').textContent=txt;$('extra').textContent=extra;$('extra').hidden=!extra;
   $('botoes').replaceChildren(...bots.map(([t,fn],i)=>{const b=document.createElement('button');b.textContent=t;if(i)b.className='b2';b.onclick=()=>{acorda();fimFesta();$('veu').hidden=true;nota(76);fn()};return b}));
-  $('veu').hidden=false;$('botoes').firstChild.focus({preventScroll:true});
+  $('botoes').className='';$('veu').hidden=false;
+  if(feito===undefined)$('botoes').firstChild.focus({preventScroll:true});else derrota(feito,()=>{$('veu').hidden=true;bots[0][1]()});
 }
 /* botão "O que fazer?": pausa o jogo e mostra de novo o recado da fase */
 let ensina=null;

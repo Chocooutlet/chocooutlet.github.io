@@ -52,7 +52,7 @@ function zera(f){fase=f;vidas=maxVidas;seq=[];mais();mais();if(seq[0]===seq[1])s
 function comeca(f){try{localStorage.setItem('bichinhos-vaca-fase',f)}catch{}zera(f);on=true}
 function recado(f){zera(f);
   carta({fig:'<div class="turma">'+BICHOS.map((b,i)=>`<span style="background:${b.c}"><img src="${b.n}.webp" alt="${b.n}"><b>${i+1}</b></span>`).join('')+'</div>',tit:f===1?'Siga os bichinhos':'Fase '+f,txt:'Olhe a ordem em que os bichinhos acendem. Depois toque neles na mesma ordem.',extra:`Acerte ${rodadas()} rodadas. A cada rodada entra mais um bichinho na dança!`,bots:[['Começar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
-function perdeu(){on=false;const f=fase;carta({tit:'Quase lá!',txt:`A turma se perdeu na dança. Você chegou até ${seq.length} bichinhos seguidos.`,extra:'Dica: fale o nome dos bichinhos em voz alta enquanto eles acendem.',bots:[['Tentar de novo',()=>recado(f)]]})}
+function perdeu(){on=false;const f=fase;carta({feito:(seq.length-2)/(meta()-1),tit:'Quase lá!',txt:`A turma se perdeu na dança. Você chegou até ${seq.length} bichinhos seguidos.`,extra:'Dica: fale o nome dos bichinhos em voz alta enquanto eles acendem.',bots:[['Tentar de novo',()=>recado(f)]]})}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas),tit:'Dança completa!',txt:`Você seguiu ${meta()} bichinhos sem se perder e a turma fez o show da fase ${f}!`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
 function acende(n){aceso=n;brilho[n]=1;BICHOS[n].som();nota(BICHOS[n].m,.35,0,'sine',.22)}
 const diz=(s,v=1)=>{aviso=s;avisoT=v};

@@ -77,7 +77,7 @@ function zera(f){fase=f;monta();rota=[];espera=prazo();pronto=false;nivel=0;vazo
 function comeca(f){try{localStorage.setItem('canos-vaca-fase',f)}catch{}zera(f);on=true}
 function recado(f){zera(f);
   carta({tit:f===1?'Canos de chocolate':'Fase '+f,txt:'Toque nos canos para girar. Monte o caminho da torneira até o copo.',extra:`${SALAS[(f-1)%4].nome}: a torneira abre em ${Math.round(prazo())} segundos. Não deixe o chocolate vazar!${f===4?' Os canos com parafuso não giram.':''}`,bots:[['Começar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
-function perdeu(){on=false;const f=fase;carta({tit:'Vazou chocolate!',txt:'O cano não estava ligado no próximo e o chocolate escapou antes de chegar ao copo.',extra:'Dica: comece pela torneira e vá ligando um cano de cada vez.',bots:[['Tentar de novo',()=>recado(f)]]})}
+function perdeu(){on=false;const f=fase;carta({feito:rota.length/(forma.length+1),tit:'Vazou chocolate!',txt:'O cano não estava ligado no próximo e o chocolate escapou antes de chegar ao copo.',extra:'Dica: comece pela torneira e vá ligando um cano de cada vez.',bots:[['Tentar de novo',()=>recado(f)]]})}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(nota3),tit:'Copo cheio!',txt:`O chocolate chegou pelos canos e a vaca encheu o copo da fase ${f}!`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
 function gira(l,c){const o=grade[l]?.[c];if(!o||!on||pronto||vazou||fim)return;
   if(o.preso||rota.some(r=>r.l===l&&r.c===c)){o.treme=.3;nota(40,.12,0,'square',.1);return}

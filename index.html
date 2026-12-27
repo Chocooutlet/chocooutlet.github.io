@@ -95,9 +95,11 @@ function rota(){
   $('palco').hidden=!j;$('menu').inert=!!j;
   if(!j)return;
   $('nome').textContent=j[1];
-  const f=document.createElement('iframe');f.title=j[1];f.allow='autoplay';f.onload=()=>f.focus();f.src=j[0]+'/index.html';$('palco').append(f);
+  const f=document.createElement('iframe');f.title=j[1];f.name='jogoutlet';f.allow='autoplay';f.onload=()=>f.focus();f.src=j[0]+'/index.html';$('palco').append(f);
 }
 addEventListener('hashchange',rota);rota();
+// botão Sair dos jogos
+addEventListener('message',e=>{if(e.data==='sair-do-jogo'&&e.source===document.querySelector('#palco iframe')?.contentWindow)location.hash=''});
 // boas-vindas ao abrir o link; quem abre direto num jogo não passa por aqui
 $('oi').hidden=!!location.hash;$('menu').inert=true;if(location.hash)$('menu').inert=!$('palco').hidden;
 $('entrar').onclick=()=>{$('menu').inert=false;$('oi').className='sai';setTimeout(()=>$('oi').hidden=true,350);
