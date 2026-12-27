@@ -68,22 +68,22 @@ button:focus-visible{outline:4px solid var(--ouro);outline-offset:2px}
 // pasta do jogo, nome, resumo; o primeiro fica fixo no topo com o selo e usa a capa larga (capas/<pasta>-larga.jpg)
 const JOGOS=[
 ['refil-a-vontade','Refil à vontade','Encha o copo na medida'],
-['torre-de-chocolate','Torre de chocolate','Empilhe até as estrelas'],
-['corrida-de-chocolates','Corrida de chocolates','Pedale, desvie dos carros e pegue barras'],
-['cabo-de-guerra','Cabo de guerra','Puxe a corda'],
-['ingles-com-a-vaca','Inglês com a vaca','Aprenda palavras'],
-['mergulho-no-copo','Mergulho no copo','Caia no chocolate'],
-['avalanche-de-chocolate','Avalanche de chocolate','Pule de copo em copo'],
-['caixa-de-bombons','Caixa de bombons','Junte 3 iguais'],
-['caca-as-barras','Caça às barras','Pegue com o copo'],
-['voo-da-vaca','Voo da vaca','Pilote o teco-teco'],
-['vaca-na-toca','Vaca na toca','Martele só a vaca'],
 ['fusca-veloz','Fusca Veloz','Corra e desvie'],
+['torre-de-chocolate','Torre de chocolate','Empilhe até as estrelas'],
+['avalanche-de-chocolate','Avalanche de chocolate','Pule de copo em copo'],
+['corrida-de-chocolates','Corrida de chocolates','Pedale, desvie dos carros e pegue barras'],
+['vaca-na-toca','Vaca na toca','Martele só a vaca'],
 ['onda-de-chocolate','Onda de chocolate','Surfe e pule'],
-['canos-de-chocolate','Canos de chocolate','Gire e encha o copo'],
-['equilibra-o-copo','Equilibra o copo','Não deixe cair'],
+['cabo-de-guerra','Cabo de guerra','Puxe a corda'],
+['voo-da-vaca','Voo da vaca','Pilote o teco-teco'],
 ['estilingue-de-chocolate','Estilingue de chocolate','Mire nas barras'],
-['siga-os-bichinhos','Siga os bichinhos','Repita a ordem']];
+['mergulho-no-copo','Mergulho no copo','Caia no chocolate'],
+['caca-as-barras','Caça às barras','Pegue com o copo'],
+['equilibra-o-copo','Equilibra o copo','Não deixe cair'],
+['caixa-de-bombons','Caixa de bombons','Junte 3 iguais'],
+['canos-de-chocolate','Canos de chocolate','Gire e encha o copo'],
+['siga-os-bichinhos','Siga os bichinhos','Repita a ordem'],
+['ingles-com-a-vaca','Inglês com a vaca','Aprenda palavras']];
 const $=i=>document.getElementById(i);
 $('grade').innerHTML=JOGOS.map(([p,n,r],i)=>`<button class="jogo${i?'':' top'}" data-p="${p}">${i?'':'<i class="selo">O MAIS JOGADO</i>'}<img src="capas/${p}${i?'':'-larga'}.jpg" alt=""><b>${n}</b><span>${r}</span></button>`).join('');
 $('grade').onclick=e=>{const b=e.target.closest('.jogo');if(b)location.hash=b.dataset.p};
