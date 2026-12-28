@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Corrida de motos em circuito, vista de cima na diagonal, em português. A vaca da Choco Outlet corre contra o cachorro, o papagaio e o esquilo, com rampas e armas de chocolate. Visual vermelho.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css?v=a09b8f0f">
+<link rel="stylesheet" href="comum.css?v=92f2407e">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -35,14 +35,14 @@ header h1{font-size:26px;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="logo.png?v=a09b8f0f" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=92f2407e" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span><svg viewBox="0 0 26 26"><path d="M5 2v22" stroke="#4a1d12" stroke-width="3" stroke-linecap="round"/><path d="M6 3h17l-4 6 4 6H6z" fill="#fff" stroke="#4a1d12" stroke-width="1.500"/><path d="M6 3h5v6H6zM11 9h5v6h-5zM16 3h5l-2 3 1 3h-4z" fill="#1a1a1f"/></svg><b id="moe"></b></span><span id="vid" aria-label="Vidas"></span></div>
 <canvas id="pista" aria-label="Corrida: use os botões embaixo da pista"></canvas>
 <div id="pad"><button id="pe" aria-label="Ir para a esquerda"><svg viewBox="0 0 34 34"><path d="M25 3v28L5 17z" fill="#fff" stroke="#4a1d12" stroke-width="2.500" stroke-linejoin="round"/></svg></button><button id="pa" aria-label="Atire"><span id="ia"></span><b id="na">ATIRE</b></button><button id="pd" aria-label="Ir para a direita"><svg viewBox="0 0 34 34"><path d="M9 3v28l20-14z" fill="#fff" stroke="#4a1d12" stroke-width="2.500" stroke-linejoin="round"/></svg></button></div>
-<script src="comum.js?v=a09b8f0f"></script>
+<script src="comum.js?v=92f2407e"></script>
 <script>
 const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
-const img=f=>{const i=new Image();i.src=f+'.webp?v=a09b8f0f';return i},TURMA=[img('cachorro'),img('papagaio'),img('esquilo')],MOTOS=['vaca','cachorro','papagaio','esquilo'].map(n=>img('moto-'+n)),COISAS=img('moto-coisas');
+const img=f=>{const i=new Image();i.src=f+'.webp?v=92f2407e';return i},TURMA=[img('cachorro'),img('papagaio'),img('esquilo')],MOTOS=['vaca','cachorro','papagaio','esquilo'].map(n=>img('moto-'+n)),COISAS=img('moto-coisas');
 /* mundo visto de cima na diagonal: x e y no chão, z = altura */
 const V=600,KX=.72,KY=.4,KZ=.85,W=390,VOLTAS=5,NOMES=['Vaca','Cachorro','Papagaio','Esquilo'],CORES=['#d90000','#1f6fd6','#ffc21a','#9a3fe0'];
 /* a câmera gira com a pista: a moto sempre vai para cima na tela, um pouco na diagonal, e direita é sempre direita */
@@ -53,6 +53,8 @@ const mira=()=>{ca=Math.cos(ang);sa=Math.sin(ang);cam=[gx(...foco)*KX-VM*lado,gy
 const CIRCUITOS=[[2000,.34,2,.4,.06,3,1],[2150,.24,3,.2,.12,2,2.2],[2100,.36,2,2.1,.07,4,.6],[2300,.17,4,1.4,.16,2,.3],[2250,.24,3,.9,.16,2,.5],[2400,.12,5,2.6,.2,2,1.9]];
 const TEMAS=[{n:'Praia do chocolate',mar:'#1f86d8',onda:'#7cc8f5',terra:'#f2c45a',beira:'#b9742f',rua:'#686c78',risca:'#5b5f6b',muro:['#8d441d','#a55a2a'],en:[0,0,3,2]},{n:'Rio de chocolate',mar:'#5b2a14',onda:'#8d4a26',terra:'#ffd7e0',beira:'#d98a9e',rua:'#62606e',risca:'#555361',muro:['#d90000','#fff4e0'],en:[6,5,6,2]},{n:'Serra gelada',mar:'#4a9fd0',onda:'#a8dcf5',terra:'#f4faff',beira:'#9cc4dd',rua:'#737a88',risca:'#666d7b',muro:['#8d441d','#fff4e0'],en:[1,1,3,2]},{n:'Cidade à noite',mar:'#1a1440',onda:'#3b2f78',terra:'#4a3f78',beira:'#2a2150',rua:'#4f5266',risca:'#43465a',muro:['#ffc531','#d90000'],en:[4,4,2,5]}];
 let H=900,cam=[0,0],fase=1,on=false,F=TEMAS[0],P=[],L=1,passoP=1,gente=[],eu=null,itens=[],tiros=[],enfeites=[],largada=0,fim=0,queda=0,lugar=1,t=0,ant=0,treme=0,falas=[],gotas=[],papel=[],tempo=0,melhorV=0,voltaT=0,mapa=null,seta=0,pegou=0;
+/* ritmo dos rivais: praticamente o mesmo da vaca desde a primeira fase */
+const RITMO=f=>.95+Math.min(.022,f*.004);
 const vel=()=>Math.min(1420,1150+fase*30),meuLugar=()=>eu.ordem||1+gente.filter(m=>m!==eu&&(m.ordem||m.s>eu.s)).length;
 function tam(){const r=Math.min(3,devicePixelRatio||1),w=tela.clientWidth,h=tela.clientHeight,s=w/V;tela.width=w*r;tela.height=h*r;g.setTransform(r*s,0,0,r*s,0,0);H=h/s;HM=H/ZM}
 const ICONE={bola:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#5b2710" stroke="#1c0a04" stroke-width="2.500"/><ellipse cx="12" cy="11" rx="4" ry="3" fill="#d9a070"/></svg>',tres:'<svg viewBox="0 0 34 34"><g fill="#5b2710" stroke="#1c0a04" stroke-width="2"><circle cx="17" cy="9.500" r="7"/><circle cx="9" cy="23" r="7"/><circle cx="25" cy="23" r="7"/></g></svg>',calda:'<svg viewBox="0 0 34 34"><path d="M4 22c-1-7 6-5 7-10s9-7 11-1 9 2 9 10-9 8-14 8S5 29 4 22z" fill="#5b2710" stroke="#1c0a04" stroke-width="2.500"/><ellipse cx="14" cy="19" rx="4" ry="2" fill="#a55a2a"/></svg>',escudo:'<svg viewBox="0 0 34 34"><path d="M17 3 30 8c0 12-5 19-13 23C9 27 4 20 4 8z" fill="#4ab4ff" stroke="#0b3a66" stroke-width="2.500"/><path d="M17 8v18" stroke="#fff" stroke-width="3"/></svg>'};
@@ -82,7 +84,7 @@ function fazItens(){itens=[];enfeites=[];const N=P.length;
 function zera(f){fase=f;fazPista();fazItens();tiros=[];falas=[];gotas=[];papel=[];fim=queda=treme=tempo=pegou=melhorV=voltaT=0;largada=3.4;hudA='';
   const pos=[[-760,100],[-100,-100],[-320,100],[-540,-100]];gente=NOMES.map((n,i)=>({i,n,s:pos[i][0],d:pos[i][1],alvo:pos[i][1],v:0,z:0,vz:0,giro:0,inv:0,arma:i?'':'bola',escudo:0,barras:0,pensa:acaso(.2,1),mira:acaso(2,5),chegou:0,vd:0,volta:0,
     /* cada rival tem um jeito: o cachorro é rápido, o papagaio atira mais; fila = distância que cada um guarda da vaca, para não correrem colados */
-    fila:[0,260,20,-260][i],q:i?[0,.985,.975,.965][i]:1}));eu=gente[0];camera(0,1);hud()}
+    fila:[0,260,20,-260][i],q:i?[0,1,.995,.99][i]:1}));eu=gente[0];camera(0,1);hud()}
 function comeca(f){try{localStorage.setItem('moto-vaca-fase',f)}catch{}zera(f);on=true}
 /* desenho dos botões no recado, na mesma ordem em que aparecem na tela */
 const COMANDOS=`<div id="cmd" role="img" aria-label="Botões em fila: esquerda, atire, direita"><span><i class="v">◀</i><b>Esquerda</b></span><span><i class="a">${ICONE.bola}</i><b>Atire</b></span><span><i class="v">▶</i><b>Direita</b></span></div>`;
@@ -114,7 +116,7 @@ function passo(dt){treme=Math.max(0,treme-dt*2.2);
   camera(dt);hud()}
 function anda(m,dt){const p=em(m.s,m.d),bot=m!==eu||m.chegou;m.inv=Math.max(0,m.inv-dt);m.escudo=Math.max(0,m.escudo-dt);m.toca=Math.max(0,(m.toca||0)-dt);
   let vm=vel()*m.q;
-  if(m!==eu&&!m.chegou){/* rival: espera quem ficou para trás e corre atrás de quem fugiu */const g1=m.s-eu.s-m.fila;vm*=(.925+Math.min(.07,fase*.008))*(g1>900?(eu.volta>1?.965:.89):g1>380?(eu.volta>1?.995:.96):g1<-700?1.09:g1<-250?1.035:1)}
+  if(m!==eu&&!m.chegou){/* rival: espera quem ficou para trás e corre atrás de quem fugiu */const g1=m.s-eu.s-m.fila;vm*=RITMO(fase)*(g1>1100?.95:g1>500?.985:g1<-800?1.07:g1<-300?1.035:1)}
   if(m.chegou)vm=eu.chegou&&m===eu?Math.max(0,430-(t-m.chegou)*170):300;
   /* quem larga os botões por muito tempo perde velocidade: não dá para vencer sem dirigir */
   if(m===eu&&!m.chegou){m.solto=tecla?0:(m.solto||0)+dt;if(m.solto>6)vm*=.87}
@@ -130,7 +132,7 @@ function anda(m,dt){const p=em(m.s,m.d),bot=m!==eu||m.chegou;m.inv=Math.max(0,m.
   if(m.z>0||m.vz>0){m.vz-=1500*dt;m.z+=m.vz*dt;if(m.z<=0){m.z=0;m.vz=0;if(m===eu){chiado(0,.1,500,.5);solta(m,5,['#ffffff',F.terra],7)}}}
   /* coisas da pista */
   if(!m.chegou)for(const o of itens){const ds=perto(o.s,m.s);if(ds>60||ds<-60)continue;const dd=Math.abs(o.d-m.d);
-    if(o.t==='barra'&&!(o.off>0)&&Math.abs(ds)<40&&dd<44&&m.z<50){o.off=m===eu?9:3;m.barras++;if(m===eu){m.embalo=.75;nota(83+m.barras%5*2,.1,0,'square',.06);nota(90,.12,.05,'sine',.12)}if(m.barras>=5){m.barras=0;m.arma='tres';if(m===eu){diz('5 barras: 3 bolas!','#ffe98a',46);nota(88,.2,.1,'sine',.2)}}}
+    if(o.t==='barra'&&!(o.off>0)&&Math.abs(ds)<40&&dd<44&&m.z<50){o.off=m===eu?9:3;m.barras++;m.embalo=.75;if(m===eu){nota(83+m.barras%5*2,.1,0,'square',.06);nota(90,.12,.05,'sine',.12)}if(m.barras>=5){m.barras=0;m.arma='tres';if(m===eu){diz('5 barras: 3 bolas!','#ffe98a',46);nota(88,.2,.1,'sine',.2)}}}
     else if(o.t==='arma'&&!(o.off>0)&&Math.abs(ds)<44&&dd<48&&m.z<50){o.off=3.5;solta(m,40,['#ffc531','#d90000','#fff'],10);if(!m.arma){m.arma=ganha(m);if(m.arma==='escudo'){m.arma='';m.escudo=7;if(m===eu)diz('Escudo!','#9fd4ff',48)}if(m===eu)for(const[i,k]of[76,81,85].entries())nota(k,.1,i*.06,'square',.08)}}
     else if(o.t==='poca'&&!(o.nova>0&&o.de===m)&&Math.abs(ds)<36&&dd<46&&!m.z){if(roda1(m,m===eu?'Escorregou na calda!':o.de===eu?eu:'')&&o.vida)o.vida=0}
     else if(o.t==='cone'&&!o.cai&&Math.abs(ds)<30&&dd<34&&m.z<30){o.cai=.001;m.v*=.62;if(m===eu){nota(48,.12,0,'square',.12,40);chiado(0,.1,800,.4)}}
