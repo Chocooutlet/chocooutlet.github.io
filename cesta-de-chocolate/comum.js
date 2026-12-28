@@ -1,7 +1,7 @@
 /* Partes comuns dos jogos Choco Outlet: som, cartões com a vaca e festa de fim de fase */
 const $=i=>document.getElementById(i);
 let ac,saida,mudo=false,festaN=0;
-document.body.insertAdjacentHTML('beforeend',`<canvas id="fogos" hidden></canvas><div id="veu" hidden><div id="carta" role="dialog" aria-modal="true" aria-labelledby="tit"><div id="capa"><img class="lg" src="logo.png?v=89efd4eb" alt="Choco Outlet"><img id="heroi" src="vaca.webp?v=89efd4eb" alt="Vaca de óculos escuros acenando"></div><div id="fig"></div><h2 id="tit"></h2><p id="txt"></p><p id="extra" hidden></p><div id="botoes"></div></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<canvas id="fogos" hidden></canvas><div id="veu" hidden><div id="carta" role="dialog" aria-modal="true" aria-labelledby="tit"><div id="capa"><img class="lg" src="logo.png?v=bb901c85" alt="Choco Outlet"><img id="heroi" src="vaca.webp?v=bb901c85" alt="Vaca de óculos escuros acenando"></div><div id="fig"></div><h2 id="tit"></h2><p id="txt"></p><p id="extra" hidden></p><div id="botoes"></div></div></div>`);
 function acorda(){const A=window.AudioContext||window.webkitAudioContext;if(A&&!ac)ac=new A();ac?.resume()}
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 function nota(m,d=.15,at=0,tipo='triangle',v=.2,ate){if(!ac||mudo)return;const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+at,hz=x=>440*2**((x-69)/12);
@@ -53,4 +53,7 @@ function carta({fig='',tit,txt,extra='',bots,alegre=false,feito}){
 /* botão "O que fazer?": pausa o jogo e mostra de novo o recado da fase */
 let ensina=null;
 $('som').insertAdjacentHTML('beforebegin','<button id="ajuda">O que fazer?</button>');
-$('ajuda').onclick=()=>{$('ajuda').blur();if(!on||fim||!ensina)return;acorda();on=false;carta({...ensina,tit:'O que fazer?',bots:[['Continuar',()=>{on=true}]]})};
+function ajuda(){if(!ensina||!$('veu').hidden)return;acorda();const jogava=on;on=false;carta({...ensina,tit:'O que fazer?',bots:[['Continuar',()=>{if(jogava)on=true}]]})}
+/* abre já no toque: assim funciona mesmo com outro dedo no comando ou se o dedo escorregar um pouco */
+$('ajuda').onpointerdown=e=>{e.preventDefault();e.stopPropagation();ajuda()};$('ajuda').onclick=()=>{$('ajuda').blur();ajuda()};
+$('som').addEventListener('pointerup',e=>{if(!e.isPrimary)$('som').click()});

@@ -81,7 +81,8 @@ button:focus-visible,#grade:focus-visible{outline:4px solid #fff;outline-offset:
 #botoes .b2{background:var(--choco);box-shadow:0 5px 0 #240a05}
 @media(max-height:600px){#toldo{display:none}#topo{padding-top:2px}.meta svg{width:30px;height:30px}#area{margin:4px 0 14px}#laco{width:64px;top:-16px}#fig svg{flex-basis:48px}#heroi{height:100px}#carta h2{font-size:28px}#carta{gap:9px;padding-bottom:18px}#capa .lg{height:40px}}
 @media(prefers-reduced-motion:reduce){#vaca,#heroi{animation:none!important}.p .esp,.p.dica svg{animation:none}.p.dica::before{content:"";position:absolute;inset:0;border:4px dashed #fff;border-radius:16px}}
-#topo #ajuda{font-size:15px;line-height:1.05;width:78px;min-height:44px;padding:5px 8px;border-radius:14px;background:#ffc531;color:#4a1d12;box-shadow:0 4px 0 #b97a00}
+#topo #ajuda::after{content:'';position:absolute;inset:-9px -5px}
+#topo #ajuda{position:relative;touch-action:none;font-size:15px;line-height:1.05;width:78px;min-height:44px;padding:5px 8px;border-radius:14px;background:#ffc531;color:#4a1d12;box-shadow:0 4px 0 #b97a00}
 @media(max-width:380px){#topo img{height:38px!important}#topo h1{font-size:20px!important;white-space:nowrap}}
 /* cartão de derrota */
 #carta:has(#feito) #fig{width:100%}
@@ -122,16 +123,16 @@ button:focus-visible,#grade:focus-visible{outline:4px solid #fff;outline-offset:
 <symbol id="cruz" viewBox="0 0 64 64"><path d="M32 1v62M1 32h62" stroke="#4a1d12" stroke-width="13" stroke-linecap="round"/><path d="M32 2v60M2 32h60" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="m32 20 4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#ffc531" stroke="#4a1d12" stroke-width="2"/></symbol>
 </svg>
 <div id="toldo"></div>
-<header id="topo"><img src="logo.png?v=b2bc3198" alt="Choco Outlet"><h1 id="fase">Fase 1</h1>
+<header id="topo"><img src="logo.png?v=89da8379" alt="Choco Outlet"><h1 id="fase">Fase 1</h1>
 <button id="ajuda">O que fazer?</button>
 <button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <section id="pedido"><div id="metas" aria-label="Pedido da fase"></div><div id="jog"><b class="n" id="jn">20</b>jogadas</div></section>
 <main id="area"><div id="caixa">
-<img id="vaca" src="vaca.webp?v=b2bc3198" alt="">
+<img id="vaca" src="vaca.webp?v=89da8379" alt="">
 <svg id="laco" viewBox="0 0 104 48" aria-hidden="true"><path d="M46 26 30 47l10-1 5 6 9-22zM58 26l16 21-10-1-5 6-9-22z" fill="#c98500"/><path d="M52 24C40 2 8-4 6 12c-2 18 26 26 46 12zM52 24C64 2 96-4 98 12c2 18-26 26-46 12z" fill="#ffc531"/><path d="M50 24C38 14 20 8 15 14c-4 9 18 15 35 10zM54 24C66 14 84 8 89 14c4 9-18 15-35 10z" fill="#c98500"/><rect x="42" y="13" width="20" height="22" rx="8" fill="#ffe27a"/></svg>
-<div id="grade" tabindex="0" role="application" aria-label="Caixa de bombons. Use as setas para escolher, Enter para pegar e as setas para trocar."></div><div id="tampa"><img src="logo.png?v=b2bc3198" alt=""></div><div id="grito" class="n" aria-live="polite"></div></div></main>
+<div id="grade" tabindex="0" role="application" aria-label="Caixa de bombons. Use as setas para escolher, Enter para pegar e as setas para trocar."></div><div id="tampa"><img src="logo.png?v=89da8379" alt=""></div><div id="grito" class="n" aria-live="polite"></div></div></main>
 <canvas id="fogos" hidden></canvas>
-<div id="veu"><div id="carta" role="dialog" aria-modal="true" aria-labelledby="tit"><div id="capa"><img class="lg" src="logo.png?v=b2bc3198" alt="Choco Outlet"><img id="heroi" src="vaca.webp?v=b2bc3198" alt="Vaca de óculos escuros acenando"></div><div id="fig"></div><h2 id="tit"></h2><p id="txt"></p><div id="lista"></div><p id="extra" hidden></p><div id="botoes"></div></div></div>
+<div id="veu"><div id="carta" role="dialog" aria-modal="true" aria-labelledby="tit"><div id="capa"><img class="lg" src="logo.png?v=89da8379" alt="Choco Outlet"><img id="heroi" src="vaca.webp?v=89da8379" alt="Vaca de óculos escuros acenando"></div><div id="fig"></div><h2 id="tit"></h2><p id="txt"></p><div id="lista"></div><p id="extra" hidden></p><div id="botoes"></div></div></div>
 <script>
 const $=i=>document.getElementById(i),C=7,L=8,T=C*L,grade=$('grade');
 const NOMES=['trufa','coração','concha','pistache','laranja','flor'];
@@ -294,7 +295,9 @@ function perdeu(){[67,64,60].forEach((m,i)=>nota(m,.3,i*.16));
 const DICAS=['','Junte 4 iguais para ganhar um bombom com raios: ele limpa a linha e a coluna.','Junte 5 iguais para ganhar a estrela. Troque-a com um bombom e ela recolhe todos iguais a ele.'];
 function recado(f){fimFesta();
   carta('',f<2?'Caixa de bombons':'Fase '+f,`Arraste um bombom para o lado e junte 3 iguais. Encha a caixa com este pedido em até ${config(f).jogadas} jogadas:`,pedido(f),[['Jogar',()=>comeca(f)],...(f>1&&!partida?[['Voltar à fase 1',()=>recado(1)]]:[])],false,f<4?DICAS[f-1]:DICAS[f%2+1])}
-$('ajuda').onclick=()=>{if(ocupado)return;carta(uso(1,'<use href="#cruz"/>')+uso(6),'O que fazer?','Junte 3 bombons iguais. Com 4, você ganha um bombom com raios, que limpa a linha e a coluna. Com 5, ganha a estrela: troque com qualquer bombom para recolher todos iguais a ele.','',[['Continuar',()=>{$('veu').hidden=true;ocupado=false;dica()}]])};
+/* abre já no toque; se os bombons ainda estão caindo, abre assim que pararem */
+let pediu=0;function ajuda(){if(!$('veu').hidden||pediu>40){pediu=0;return}if(ocupado){pediu++;setTimeout(ajuda,100);return}pediu=0;carta(uso(1,'<use href="#cruz"/>')+uso(6),'O que fazer?','Junte 3 bombons iguais. Com 4, você ganha um bombom com raios, que limpa a linha e a coluna. Com 5, ganha a estrela: troque com qualquer bombom para recolher todos iguais a ele.','',[['Continuar',()=>{$('veu').hidden=true;ocupado=false;dica()}]])}
+$('ajuda').onpointerdown=e=>{e.preventDefault();if(!pediu)ajuda()};$('ajuda').onclick=()=>{if(!pediu)ajuda()};
 $('som').onclick=()=>{mudo=!mudo;if(mudo&&saida)saida.disconnect();$('som').setAttribute('aria-pressed',!mudo);$('ondas').style.display=mudo?'none':'';$('xis').style.display=mudo?'':'none';acorda();nota(76)};
 
 /* ---------- toque e teclado ---------- */

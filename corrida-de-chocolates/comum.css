@@ -28,7 +28,8 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #botoes .b2{background:var(--choco);box-shadow:0 5px 0 #240a05}
 @media(max-height:600px){#carta{gap:9px;padding-bottom:18px}#capa .lg{height:40px}#heroi{height:100px}#carta h2{font-size:28px}#fig svg{width:46px;height:46px}}
 @media(prefers-reduced-motion:reduce){#heroi{animation:none!important}}
-#ajuda{font-size:15px;line-height:1.05;width:78px;min-height:44px;padding:5px 8px;margin-left:auto;border-radius:14px;background:var(--ouro);color:var(--choco);box-shadow:0 4px 0 #b97a00}
+#ajuda::after{content:'';position:absolute;inset:-9px -5px}
+#ajuda{position:relative;touch-action:none;font-size:15px;line-height:1.05;width:78px;min-height:44px;padding:5px 8px;margin-left:auto;border-radius:14px;background:var(--ouro);color:var(--choco);box-shadow:0 4px 0 #b97a00}
 header{gap:8px!important}
 @media(max-width:380px){header img{height:36px!important}header h1{font-size:21px!important;white-space:nowrap}}
 /* cartão de derrota */

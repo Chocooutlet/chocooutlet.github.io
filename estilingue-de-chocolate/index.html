@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Jogo de pontaria, em português. A vaca da Choco Outlet, de costas, atira bolinhas de chocolate com o estilingue para acertar barras de chocolate e encher o copo. Visual vermelho.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css?v=6f234c4b">
+<link rel="stylesheet" href="comum.css?v=fd560e78">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -24,12 +24,12 @@ header h1{font-size:26px;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="logo.png?v=6f234c4b" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=fd560e78" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span aria-label="Barras de chocolate"><svg viewBox="0 0 26 26"><rect x="6" y="1" width="15" height="24" rx="2.5" fill="#5b2710"/><path d="M8 3h5v5H8zM14.500 3h5v5h-5zM8 9.500h5V14H8zM14.500 9.500h5V14h-5z" fill="#b5653a"/><path d="M5 15l2.700-2 2.700 2 2.800-2 2.800 2 2.600-2L22 15v10H5z" fill="#e80f0f"/></svg><b id="moe">0</b></span><span aria-label="Bolinhas"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="#5b2710" stroke="#1c0a04" stroke-width="2"/><ellipse cx="9.500" cy="9" rx="3" ry="2" fill="#d9a070"/></svg><b id="bol">0</b></span><span id="vid" aria-label="Vidas"></span></div>
 <canvas id="pista" aria-label="Jogo: puxe para baixo e solte para atirar a bolinha de chocolate"></canvas>
-<script src="comum.js?v=6f234c4b"></script>
+<script src="comum.js?v=fd560e78"></script>
 <script>
-const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img'),costas=new Image();costas.src='costas.webp?v=6f234c4b';
+const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img'),costas=new Image();costas.src='costas.webp?v=fd560e78';
 let V=520,SOLO=96;const E=1.2,G=560,FORCA=10,MAX=125,LV=300;
 const CENAS=[{nome:'Fazenda do Cacau',fn:fazenda},{nome:'Praia do Bombom',fn:praia},{nome:'Cidade à noite',fn:cidade},{nome:'Serra Gelada',fn:serra}];
 let H=860,fase=1,vidas=3,on=false,bolas=12,pegas=0,alvos=[],tiros=[],voando=[],gotas=[],falas=[],mira=null,pux={x:0,y:0},volta=0,fim=0,acaba=0,recuo=0,t=0,ant=0,rolo=0,usou=0;

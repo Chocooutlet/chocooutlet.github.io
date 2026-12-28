@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Jogo da memória de sequência, em português. A vaca, o cachorro, o papagaio e o esquilo da Choco Outlet acendem em uma ordem e você toca neles na mesma ordem. Visual vermelho.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css?v=6864de1d">
+<link rel="stylesheet" href="comum.css?v=f107c6b3">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -25,13 +25,13 @@ header h1{font-size:26px;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="logo.png?v=6864de1d" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=f107c6b3" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span><b id="moe">Rodada 1</b></span><span id="vid" aria-label="Vidas"></span></div>
 <canvas id="pista" aria-label="Jogo: olhe a ordem dos bichinhos e toque na mesma ordem"></canvas>
-<script src="comum.js?v=6864de1d"></script>
+<script src="comum.js?v=f107c6b3"></script>
 <script>
 const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
-const V=420,img=f=>{const i=new Image();i.src=f+'.webp?v=6864de1d';return i};
+const V=420,img=f=>{const i=new Image();i.src=f+'.webp?v=f107c6b3';return i};
 /* cada bicho tem cor, nota e a voz dele de verdade (gravações CC0: 163727, 163459, 181132 e 9032 do freesound) */
 const BICHOS=[
   {n:'vaca',i:vaca,c:'#ff4038',e:'#c40009',m:60},
@@ -56,7 +56,7 @@ function mais(){let n;do n=Math.random()*4|0;while(seq.length>1&&n===seq.at(-1)&
 function zera(f){fase=f;vidas=maxVidas;seq=[];mais();mais();if(seq[0]===seq[1])seq[1]=(seq[1]+1)%4;vez=0;modo='pausa';relogio=1;aceso=-1;brilho=[0,0,0,0];k=0;fim=0;erro=0;chuva=[];avisoT=0;hud()}
 function comeca(f){try{localStorage.setItem('bichinhos-vaca-fase',f)}catch{}zera(f);on=true;if(ac)BICHOS.forEach(b=>voz(b.n).catch(()=>{}))}
 function recado(f){zera(f);
-  carta({fig:'<div class="turma">'+BICHOS.map((b,i)=>`<span style="background:${b.c}"><img src="${b.n}.webp?v=6864de1d" alt="${b.n}"><b>${i+1}</b></span>`).join('')+'</div>',tit:f===1?'Siga os bichinhos':'Fase '+f,txt:'Olhe e escute a ordem dos bichinhos. Depois toque neles na mesma ordem.',extra:`Acerte ${rodadas()} rodadas. A cada rodada entra mais um bichinho na dança!`,bots:[['Começar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
+  carta({fig:'<div class="turma">'+BICHOS.map((b,i)=>`<span style="background:${b.c}"><img src="${b.n}.webp?v=f107c6b3" alt="${b.n}"><b>${i+1}</b></span>`).join('')+'</div>',tit:f===1?'Siga os bichinhos':'Fase '+f,txt:'Olhe e escute a ordem dos bichinhos. Depois toque neles na mesma ordem.',extra:`Acerte ${rodadas()} rodadas. A cada rodada entra mais um bichinho na dança!`,bots:[['Começar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
 function perdeu(){on=false;const f=fase;carta({feito:(seq.length-2)/(meta()-1),tit:'Quase lá!',txt:`A turma se perdeu na dança. Você chegou até ${seq.length} bichinhos seguidos.`,extra:'Dica: escute a voz de cada bichinho e imite junto para lembrar a ordem.',bots:[['Tentar de novo',()=>recado(f)]]})}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(vidas),tit:'Dança completa!',txt:`Você seguiu ${meta()} bichinhos sem se perder e a turma fez o show da fase ${f}!`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
 function acende(n){aceso=n;brilho[n]=1;grita(n);nota(BICHOS[n].m,.3,0,'sine',.06)}
