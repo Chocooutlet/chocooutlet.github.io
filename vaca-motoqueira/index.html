@@ -7,7 +7,7 @@
 <link rel="icon" href="../icone.png">
 <meta name="description" content="Corrida de motos em circuito, vista de cima na diagonal, em português. A vaca da Choco Outlet corre contra o cachorro, o papagaio e o esquilo, com turbo, rampas e armas de chocolate. Visual vermelho.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@700;900&display=swap">
-<link rel="stylesheet" href="comum.css?v=324aaec5">
+<link rel="stylesheet" href="comum.css?v=23665878">
 <style>
 body{gap:8px;padding:8px 10px 12px}
 header,#placar{flex:none;width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -21,24 +21,34 @@ header h1{font-size:26px;color:#fff}
 #vid{gap:2px!important}
 #vid .x{opacity:.18;filter:grayscale(1)}
 #pista{flex:1;min-height:0;width:100%;max-width:620px;border-radius:20px;border:4px solid #fff;box-shadow:0 6px 0 #8f0000;touch-action:none;display:block;margin-bottom:4px}
-#pad{flex:none;width:100%;max-width:460px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#pad button{height:80px;padding:4px;background:#ff7a1a;color:#fff;touch-action:none;display:grid;place-items:center;align-content:center;gap:1px;font-size:18px;box-shadow:0 5px 0 #a84400}
+#pad{flex:none;width:100%;max-width:560px;display:grid;grid-template-columns:2.3fr 1fr 1fr;gap:9px;touch-action:none}
+#vira{display:grid;grid-template-columns:1fr 1fr;gap:5px;touch-action:none}
+#pad button{height:112px;padding:4px 2px;background:#ff7a1a;color:#fff;touch-action:none;display:grid;place-items:center;align-content:center;gap:4px;font-size:15px;line-height:1.05;box-shadow:0 5px 0 #a84400}
+#pad #vira button{background:#d90000;border:4px solid #fff;box-shadow:0 5px 0 #7a0000;pointer-events:none}
+#pad #pe{border-radius:26px 10px 10px 26px}#pad #pd{border-radius:10px 26px 26px 10px}
 #pad #pa{background:#ffc531;color:#4a1d12;box-shadow:0 5px 0 #b87800}
-#pad svg,#ia{height:38px;width:38px;display:block}#pad i{font-style:normal;letter-spacing:1px}
-#pad button.ap{transform:translateY(4px);box-shadow:0 1px 0 #4a1d12}
+#pad svg,#ia{height:40px;width:40px;display:block}#pad #vira svg{height:50px;width:50px}#pad i{font-style:normal;letter-spacing:1px;display:block;text-align:center}
+#pad b{min-height:2.1em;display:grid;place-content:center;text-align:center}
+#pad button.ap{transform:translateY(4px);box-shadow:0 1px 0 #4a1d12}#pad #vira button.ap{background:#ff8a00}
 #pad button.vazio{filter:saturate(.25) brightness(.8)}
-@media(max-height:600px){#pad button{height:62px}#pad svg,#ia{height:28px;width:28px}}
+#vira.ensina button{animation:pisca .7s infinite alternate}@keyframes pisca{to{background:#ff8a00;transform:scale(1.04)}}
+#cmd{display:flex;gap:12px;align-items:flex-end}#cmd span{display:grid;grid-auto-flow:column;gap:3px;justify-items:center}#cmd b{grid-row:2;grid-column:1/span 2;justify-self:center;font-size:15px}#cmd span+span b{grid-column:1}
+#cmd i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;font-size:22px;color:#fff;background:#d90000}#cmd .t{background:#ff7a1a}#cmd .a{background:#ffc531}#fig #cmd svg{width:32px;height:32px}
+@media(max-height:600px){#pad button{height:84px;font-size:13px}#pad svg,#ia{height:28px;width:28px}#pad #vira svg{height:38px;width:38px}#cmd i{width:36px;height:36px}}
+@media(max-height:530px){#carta:has(#cmd) #heroi{display:none}#carta:has(#cmd) #capa{padding-bottom:8px}}
+/* celular deitado: botões dos dois lados da corrida */
+@media(orientation:landscape) and (max-height:530px){#pad{display:contents}#pista{width:calc(100% - 380px)}#vira{position:fixed;left:12px;bottom:14px;width:174px}#pad #pt,#pad #pa{position:fixed;bottom:14px;width:82px}#pad #pt{right:103px}#pad #pa{right:12px}#pad button{height:120px}}
 </style>
 </head>
 <body>
-<header><img src="logo.png?v=324aaec5" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
+<header><img src="logo.png?v=23665878" alt="Choco Outlet"><h1 id="fase">Fase 1</h1><button id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path id="xis" d="m18 10 6 6m0-6-6 6" style="display:none"/></svg></button></header>
 <div id="placar" class="n"><span><svg viewBox="0 0 26 26"><path d="M5 2v22" stroke="#4a1d12" stroke-width="3" stroke-linecap="round"/><path d="M6 3h17l-4 6 4 6H6z" fill="#fff" stroke="#4a1d12" stroke-width="1.500"/><path d="M6 3h5v6H6zM11 9h5v6h-5zM16 3h5l-2 3 1 3h-4z" fill="#1a1a1f"/></svg><b id="moe"></b></span><span id="vid" aria-label="Vidas"></span></div>
-<canvas id="pista" aria-label="Jogo: arraste o dedo para levar a moto para um lado ou para o outro da pista"></canvas>
-<div id="pad"><button id="pt" aria-label="Usar o turbo"><svg viewBox="0 0 34 34"><path d="M19 2 6 20h9l-3 12 16-19h-10z" fill="#fff" stroke="#4a1d12" stroke-width="2" stroke-linejoin="round"/></svg><b id="nt">TURBO</b></button><button id="pa" aria-label="Usar a arma"><span id="ia"></span><b id="na">SEM ARMA</b></button></div>
-<script src="comum.js?v=324aaec5"></script>
+<canvas id="pista" aria-label="Corrida: use os botões embaixo da pista"></canvas>
+<div id="pad"><div id="vira" role="group" aria-label="Mudar de lado"><button id="pe" aria-label="Ir para a esquerda"><svg viewBox="0 0 34 34"><path d="M25 3v28L5 17z" fill="#fff" stroke="#4a1d12" stroke-width="2.500" stroke-linejoin="round"/></svg></button><button id="pd" aria-label="Ir para a direita"><svg viewBox="0 0 34 34"><path d="M9 3v28l20-14z" fill="#fff" stroke="#4a1d12" stroke-width="2.500" stroke-linejoin="round"/></svg></button></div><button id="pt" aria-label="Usar o turbo"><svg viewBox="0 0 34 34"><path d="M19 2 6 20h9l-3 12 16-19h-10z" fill="#fff" stroke="#4a1d12" stroke-width="2" stroke-linejoin="round"/></svg><b id="nt">TURBO</b></button><button id="pa" aria-label="Usar a arma"><span id="ia"></span><b id="na">SEM ARMA</b></button></div>
+<script src="comum.js?v=23665878"></script>
 <script>
 const tela=$('pista');let g=tela.getContext('2d');const vaca=$('heroi'),logo=document.querySelector('header img');
-const img=f=>{const i=new Image();i.src=f+'.webp?v=324aaec5';return i},TURMA=[img('cachorro'),img('papagaio'),img('esquilo')],MOTOS=['vaca','cachorro','papagaio','esquilo'].map(n=>img('moto-'+n)),COISAS=img('moto-coisas');
+const img=f=>{const i=new Image();i.src=f+'.webp?v=23665878';return i},TURMA=[img('cachorro'),img('papagaio'),img('esquilo')],MOTOS=['vaca','cachorro','papagaio','esquilo'].map(n=>img('moto-'+n)),COISAS=img('moto-coisas');
 /* mundo visto de cima na diagonal: x e y no chão, z = altura */
 const V=600,KX=.72,KY=.4,KZ=.85,W=390,VOLTAS=4,NOMES=['Vaca','Cachorro','Papagaio','Esquilo'],CORES=['#d90000','#1f6fd6','#ffc21a','#2fae45'];
 /* a câmera gira com a pista: a moto sempre vai para cima na tela, um pouco na diagonal, e direita é sempre direita */
@@ -48,11 +58,11 @@ const mira=()=>{ca=Math.cos(ang);sa=Math.sin(ang);cam=[gx(...foco)*KX-VM*lado,gy
 /* formas dos circuitos: ondas somadas a um círculo; nunca se cruzam */
 const CIRCUITOS=[[2000,.34,2,.4,.06,3,1],[2150,.24,3,.2,.12,2,2.2],[2100,.36,2,2.1,.07,4,.6],[2300,.17,4,1.4,.16,2,.3],[2250,.24,3,.9,.16,2,.5],[2400,.12,5,2.6,.2,2,1.9]];
 const TEMAS=[{n:'Praia do chocolate',mar:'#1f86d8',onda:'#7cc8f5',terra:'#f2c45a',beira:'#b9742f',rua:'#e2a04a',risca:'#c9853a',muro:['#8d441d','#a55a2a'],en:[0,0,3,2]},{n:'Rio de chocolate',mar:'#5b2a14',onda:'#8d4a26',terra:'#ffd7e0',beira:'#d98a9e',rua:'#f3b48a',risca:'#df9a70',muro:['#d90000','#fff4e0'],en:[6,5,6,2]},{n:'Serra gelada',mar:'#4a9fd0',onda:'#a8dcf5',terra:'#f4faff',beira:'#9cc4dd',rua:'#b9c4d6',risca:'#a2aec4',muro:['#8d441d','#fff4e0'],en:[1,1,3,2]},{n:'Cidade à noite',mar:'#1a1440',onda:'#3b2f78',terra:'#4a3f78',beira:'#2a2150',rua:'#5d6079',risca:'#4d5068',muro:['#ffc531','#d90000'],en:[4,4,2,5]}];
-let H=900,cam=[0,0],fase=1,on=false,F=TEMAS[0],P=[],L=1,passoP=1,gente=[],eu=null,itens=[],tiros=[],enfeites=[],largada=0,fim=0,queda=0,lugar=1,t=0,ant=0,treme=0,falas=[],gotas=[],papel=[],arr=null,tempo=0,melhorV=0,voltaT=0,mapa=null,seta=0,pegou=0;
+let H=900,cam=[0,0],fase=1,on=false,F=TEMAS[0],P=[],L=1,passoP=1,gente=[],eu=null,itens=[],tiros=[],enfeites=[],largada=0,fim=0,queda=0,lugar=1,t=0,ant=0,treme=0,falas=[],gotas=[],papel=[],tempo=0,melhorV=0,voltaT=0,mapa=null,seta=0,pegou=0;
 const vel=()=>Math.min(1060,840+fase*24),meuLugar=()=>eu.ordem||1+gente.filter(m=>m!==eu&&(m.ordem||m.s>eu.s)).length;
 function tam(){const r=Math.min(3,devicePixelRatio||1),w=tela.clientWidth,h=tela.clientHeight,s=w/V;tela.width=w*r;tela.height=h*r;g.setTransform(r*s,0,0,r*s,0,0);H=h/s;HM=H/ZM}
 const ICONE={bola:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#5b2710" stroke="#1c0a04" stroke-width="2.500"/><ellipse cx="12" cy="11" rx="4" ry="3" fill="#d9a070"/></svg>',tres:'<svg viewBox="0 0 34 34"><g fill="#5b2710" stroke="#1c0a04" stroke-width="2"><circle cx="17" cy="9.500" r="7"/><circle cx="9" cy="23" r="7"/><circle cx="25" cy="23" r="7"/></g></svg>',calda:'<svg viewBox="0 0 34 34"><path d="M4 22c-1-7 6-5 7-10s9-7 11-1 9 2 9 10-9 8-14 8S5 29 4 22z" fill="#5b2710" stroke="#1c0a04" stroke-width="2.500"/><ellipse cx="14" cy="19" rx="4" ry="2" fill="#a55a2a"/></svg>',escudo:'<svg viewBox="0 0 34 34"><path d="M17 3 30 8c0 12-5 19-13 23C9 27 4 20 4 8z" fill="#4ab4ff" stroke="#0b3a66" stroke-width="2.500"/><path d="M17 8v18" stroke="#fff" stroke-width="3"/></svg>'},NARMA={bola:'BOLA',tres:'3 BOLAS',calda:'CALDA',escudo:'ESCUDO'};
-let hudA='';function hud(){lugar=meuLugar();const v=Math.max(1,Math.min(VOLTAS,Math.floor(eu.s/L)+1)),k=[fase,lugar,v,eu.arma,eu.cargas,on].join();if(k===hudA)return;hudA=k;$('fase').textContent='Fase '+fase;$('moe').textContent=`${lugar}º lugar`;$('vid').innerHTML=`<b>Volta ${v} de ${VOLTAS}</b>`;$('ia').innerHTML=eu.arma?ICONE[eu.arma]:'';$('na').textContent=eu.arma?NARMA[eu.arma]:'SEM ARMA';$('pa').classList.toggle('vazio',!eu.arma);$('nt').innerHTML='TURBO <i>'+'●'.repeat(eu.cargas)+'○'.repeat(Math.max(0,3-eu.cargas))+'</i>';$('pt').classList.toggle('vazio',!eu.cargas)}
+let hudA='';function hud(){VIRA.classList.toggle('ensina',on&&fase===1&&!seta&&largada<=0);lugar=meuLugar();const v=Math.max(1,Math.min(VOLTAS,Math.floor(eu.s/L)+1)),k=[fase,lugar,v,eu.arma,eu.cargas,on].join();if(k===hudA)return;hudA=k;$('fase').textContent='Fase '+fase;$('moe').textContent=`${lugar}º lugar`;$('vid').innerHTML=`<b>Volta ${v} de ${VOLTAS}</b>`;$('ia').innerHTML=eu.arma?ICONE[eu.arma]:'';$('na').textContent=eu.arma?NARMA[eu.arma]:'SEM ARMA';$('pa').classList.toggle('vazio',!eu.arma);$('nt').innerHTML='TURBO <i>'+'●'.repeat(eu.cargas)+'○'.repeat(Math.max(0,3-eu.cargas))+'</i>';$('pt').classList.toggle('vazio',!eu.cargas)}
 
 /* música de corrida e ronco do motor */
 let n=0,q=0;const BX=[40,40,52,40,43,43,55,43,45,45,57,45,47,47,59,50],ML=[64,0,67,69,0,67,64,0,71,0,69,67,0,69,71,74,76,0,74,71,0,69,67,0,69,0,71,67,0,64,62,0];
@@ -75,13 +85,15 @@ function fazItens(){itens=[];enfeites=[];const N=P.length;
     if(fase>1&&i%5===0)itens.push({t:'poca',s:s+300,d:acaso(-130,130),fixa:1});if(fase>2&&i%4===2)for(const j of[0,1])itens.push({t:'cone',s:s+330+j*4,d:acaso(-150,150),cai:0})}
   for(let i=6;i<N;i+=5){const r=ruido(i);if(r>.62)continue;const l=ruido(i+.5)>.5?1:-1,p=em(i*passoP,l*(W/2+95+ruido(i+.2)*30));enfeites.push({...p,k:F.en[ruido(i+.7)*4|0],e:.95+ruido(i+.9)*.35})}
   for(const l of[-1,1])enfeites.push({...em(L-150,l*(W/2+100)),k:2,e:1.35})}
-function zera(f){fase=f;fazPista();fazItens();tiros=[];falas=[];gotas=[];papel=[];fim=queda=treme=tempo=pegou=melhorV=voltaT=0;largada=3.4;arr=null;hudA='';
+function zera(f){fase=f;fazPista();fazItens();tiros=[];falas=[];gotas=[];papel=[];fim=queda=treme=tempo=pegou=melhorV=voltaT=0;largada=3.4;hudA='';
   const pos=[[-250,95],[-60,-95],[-120,95],[-190,-95]];gente=NOMES.map((n,i)=>({i,n,s:pos[i][0],d:pos[i][1],alvo:pos[i][1],v:0,z:0,vz:0,giro:0,inv:0,arma:i?'':'bola',cargas:i?1:2,turbo:0,escudo:0,barras:0,pensa:acaso(.2,1),mira:acaso(2,5),chegou:0,vd:0,volta:0,
     /* cada rival tem um jeito: o cachorro é rápido, o papagaio atira mais, o esquilo usa mais turbo */
     q:i?[0,.985,.965,.95][i]:1}));eu=gente[0];camera(0,1);hud()}
 function comeca(f){try{localStorage.setItem('moto-vaca-fase',f)}catch{}zera(f);on=true}
+/* desenho dos botões no recado, na mesma ordem em que aparecem na tela */
+const COMANDOS=`<div id="cmd" role="img" aria-label="Setas à esquerda para mudar de lado, turbo e arma à direita"><span><i class="v">◀</i><i class="v">▶</i><b>Lados</b></span><span><i class="t">${document.querySelector('#pt svg').outerHTML}</i><b>Turbo</b></span><span><i class="a">${ICONE.bola}</i><b>Arma</b></span></div>`;
 function recado(f){zera(f);
-  carta({tit:f===1?'Vaca motoqueira':'Fase '+f,txt:'A moto acelera e faz a curva sozinha! Arraste o dedo para a direita ou para a esquerda para mudar de lado.',extra:`Dê ${VOLTAS} voltas e chegue em 1º. ${f===1?'Pegue os presentes para ganhar armas de chocolate e use o TURBO!':f===2?'Cuidado com as poças de calda: elas fazem a moto rodar!':f===3?'Agora há cones na pista. Pule nas rampas!':'Os rivais estão mais rápidos!'}`,bots:[['Acelerar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
+  carta({fig:COMANDOS,tit:f===1?'Vaca motoqueira':'Fase '+f,txt:'A moto acelera e faz a curva sozinha! Segure as setas embaixo para levar a vaca para os lados.',extra:`Dê ${VOLTAS} voltas e chegue em 1º. ${f===1?'Pegue os presentes para ganhar armas de chocolate e use o TURBO!':f===2?'Cuidado com as poças de calda: elas fazem a moto rodar!':f===3?'Agora há cones na pista. Pule nas rampas!':'Os rivais estão mais rápidos!'}`,bots:[['Acelerar',()=>comeca(f)],...(f>1&&t<1?[['Voltar à fase 1',()=>recado(1)]]:[])]})}
 function perdeu(){on=false;const f=fase;carta({feito:Math.min(.95,(5-lugar)/4),tit:`Chegou em ${lugar}º!`,txt:lugar===2?'Foi por pouco! A vaca quer correr de novo.':'A turma foi mais rápida desta vez. A vaca quer revanche!',extra:'Dica: corte por dentro nas curvas, pegue as barras para ganhar turbo e guarde uma arma para o fim.',bots:[['Tentar de novo',()=>recado(f)]]})}
 function venceu(){on=false;const f=fase;carta({fig:estrelas(pegou<3?3:pegou<6?2:1),tit:'Chegou em 1º!',txt:`A vaca ganhou a corrida da fase ${f}, subiu no pódio e encheu o copo gigante de chocolate para a turma!`,extra:`Tempo: ${tempo.toFixed(1).replace('.',',')} s. Melhor volta: ${melhorV.toFixed(1).replace('.',',')} s`,bots:[['Próxima fase',()=>recado(f+1)],['Repetir',()=>recado(f)]],alegre:true});festa()}
 const perto=(a,b)=>{let d=(a-b)%L;if(d>L/2)d-=L;if(d<-L/2)d+=L;return d};
@@ -98,7 +110,7 @@ const ganha=m=>{const p=1+gente.filter(o=>o.s>m.s).length;return sorte(p===1?['c
 function passo(dt){treme=Math.max(0,treme-dt*2.2);
   if(largada>0){const a=largada;largada-=dt;for(const k of[3,2,1])if(a>k&&largada<=k)nota(69,.18,0,'square',.1);if(largada<=0){largada=0;nota(81,.5,0,'square',.12);diz('Já!','#a8ff9a',110)}camera(dt);return}
   if(!eu.chegou){tempo+=dt;voltaT+=dt}
-  if(tecla)arrasta(tecla*300*dt);
+  vira(dt);
   for(const m of gente)anda(m,dt);
   /* motos encostando: uma empurra a outra para o lado */
   for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const a=gente[i],b=gente[j],ds=perto(a.s,b.s),dd=a.d-b.d;if(Math.abs(ds)<76&&Math.abs(dd)<46&&Math.abs(a.z-b.z)<40){const k=(46-Math.abs(dd))*(dd<0?-1:1)*.5;a.d+=k*.5;b.d-=k*.5;a.alvo+=k*.6;b.alvo-=k*.6;const tr=ds<0?a:b;if(Math.abs(dd)<30)tr.v*=1-dt*1.4;if((a===eu||b===eu)&&!(a.toca>0)&&!(b.toca>0)){a.toca=b.toca=.4;chiado(0,.06,2400,.35);solta(tr,30,['#ffe98a','#fff'],4)}}}
@@ -109,13 +121,13 @@ function passo(dt){treme=Math.max(0,treme-dt*2.2);
   camera(dt);hud()}
 function anda(m,dt){const p=em(m.s,m.d),bot=m!==eu||m.chegou;m.inv=Math.max(0,m.inv-dt);m.escudo=Math.max(0,m.escudo-dt);m.toca=Math.max(0,(m.toca||0)-dt);
   let vm=vel()*m.q;
-  if(m!==eu&&!m.chegou){/* rival: espera quem ficou para trás e corre atrás de quem fugiu */const g1=m.s-eu.s;vm*=(.94+Math.min(.085,fase*.0105))*(g1>900?(eu.volta>1?.965:.89):g1>380?(eu.volta>1?.995:.96):g1<-700?1.09:g1<-250?1.035:1)}
+  if(m!==eu&&!m.chegou){/* rival: espera quem ficou para trás e corre atrás de quem fugiu */const g1=m.s-eu.s;vm*=(.932+Math.min(.085,fase*.0105))*(g1>900?(eu.volta>1?.965:.89):g1>380?(eu.volta>1?.995:.96):g1<-700?1.09:g1<-250?1.035:1)}
   if(m.chegou)vm=eu.chegou&&m===eu?Math.max(0,430-(t-m.chegou)*170):300;
   if(m.raspa>0){m.raspa-=dt;vm*=.5}
   if(m.turbo>0){m.turbo-=dt;vm*=1.42}
   if(m.giro>0){m.giro-=dt;m.v+=(vm*.22-m.v)*Math.min(1,dt*5);if(m.giro<=0)m.giro=0}else m.v+=(vm-m.v)*Math.min(1,dt*(m.v<vm?1.7:1.3));
   /* na curva a moto escapa para fora; por dentro o caminho é mais curto */
-  const fora=-p.c*m.v*m.v*(m===eu&&!m.chegou?.15:0);if(!m.z)m.alvo=lim(m.alvo+fora*dt,-W/2,W/2);
+  const fora=-p.c*m.v*m.v*(m===eu&&!m.chegou?.07:0);if(!m.z)m.alvo=lim(m.alvo+fora*dt,-W/2,W/2);
   if(bot)pensa(m,dt,p);
   const b=m.d,mx=m.giro>0?60:m.z?160:560;m.d+=lim((m.alvo-m.d)*Math.min(1,dt*11),-mx*dt,mx*dt);const B=W/2-22;if(Math.abs(m.d)>B){m.d=lim(m.d,-B,B);m.alvo=lim(m.alvo,-B+8,B-8);if(m===eu)m.raspa=.4;if(m===eu&&!(m.toca>0)){m.toca=.25;chiado(0,.08,1500,.3);solta(m,24,['#ffe98a','#fff','#ffb02e'],5)}}
   m.vd+=((m.d-b)/dt-m.vd)*Math.min(1,dt*12);const s0=m.s;m.s+=m.v*dt/Math.max(.6,1-m.d*p.c);
@@ -186,10 +198,6 @@ const CURVA=.00075;
 function aviso(){if(largada>0||eu.chegou||queda)return;let c=0;for(let d=250;d<=1150;d+=100){const k=em(eu.s+d).c;if(Math.abs(k)>Math.abs(c))c=k}if(Math.abs(c)<CURVA)return;const l=Math.sign(c),F2=Math.abs(c)>.0013,b=1+Math.sin(t*9)*.05;g.save();g.translate(V/2-10,74);g.scale(b*l,b);
   caixa(-50,-46,100,92,'#2a0d06',20);caixa(-44,-40,88,80,F2?'#d90000':'#ffd21f',15);const f=F2?'#fff':'#2a0d06';g.strokeStyle=f;g.lineWidth=14;g.lineCap='butt';g.lineJoin='round';g.beginPath();g.moveTo(-20,30);g.lineTo(-20,8);g.quadraticCurveTo(-20,-12,2,-12);g.lineTo(10,-12);g.stroke();poli(f,[[8,-32],[34,-12],[8,8]]);g.restore()}
 function mini(){if(!mapa)return;const{x0,y0,e,p,l}=mapa,X=V-24-l*e,Y=28,f=(x,y)=>[X+((x-y)*KX-x0)*e,Y+((x+y)*KY-y0)*e],q=p.map(o=>f(o.x,o.y));caixa(X-14,Y-14,l*e+28,112,'#2a0d06aa',16);risco([...q,q[0]],'#fff',8);risco([...q,q[0]],'#5b2710',4);const s=em(0),[a,b]=f(s.x,s.y);caixa(a-3,b-6,6,12,'#ffe04a');for(const m of[...gente].reverse()){const o=em(m.s),[x,y]=f(o.x,o.y),r=m===eu?8:6;oval(x,y,r+2,r+2,'#fff');oval(x,y,r,r,CORES[m.i])}}
-/* mostra onde o dedo está levando a moto */
-function guia(){if(eu.chegou||largada>0||!arr)return;const p=em(eu.s+150,eu.alvo),x=px(p.x,p.y),y=py(p.x,p.y);g.strokeStyle='#ffffffcc';g.lineWidth=5;g.beginPath();g.ellipse(x,y,22,10,0,0,7);g.stroke();oval(x,y,7,3.5,'#fff')}
-/* setas nos dois lados da vaca, na largada da primeira fase */
-function ensinaLado(){if(fase>1||tempo>6&&seta||tempo>14)return;const p=em(eu.s),k=Math.sin(t*7)*12;for(const l of[-1,1]){const a=em(eu.s,eu.d+l*(100+k)),b=em(eu.s,eu.d+l*(150+k)),A=[px(a.x,a.y),py(a.x,a.y)-20],B=[px(b.x,b.y),py(b.x,b.y)-20],w=Math.atan2(B[1]-A[1],B[0]-A[0]);risco([A,B],'#2a0d06',19);risco([A,B],'#fff',11);const c=(r,o)=>[B[0]+Math.cos(w+o)*r,B[1]+Math.sin(w+o)*r];poli('#2a0d06',[c(36,0),c(28,2),c(28,-2)]);poli('#fff',[c(27,0),c(20,2),c(20,-2)])}}
 /* pódio: vaca em primeiro, a turma ao lado e o copo gigante enchendo */
 function podio(){const u=Math.min(1,Math.max(0,fim-1.7)/.6),e=1-(1-u)**3;if(!e)return;g.fillStyle=`rgba(42,8,4,${.55*e})`;g.fillRect(-20,-20,V+40,H+40);const Y=H-30+(1-e)*H,ch=Math.min(1,Math.max(0,fim-2.8)/1.7),l=230,A=l*1.05,X=V/2,T=Y-400-A*.62;
   if(fim>2.75&&fim<4.5){caixa(X-22,-10,44,T+20,'#3a1509',10);caixa(X-17,-10,34,T+20,'#7a3a1a',8);caixa(X-8,-10,10,T+20,'#b56a3a',5)}
@@ -198,7 +206,7 @@ function podio(){const u=Math.min(1,Math.max(0,fim-1.7)/.6),e=1-(1-u)**3;if(!e)r
   for(const[x,h,n,c]of[[X-190,96,2,'#c9ced8'],[X+190,70,3,'#d98a4a'],[X,150,1,'#ffc531']]){caixa(x-98,Y-h-3,196,h+60,'#2a0d06',12);caixa(x-93,Y-h+2,186,h+60,'#d90000',9);caixa(x-93,Y-h+2,186,17,'#ff5a4a',9);oval(x,Y-h/2+12,30,30,'#2a0d06');oval(x,Y-h/2+12,26,26,c);letra(n,x,Y-h/2+14,36,'#4a1d12')}
   de(TURMA[ord[0].i-1],X-190,Y-94,190,1);de(TURMA[ord[1].i-1],X+190,Y-68,190,2);de(vaca,X,Y-148,250,0)}
 function desenhar(){if(!P.length)return;g.save();if(treme>0)g.translate((Math.random()-.5)*treme*16,(Math.random()-.5)*treme*16);g.save();g.scale(ZM,ZM);mar();const tr=trechos(),N=P.length;chao(tr);
-  for(const o of itens)if(o.t==='poca')coisa(o);guia();
+  for(const o of itens)if(o.t==='poca')coisa(o);
   /* do mais longe para o mais perto */
   const f=[];for(const[i0,n]of tr)for(let k=0;k<n;k++){const i=(i0+k)%N,p=P[i];for(const l of[-1,1]){const d=l*(W/2+15);f.push([gy(p.x-p.ty*d+p.tx*passoP/2,p.y+p.tx*d+p.ty*passoP/2),()=>muro(i,l)])}}
   const pro=(o,fn)=>{const p=o.x===undefined?em(o.s,o.d):o;f.push([gy(p.x,p.y),fn])};
@@ -208,7 +216,7 @@ function desenhar(){if(!P.length)return;g.save();if(treme>0)g.translate((Math.ra
   for(const m of gente){const p=em(m.s,m.d);f.push([gy(p.x,p.y)+(m.z>0?70:18),()=>moto(m)])}
   for(const o of tiros)pro(o,()=>{const p=em(o.s,o.d),x=px(p.x,p.y),y=py(p.x,p.y);oval(x,y,17,8,'#0005');oval(x,y-24,19,19,'#1c0a04');oval(x,y-24,16,16,'#6b3016');oval(x-5,y-30,6,4,'#d9a070')});
   f.sort((a,b)=>a[0]-b[0]);for(const[,fn]of f)fn();
-  for(const b of gotas){g.globalAlpha=Math.max(0,Math.min(1,b.v*2.5));oval(px(b.x,b.y),py(b.x,b.y,b.z),b.r,b.r,b.c)}g.globalAlpha=1;faixaPortal();if(on&&!fim)ensinaLado();g.restore();
+  for(const b of gotas){g.globalAlpha=Math.max(0,Math.min(1,b.v*2.5));oval(px(b.x,b.y),py(b.x,b.y,b.z),b.r,b.r,b.c)}g.globalAlpha=1;faixaPortal();g.restore();
   if(on&&!fim){aviso();if(eu.turbo>0)for(let i=0;i<14;i++){const p=em(eu.s),a=Math.atan2(gy(p.tx,p.ty)*KY,gx(p.tx,p.ty)*KX),r=ruido(i+Math.floor(t*20)),q=ruido(i*3+Math.floor(t*20)),x=r*V,y=q*H;risco([[x,y],[x-Math.cos(a)*110,y-Math.sin(a)*110]],'#ffffff66',4)}}
   if(!fim||fim<1.7)mini();if(fim)podio();for(const p of papel)giraEm(p.x,p.y,p.a,()=>caixa(-6,-4,12,8,p.c,2));g.restore();
   if(on&&!fim&&!queda){const c=lugar===1?'#ffe04a':'#fff';letra(lugar+'º',58,58,76,c,'center','#2a0d06')}
@@ -217,16 +225,20 @@ function desenhar(){if(!P.length)return;g.save();if(treme>0)g.translate((Math.ra
 function quadro(ms){const dt=Math.min(.05,(ms-ant)/1000||0);ant=ms;t+=dt;if(on){const k=Math.max(1,Math.ceil(dt/.012));for(let i=0;i<k&&on;i++)passo(dt/k)}
   for(const b of gotas){b.x+=b.vx*dt;b.y+=b.vy*dt;b.z=Math.max(0,b.z+b.vz*dt);b.vz-=900*dt;b.v-=dt}gotas=gotas.filter(b=>b.v>0);for(const p of papel){p.y+=p.v*dt;p.a+=p.r*dt}papel=papel.filter(p=>p.y<H+20);for(const f of falas)f.v-=dt;falas=falas.filter(f=>f.v>0);desenhar();requestAnimationFrame(quadro)}
 
-/* ---------- controles: dedo para a direita leva a moto para a direita, em qualquer curva ---------- */
-let tecla=0;
-function arrasta(dx){if(!on||eu.chegou)return;const k=dx/ZM*1.15;eu.alvo=lim(eu.alvo+k,-W/2+14,W/2-14);if(Math.abs(k)>1)seta=1}
-tela.onpointerdown=e=>{e.preventDefault();acorda();if(arr)return;tela.setPointerCapture?.(e.pointerId);arr={id:e.pointerId,x:e.clientX}};
-tela.onpointermove=e=>{if(!arr||e.pointerId!==arr.id)return;const s=tela.clientWidth/V;arrasta((e.clientX-arr.x)/s);arr.x=e.clientX};
-tela.onpointerup=tela.onpointercancel=e=>{if(arr?.id===e.pointerId)arr=null};tela.oncontextmenu=e=>e.preventDefault();
+/* ---------- controles, todos na área de baixo: segurar ◀ ou ▶ leva a moto para o lado; o polegar pode escorregar de um para o outro ---------- */
+let tecla=0,segura=0,dedo=null;const VIRA=$('vira');
+function lado1(d){if(d===tecla)return;tecla=d;segura=0;$('pe').classList.toggle('ap',d<0);$('pd').classList.toggle('ap',d>0);if(d&&on&&largada<=0){eu.alvo=eu.d+d*26;seta=1}}
+/* um toque desvia pouco; segurando, a moto cruza a pista cada vez mais rápido */
+function vira(dt){if(!tecla||eu.chegou||eu.giro>0)return;segura+=dt;seta=1;eu.alvo=lim(eu.alvo+tecla*Math.min(540,250+segura*900)*dt,Math.max(-W/2+14,eu.d-75),Math.min(W/2-14,eu.d+75))}
+const qual=e=>{const r=VIRA.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;return Math.abs(x)<.03&&tecla?tecla:x<0?-1:1};
+VIRA.onpointerdown=e=>{e.preventDefault();acorda();try{VIRA.setPointerCapture(e.pointerId)}catch{}dedo=e.pointerId;lado1(qual(e))};
+VIRA.onpointermove=e=>{if(e.pointerId===dedo)lado1(qual(e))};
+VIRA.onpointerup=VIRA.onpointercancel=e=>{if(e.pointerId===dedo){dedo=null;lado1(0)}};VIRA.oncontextmenu=e=>e.preventDefault();
+tela.onpointerdown=e=>{e.preventDefault();acorda()};tela.oncontextmenu=e=>e.preventDefault();
 for(const[k,fn]of[['pt',usaTurbo],['pa',usaArma]]){const b=$(k);b.onpointerdown=e=>{e.preventDefault();acorda();b.classList.add('ap');if(on)fn(eu)};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>b.classList.remove('ap');b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(e.detail===0&&on)fn(eu)}}
 const TECLAS={ArrowLeft:-1,ArrowRight:1};
-addEventListener('keydown',e=>{if(!on)return;const d=TECLAS[e.key];if(d){e.preventDefault();tecla=d}else if(e.key===' '){e.preventDefault();usaTurbo(eu)}else if(e.key==='x'||e.key==='Shift')usaArma(eu)});
-addEventListener('keyup',e=>{if(TECLAS[e.key]===tecla)tecla=0});addEventListener('blur',()=>tecla=0);
+addEventListener('keydown',e=>{if(!on)return;const d=TECLAS[e.key];if(d){e.preventDefault();lado1(d)}else if(e.key===' '){e.preventDefault();usaTurbo(eu)}else if(e.key==='x'||e.key==='Shift')usaArma(eu)});
+addEventListener('keyup',e=>{if(TECLAS[e.key]===tecla)lado1(0)});addEventListener('blur',()=>{dedo=null;lado1(0)});
 $('som').onclick=()=>{mudo=!mudo;if(mudo&&saida)saida.disconnect();$('som').setAttribute('aria-pressed',!mudo);$('ondas').style.display=mudo?'none':'';$('xis').style.display=mudo?'':'none';acorda();nota(76);$('som').blur()};
 new ResizeObserver(tam).observe(tela);tam();
 function liga(d){let f=1;try{f=+localStorage.getItem('moto-vaca-fase')||1}catch{}recado(d?.fase||f);requestAnimationFrame(quadro)}
