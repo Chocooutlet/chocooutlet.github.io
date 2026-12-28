@@ -63,15 +63,15 @@ button:focus-visible{outline:4px solid var(--ouro);outline-offset:2px}
 </style>
 </head>
 <body>
-<div id="oi" role="dialog" aria-label="Boas-vindas"><img class="lg" src="voo-da-vaca/logo.png?v=a056859c" alt="Choco Outlet"><div id="balao"><p>Oi! Que bom ver você!<br>Boas-vindas ao <span class="marca">Jog<i>OUTLET</i></span></p><p class="pede">Siga a nossa página oficial no Instagram!</p></div><img class="vaca" src="voo-da-vaca/vaca.webp?v=a056859c" alt="Vaca da Choco Outlet acenando"><a id="insta" href="https://www.instagram.com/chocooutlet_/" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="4" width="24" height="24" rx="7.500"/><circle cx="16" cy="16" r="5.500"/></g><circle cx="22.500" cy="9.500" r="1.900" fill="currentColor"/></svg><span>Seguir <b>@chocooutlet_</b></span></a><button id="entrar">Entrar nos jogos</button></div>
+<div id="oi" role="dialog" aria-label="Boas-vindas"><img class="lg" src="voo-da-vaca/logo.png?v=c33d0f80" alt="Choco Outlet"><div id="balao"><p>Oi! Que bom ver você!<br>Boas-vindas ao <span class="marca">Jog<i>OUTLET</i></span></p><p class="pede">Siga a nossa página oficial no Instagram!</p></div><img class="vaca" src="voo-da-vaca/vaca.webp?v=c33d0f80" alt="Vaca da Choco Outlet acenando"><a id="insta" href="https://www.instagram.com/chocooutlet_/" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="4" width="24" height="24" rx="7.500"/><circle cx="16" cy="16" r="5.500"/></g><circle cx="22.500" cy="9.500" r="1.900" fill="currentColor"/></svg><span>Seguir <b>@chocooutlet_</b></span></a><button id="entrar">Entrar nos jogos</button></div>
 <main id="menu"><div class="dentro">
-<header><div><img class="lg" src="voo-da-vaca/logo.png?v=a056859c" alt="Choco Outlet"><h1>Escolha seu jogo</h1></div><img class="vaca" src="voo-da-vaca/vaca.webp?v=a056859c" alt="Vaca da Choco Outlet acenando"></header>
+<header><div><img class="lg" src="voo-da-vaca/logo.png?v=c33d0f80" alt="Choco Outlet"><h1>Escolha seu jogo</h1></div><img class="vaca" src="voo-da-vaca/vaca.webp?v=c33d0f80" alt="Vaca da Choco Outlet acenando"></header>
 <div id="grade"></div>
 </div></main>
 <div id="palco" hidden><div id="barra"><button id="voltar">◀ Jogos</button><b id="nome"></b></div></div>
 <script>
 // pasta do jogo, nome, resumo; o primeiro fica fixo no topo com o selo e usa a capa larga (capas/<pasta>-larga.jpg)
-const VERSAO={"avalanche-de-chocolate": "9d5da20d", "cabo-de-guerra": "6313a8c6", "caca-as-barras": "53d657e6", "caixa-de-bombons": "b2bc3198", "canos-de-chocolate": "c5c3bdac", "capas": "50ff86bb", "cesta-de-chocolate": "89efd4eb", "corrida-de-chocolates": "baa44a28", "domino-de-chocolate": "07cac273", "equilibra-o-copo": "24b85bcb", "estacione-o-fusca": "cd54fc21", "estilingue-de-chocolate": "6f234c4b", "fusca-veloz": "a15449ee", "ingles-com-a-vaca": "b35cb58f", "labirinto-de-chocolate": "f8fa32d6", "mergulho-no-copo": "b96a4833", "onda-de-chocolate": "32fa3d49", "refil-a-vontade": "45a616bc", "siga-os-bichinhos": "6864de1d", "tenis-da-vaca": "a0420da6", "tiro-ao-alvo": "2d7e5397", "torre-de-chocolate": "d2558e86", "vaca-motoqueira": "823d60ae", "vaca-na-toca": "078a411a", "voo-da-vaca": "92e321e4", "menu": "a056859c"};
+const VERSAO={"avalanche-de-chocolate": "9d5da20d", "cabo-de-guerra": "6313a8c6", "caca-as-barras": "53d657e6", "caixa-de-bombons": "b2bc3198", "canos-de-chocolate": "c5c3bdac", "capas": "5ff82023", "cesta-de-chocolate": "89efd4eb", "corrida-de-chocolates": "baa44a28", "domino-de-chocolate": "07cac273", "equilibra-o-copo": "24b85bcb", "estacione-o-fusca": "cd54fc21", "estilingue-de-chocolate": "6f234c4b", "fusca-veloz": "a15449ee", "ingles-com-a-vaca": "b35cb58f", "labirinto-de-chocolate": "f8fa32d6", "malabarista-de-chocolate": "5d2023c0", "mergulho-no-copo": "b96a4833", "onda-de-chocolate": "32fa3d49", "refil-a-vontade": "45a616bc", "siga-os-bichinhos": "6864de1d", "tenis-da-vaca": "a0420da6", "tiro-ao-alvo": "2d7e5397", "torre-de-chocolate": "d2558e86", "vaca-motoqueira": "823d60ae", "vaca-na-toca": "078a411a", "voo-da-vaca": "92e321e4", "menu": "c33d0f80"};
 const JOGOS=[['vaca-motoqueira','Vaca motoqueira','Corra e atire chocolate'],
 ['estacione-o-fusca','Estacione o Fusca','Pare na vaga sem bater'],
 ['corrida-de-chocolates','Corrida de chocolates','Pedale, desvie dos carros e pegue barras'],
@@ -80,6 +80,7 @@ const JOGOS=[['vaca-motoqueira','Vaca motoqueira','Corra e atire chocolate'],
 ['fusca-veloz','Fusca Veloz','Corra e desvie'],
 ['voo-da-vaca','Voo da vaca','Pilote o teco-teco'],
 ['mergulho-no-copo','Mergulho no copo','Caia no chocolate'],
+['malabarista-de-chocolate','Malabarista de chocolate','Não deixe cair'],
 ['cesta-de-chocolate','Cesta de chocolate','Mire e arremesse'],
 ['labirinto-de-chocolate','Labirinto de chocolate','Coma tudo e fuja da turma'],
 ['onda-de-chocolate','Onda de chocolate','Surfe e pule'],
@@ -99,7 +100,7 @@ const JOGOS=[['vaca-motoqueira','Vaca motoqueira','Corra e atire chocolate'],
 // com número ímpar de jogos na lista, o último ocupa a linha inteira e também usa a capa larga
 const largo=i=>!i||i===JOGOS.length-1&&JOGOS.length%2===0;
 const $=i=>document.getElementById(i);
-$('grade').innerHTML=JOGOS.map(([p,n,r],i)=>`<button class="jogo${i?largo(i)?' sol'+(JOGOS.length%4===0?' par':''):'':' top'}" data-p="${p}">${i?'':'<i class="selo">O MAIS JOGADO</i>'}<img src="capas/${p}${largo(i)?'-larga':''}.jpg?v=50ff86bb" alt=""><b>${n}</b><span>${r}</span></button>`).join('');
+$('grade').innerHTML=JOGOS.map(([p,n,r],i)=>`<button class="jogo${i?largo(i)?' sol'+(JOGOS.length%4===0?' par':''):'':' top'}" data-p="${p}">${i?'':'<i class="selo">O MAIS JOGADO</i>'}<img src="capas/${p}${largo(i)?'-larga':''}.jpg?v=5ff82023" alt=""><b>${n}</b><span>${r}</span></button>`).join('');
 $('grade').onclick=e=>{const b=e.target.closest('.jogo');if(b)location.hash=b.dataset.p};
 $('voltar').onclick=()=>{location.hash=''};
 // o jogo abre num quadro; fechar o quadro para o som e o jogo
