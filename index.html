@@ -18,10 +18,11 @@ body{background:#d90000;color:var(--choco);font:700 16px/1.3 Nunito,system-ui,sa
 h1,b,button{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.1}
 #menu{height:100%;overflow-y:auto;background:repeating-conic-gradient(from 0deg at 50% 110px,#d90000 0 10deg,#e81414 10deg 20deg)}
 .dentro{max-width:900px;margin:auto;padding:0 14px 32px}
-header{display:flex;align-items:flex-end;justify-content:center;gap:14px;color:#fff;padding-top:18px}
+header{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:10px;color:#fff;padding:18px 46px 0 0}
+header #musica{position:absolute;right:0;top:14px;width:46px;height:46px;padding:10px}
 header .lg{width:min(44vw,190px);display:block;margin-bottom:10px}
 header h1{font-size:clamp(23px,6.5vw,34px);margin:0 0 20px}
-header .vaca{height:150px;display:block}
+header .vaca{height:clamp(118px,35vw,150px);display:block}
 #grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--creme);border:4px solid #fff;border-radius:28px;padding:14px;box-shadow:0 8px 0 #8f0000}
 @media(min-width:620px){#grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .jogo{display:flex;flex-direction:column;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--choco);color:#fff;text-align:left;cursor:pointer;box-shadow:0 5px 0 #240a05;touch-action:manipulation}
@@ -39,7 +40,7 @@ button:focus-visible{outline:4px solid var(--ouro);outline-offset:2px}
 #oi{position:fixed;inset:0;z-index:5;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:18px;text-align:center;background:repeating-conic-gradient(from 0deg at 50% 60%,#d90000 0 10deg,#e81414 10deg 20deg);transition:opacity .35s,transform .35s}
 #oi.sai{opacity:0;transform:scale(1.15)}
 #oi .lg{width:min(42vw,24vh,190px)}
-#balao{position:relative;background:#fff;color:var(--choco);border-radius:26px;padding:16px 24px 18px;box-shadow:0 7px 0 #8f0000;animation:pop .5s .25s both cubic-bezier(.3,1.6,.5,1)}
+#balao{position:relative;background:#fff;color:var(--choco);border-radius:26px;padding:16px 24px 18px;box-shadow:0 7px 0 #8f0000}
 #balao::after{content:"";position:absolute;left:50%;bottom:-20px;margin-left:-14px;border:14px solid transparent;border-top-color:#fff;border-bottom:0;border-top-width:21px}
 #balao p{margin:0;font:700 clamp(20px,5.500vw,26px)/1.2 Fredoka,Nunito,sans-serif}
 .marca{display:block;font:700 clamp(40px,12vw,64px)/1.05 Fredoka,Nunito,sans-serif;color:var(--choco)}
@@ -51,6 +52,11 @@ button:focus-visible{outline:4px solid var(--ouro);outline-offset:2px}
 #insta svg{width:32px;height:32px;flex:none}#insta:active{transform:translateY(5px);box-shadow:0 1px 0 #8f0000}#insta:focus-visible{outline:4px solid var(--ouro);outline-offset:2px}
 @media(max-height:600px){#oi{gap:10px;padding:10px 14px}#oi .vaca{height:20vh}#balao{padding:10px 20px 12px}#insta{min-height:50px}#entrar{min-height:54px}}
 #entrar:active{transform:translateY(5px);box-shadow:0 1px 0 #b97a00}
+/* abertura aos poucos: cada .et fica escondido, no seu lugar, até ganhar .v */
+.et{visibility:hidden}.et.v{visibility:visible;animation:pop .6s both cubic-bezier(.3,1.5,.5,1)}
+#balao p>.et{display:block}
+#comeco{position:absolute;left:50%;bottom:max(9vh,34px);translate:-50%;width:min(86%,340px);min-height:70px;border:0;border-radius:22px;font-size:27px;background:var(--ouro);color:var(--choco);box-shadow:0 7px 0 #b97a00;cursor:pointer;animation:convida .7s infinite alternate ease-in-out}
+@keyframes convida{to{transform:scale(1.06)}}
 @keyframes pop{from{transform:scale(0);opacity:0}}
 @keyframes chega{from{transform:translateY(120%)}}
 @keyframes aceno{from{transform:rotate(-3deg)}to{transform:rotate(3deg) scale(1.02,.99)}}
@@ -60,18 +66,24 @@ button:focus-visible{outline:4px solid var(--ouro);outline-offset:2px}
 #voltar{border:0;border-radius:12px;min-height:44px;padding:6px 16px;font-size:17px;background:var(--creme);color:var(--choco);cursor:pointer}
 #nome{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #palco iframe{flex:1;min-height:0;width:100%;border:0}
+#musica{position:fixed;right:12px;top:12px;z-index:6;width:52px;height:52px;padding:11px;border:0;border-radius:16px;background:var(--creme);color:var(--choco);box-shadow:0 4px 0 #8f0000;cursor:pointer;touch-action:manipulation}
+#musica svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#musica .xis,#musica.mudo .ondas{display:none}#musica.mudo .xis{display:inline}
+#musica.espera{animation:chama .8s infinite alternate ease-in-out}@keyframes chama{to{transform:scale(1.14);background:var(--ouro)}}
+@media(prefers-reduced-motion:reduce){#musica{animation:none!important}}
 </style>
 </head>
 <body>
-<div id="oi" role="dialog" aria-label="Boas-vindas"><img class="lg" src="voo-da-vaca/logo.png?v=7d614c16" alt="Choco Outlet"><div id="balao"><p>Oi! Que bom ver você!<br>Boas-vindas ao <span class="marca">Jog<i>OUTLET</i></span></p><p class="pede">Siga a nossa página oficial no Instagram!</p></div><img class="vaca" src="voo-da-vaca/vaca.webp?v=7d614c16" alt="Vaca da Choco Outlet acenando"><a id="insta" href="https://www.instagram.com/chocooutlet_/" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="4" width="24" height="24" rx="7.500"/><circle cx="16" cy="16" r="5.500"/></g><circle cx="22.500" cy="9.500" r="1.900" fill="currentColor"/></svg><span>Seguir <b>@chocooutlet_</b></span></a><button id="entrar">Entrar nos jogos</button></div>
+<div id="oi" role="dialog" aria-label="Boas-vindas"><img class="lg et" src="voo-da-vaca/logo.png?v=abd8942a" alt="Choco Outlet"><div id="balao" class="et"><p><span class="et">Oi! Que bom ver você!</span><span class="et">Boas-vindas ao</span><span class="marca et">Jog<i>OUTLET</i></span></p><p class="pede et">Siga a nossa página oficial no Instagram!</p></div><img class="vaca" src="voo-da-vaca/vaca.webp?v=abd8942a" alt="Vaca da Choco Outlet acenando"><a id="insta" class="et" href="https://www.instagram.com/chocooutlet_/" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="4" width="24" height="24" rx="7.500"/><circle cx="16" cy="16" r="5.500"/></g><circle cx="22.500" cy="9.500" r="1.900" fill="currentColor"/></svg><span>Seguir <b>@chocooutlet_</b></span></a><button id="entrar" class="et">Entrar nos jogos</button><button id="comeco" hidden>Toque para começar</button></div>
 <main id="menu"><div class="dentro">
-<header><div><img class="lg" src="voo-da-vaca/logo.png?v=7d614c16" alt="Choco Outlet"><h1>Escolha seu jogo</h1></div><img class="vaca" src="voo-da-vaca/vaca.webp?v=7d614c16" alt="Vaca da Choco Outlet acenando"></header>
+<header><div><img class="lg" src="voo-da-vaca/logo.png?v=abd8942a" alt="Choco Outlet"><h1>Escolha seu jogo</h1></div><img class="vaca" src="voo-da-vaca/vaca.webp?v=abd8942a" alt="Vaca da Choco Outlet acenando"></header>
 <div id="grade"></div>
 </div></main>
 <div id="palco" hidden><div id="barra"><button id="voltar">◀ Jogos</button><b id="nome"></b></div></div>
+<button id="musica" aria-label="Música" aria-pressed="true"><svg viewBox="0 0 26 26"><path d="M3 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path class="ondas" d="M17 9q3 4 0 8M20.500 6q5.500 7 0 14"/><path class="xis" d="m18 10 6 6m0-6-6 6"/></svg></button>
 <script>
 // pasta do jogo, nome, resumo; o primeiro fica fixo no topo com o selo e usa a capa larga (capas/<pasta>-larga.jpg)
-const VERSAO={"avalanche-de-chocolate": "ad693d8b", "cabo-de-guerra": "65cf9d64", "caca-as-barras": "ce3a0188", "caixa-de-bombons": "89da8379", "canos-de-chocolate": "24a7d354", "capas": "5ff82023", "cesta-de-chocolate": "bb901c85", "corrida-de-chocolates": "89aaa5c2", "domino-de-chocolate": "ee574f3a", "equilibra-o-copo": "db111ab1", "estacione-o-fusca": "7747195e", "estilingue-de-chocolate": "fd560e78", "fusca-veloz": "20ee8e7a", "ingles-com-a-vaca": "04bf1a66", "labirinto-de-chocolate": "2fab1704", "malabarista-de-chocolate": "86a66b5b", "mergulho-no-copo": "247bff98", "onda-de-chocolate": "470d6860", "refil-a-vontade": "b0983b2d", "siga-os-bichinhos": "f107c6b3", "tenis-da-vaca": "ec16381c", "tiro-ao-alvo": "7d246359", "torre-de-chocolate": "05dcd315", "vaca-motoqueira": "3ca26c48", "vaca-na-toca": "1e709854", "voo-da-vaca": "331b1b10", "menu": "7d614c16"};
+const VERSAO={"avalanche-de-chocolate": "ad693d8b", "cabo-de-guerra": "65cf9d64", "caca-as-barras": "ce3a0188", "caixa-de-bombons": "89da8379", "canos-de-chocolate": "24a7d354", "capas": "5ff82023", "cesta-de-chocolate": "bb901c85", "corrida-de-chocolates": "89aaa5c2", "domino-de-chocolate": "ee574f3a", "equilibra-o-copo": "db111ab1", "estacione-o-fusca": "7747195e", "estilingue-de-chocolate": "fd560e78", "fusca-veloz": "20ee8e7a", "ingles-com-a-vaca": "04bf1a66", "labirinto-de-chocolate": "2fab1704", "malabarista-de-chocolate": "86a66b5b", "mergulho-no-copo": "247bff98", "onda-de-chocolate": "470d6860", "refil-a-vontade": "b0983b2d", "siga-os-bichinhos": "f107c6b3", "tenis-da-vaca": "ec16381c", "tiro-ao-alvo": "7d246359", "torre-de-chocolate": "05dcd315", "vaca-motoqueira": "3ca26c48", "vaca-na-toca": "1e709854", "voo-da-vaca": "331b1b10", "menu": "abd8942a"};
 const JOGOS=[['vaca-motoqueira','Vaca motoqueira','Corra e atire chocolate'],
 ['estacione-o-fusca','Estacione o Fusca','Pare na vaga sem bater'],
 ['corrida-de-chocolates','Corrida de chocolates','Pedale, desvie dos carros e pegue barras'],
@@ -112,13 +124,33 @@ function rota(){
   $('nome').textContent=j[1];
   const f=document.createElement('iframe');f.title=j[1];f.name='jogoutlet';f.allow='autoplay';f.onload=()=>f.focus();f.src=j[0]+'/index.html?v='+VERSAO[j[0]];$('palco').append(f);
 }
-addEventListener('hashchange',rota);rota();
+/* música da Choco Outlet: toca na abertura e no menu, para dentro dos jogos e volta depois.
+   O navegador só deixa tocar som depois de um toque na tela: se ele barrar, a música começa no primeiro toque */
+const som=new Audio();som.loop=true;som.volume=.7;som.preload=location.hash?'none':'auto';som.src='musica.mp3?v=abd8942a';
+let quer=true;try{quer=localStorage.getItem('jogoutlet-musica')!=='nao'}catch{}
+const botao=$('musica'),pode=()=>quer&&!document.hidden&&$('palco').hidden;
+function mostra(){botao.classList.toggle('mudo',!quer);botao.setAttribute('aria-pressed',quer);botao.classList.toggle('espera',quer&&som.paused&&$('palco').hidden)}
+/* a abertura aparece aos poucos junto com a música, para dar tempo de ouvir; se o navegador barrar o som,
+   ela espera o toque em "Toque para começar". Segundos de cada parte, na ordem da tela */
+const TEMPOS=[.3,1.8,2,3.4,4.4,6.2,8,10];
+let abriu=!!location.hash;
+function abre(){
+  if(abriu)return;abriu=true;$('comeco').hidden=true;
+  document.querySelectorAll('#oi .et').forEach((e,i)=>setTimeout(()=>e.classList.add('v'),TEMPOS[i]*1000));
+}
+function toca(){if(!pode()){som.pause();mostra();return}som.play().then(()=>{if(!pode())som.pause();mostra();abre()},()=>{mostra();if(!abriu)$('comeco').hidden=false})}
+for(const e of['pointerup','click','keydown'])addEventListener(e,e=>{if(som.paused&&pode()&&!botao.contains(e.target))toca();if(e.type!=='pointerup')abre()},true);
+botao.onclick=()=>{quer=som.paused;try{localStorage.setItem('jogoutlet-musica',quer?'sim':'nao')}catch{}toca()};
+document.addEventListener('visibilitychange',toca);
+addEventListener('hashchange',()=>{rota();toca()});rota();toca();
+// música desligada ou internet lenta: a abertura não fica esperando o som
+setTimeout(()=>{if($('comeco').hidden)abre()},quer?3000:0);
 // botão Sair dos jogos
 addEventListener('message',e=>{if(e.data==='sair-do-jogo'&&e.source===document.querySelector('#palco iframe')?.contentWindow)location.hash=''});
 // boas-vindas ao abrir o link; quem abre direto num jogo não passa por aqui
-$('oi').hidden=!!location.hash;$('menu').inert=true;if(location.hash)$('menu').inert=!$('palco').hidden;
-$('entrar').onclick=()=>{$('menu').inert=false;$('oi').className='sai';setTimeout(()=>$('oi').hidden=true,350);
-  try{const a=new (window.AudioContext||window.webkitAudioContext)();[67,72,76,79,84].forEach((m,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.09;o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.3)});setTimeout(()=>a.close(),1200)}catch{}};
+$('oi').hidden=!!location.hash;if(location.hash)document.querySelector('header').append(botao);$('menu').inert=true;if(location.hash)$('menu').inert=!$('palco').hidden;
+$('entrar').onclick=()=>{$('menu').inert=false;$('oi').className='sai';setTimeout(()=>{$('oi').hidden=true;document.querySelector('header').append(botao)},350);
+  if(!quer)return;if(som.paused)try{const a=new (window.AudioContext||window.webkitAudioContext)();[67,72,76,79,84].forEach((m,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.09;o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.3)});setTimeout(()=>a.close(),1200)}catch{}};
 // site: pergunta ao servidor qual é a versão de cada jogo; se este menu for antigo, troca pelo novo
 const veio=new URLSearchParams(location.search).get('v');
 if(veio)history.replaceState(null,'',location.pathname+location.hash);
